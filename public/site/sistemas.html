@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistemas — Kyron Company</title>
+<meta name="description" content="Cinco módulos que conversam entre si: atendimento com IA, CRM e funil, serviço em campo com PMOC, gestão e indicadores, e treinamento na Kyron Academy.">
+<link rel="canonical" href="https://kyroncompany.com/sistemas">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Kyron Company">
+<meta property="og:title" content="Sistemas — Kyron Company">
+<meta property="og:description" content="Cinco módulos que conversam entre si: atendimento com IA, CRM e funil, serviço em campo com PMOC, gestão e indicadores, e treinamento na Kyron Academy.">
+<meta property="og:url" content="https://kyroncompany.com/sistemas">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#4DA3FF}a:hover{color:#9CC9FF}
+.k{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,system-ui,sans-serif;color:#FFFFFF;background:#000000;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.sec{padding:72px 0}
+.rule{border-top:1px solid #1F1F22}
+.meta{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;line-height:15px;letter-spacing:.14em;text-transform:uppercase;color:#8A8A90}
+.meta b{color:#FFFFFF;font-weight:500}
+.secnum{display:flex;align-items:baseline;gap:16px;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid #1F1F22;flex-wrap:wrap}
+.dsp{font-size:clamp(34px,5.2vw,78px);line-height:0.96;font-weight:700;letter-spacing:-0.042em;margin:0}
+.h2{font-size:clamp(26px,3.2vw,46px);line-height:1.04;font-weight:700;letter-spacing:-0.032em;margin:0 0 14px}
+.h3{font-size:clamp(21px,2.3vw,31px);line-height:1.1;font-weight:600;letter-spacing:-0.025em;margin:8px 0 12px}
+.lead{font-size:clamp(16px,1.3vw,19px);line-height:1.52;color:#A6A6AD;margin:0;max-width:640px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:40px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1px;background:#1F1F22;border:1px solid #1F1F22}
+.g3>div{background:#000000;padding:22px;transition:background .3s ease}
+.g3>div:hover{background:#0C0C0F}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.card{background:#0C0C0F;border:1px solid #1F1F22;padding:22px;transition:border-color .3s ease,transform .3s ease}
+.card:hover{border-color:#34343A;transform:translateY(-3px)}
+.card h3{font-size:19px;line-height:25px;font-weight:600;margin:10px 0 7px;letter-spacing:-0.015em}
+.card p{font-size:15px;line-height:23px;color:#A6A6AD;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:#0062CC;color:#FFFFFF;font-weight:600;font-size:16px;text-decoration:none;letter-spacing:-0.01em;transition:background .25s ease,transform .25s ease}
+.btn:hover{background:#0A74E6;color:#FFFFFF;transform:translateY(-2px)}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:1px solid #3A3A40;color:#FFFFFF;font-weight:600;font-size:16px;text-decoration:none;transition:border-color .25s ease,transform .25s ease}
+.btn2:hover{border-color:#FFFFFF;transform:translateY(-2px)}
+.lnk{display:inline-flex;align-items:center;gap:9px;color:#6BB5FF;text-decoration:none;font-weight:600;font-size:16px;transition:gap .25s ease}
+.lnk:hover{gap:15px;color:#9CC9FF}
+.mk{background:#0C0C0F;border:1px solid #1F1F22;overflow:hidden}
+.mkbar{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid #1F1F22;font-size:12px;color:#8A8A90;flex-wrap:wrap}
+.url{background:#1A1A1D;padding:3px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#A6A6AD}
+.cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6E6E75;margin-top:10px}
+.demo{font-family:'JetBrains Mono',monospace;font-size:10px;line-height:13px;color:#6E6E75;letter-spacing:.12em}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;letter-spacing:.02em}
+.pg{background:rgba(48,209,88,.14);color:#4ADE70}.pb{background:rgba(10,132,255,.18);color:#6BB5FF}.po{background:rgba(255,159,10,.15);color:#FFB340}.pr{background:rgba(255,69,58,.15);color:#FF7A70}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:23px;color:#C9C9CF;margin:9px 0}
+.chk span.i{flex-shrink:0;margin-top:2px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1F1F22;font-size:14px}
+.tag{font-size:12px;color:#8A8A90}
+.spec{width:100%;border-collapse:collapse;font-size:14px}
+.spec th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6E6E75;font-weight:400;padding:0 14px 11px 0;border-bottom:1px solid #2A2A2E}
+.spec td{padding:14px 14px 14px 0;border-bottom:1px solid #1F1F22;vertical-align:top;color:#A6A6AD;line-height:21px}
+.spec td:first-child{color:#FFFFFF;font-weight:600;white-space:nowrap}
+.spec tbody tr{transition:background .2s ease}
+.spec tbody tr:hover{background:#0C0C0F}
+details{border-bottom:1px solid #1F1F22}
+summary{cursor:pointer;font-size:clamp(17px,1.8vw,21px);font-weight:600;padding:20px 0;list-style:none;letter-spacing:-0.02em;display:flex;justify-content:space-between;gap:18px;transition:color .2s ease}
+summary:hover{color:#9CC9FF}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#6BB5FF;font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{color:#A6A6AD;font-size:16px;line-height:26px;margin:0 0 20px;max-width:720px}
+label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8A8A90;margin:0 0 8px}
+.in{width:100%;box-sizing:border-box;min-height:50px;border:0;border-bottom:1px solid #3A3A40;background:transparent;color:#FFFFFF;font-size:17px;padding:0 0 4px;font-family:inherit;transition:border-color .25s ease}
+.in:focus{outline:0;border-bottom-color:#0A84FF}
+a:focus-visible,.btn:focus-visible,.btn2:focus-visible,summary:focus-visible,.in:focus-visible,.tb:focus-visible{outline:2px solid #0A84FF;outline-offset:4px}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.navw{position:relative;max-width:100%;border-radius:0;padding:1px;background:conic-gradient(from var(--ang),#2A2A2E 0deg,#2A2A2E 240deg,#1B4F86 285deg,#6BB5FF 320deg,#0A84FF 340deg,#2A2A2E 360deg)}
+.navl{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:3px;border-radius:0;background:#0A0A0C}
+.navl::-webkit-scrollbar{display:none}
+.navl a{color:#C9C9CF;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;padding:8px 15px;border-radius:0;min-height:20px;transition:color .2s ease,background .2s ease}
+.navl a:hover{color:#FFFFFF;background:#1C1C20}
+.navl a.on{color:#FFFFFF;background:#0062CC}
+.navl a:focus-visible{outline:2px solid #6BB5FF;outline-offset:1px}
+@keyframes orbita{to{--ang:360deg}}
+.side{display:flex;flex-direction:column;gap:1px;padding:14px 8px;border-right:1px solid #1F1F22;min-width:140px}
+.side span{font-size:13px;color:#A6A6AD;padding:7px 9px}
+.side span.on{background:#1A1A1D;color:#FFFFFF}
+.grid{background-image:linear-gradient(#FFFFFF08 1px,transparent 1px),linear-gradient(90deg,#FFFFFF08 1px,transparent 1px);background-size:64px 64px;background-position:center top}
+.glow{position:relative}
+.glow::before{content:"";position:absolute;inset:-8% -5% auto -5%;height:360px;background:radial-gradient(60% 100% at 50% 0%,rgba(10,132,255,.17),rgba(0,0,0,0) 70%);pointer-events:none}
+.band{background:#05101C;border-top:1px solid #10263F;border-bottom:1px solid #10263F}
+.brk{position:relative}
+.brk::before,.brk::after{content:"";position:absolute;width:18px;height:18px;border:1px solid #2A5B8F;pointer-events:none}
+.brk::before{top:-7px;left:-7px;border-right:0;border-bottom:0}
+.brk::after{bottom:-7px;right:-7px;border-left:0;border-top:0}
+@media (min-width:1000px){.stick{position:sticky;top:92px;align-self:start}}
+.topo{backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.strip>div{scroll-snap-align:start;flex:0 0 268px;background:#0C0C0F;border:1px solid #1F1F22;padding:20px;transition:border-color .3s ease,background .3s ease}
+.strip>div:hover{border-color:#2A5B8F;background:#07121F}
+.tbbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #1F1F22;overflow-x:auto;background:#08080A}
+.tb{position:relative;display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#C9C9CF;background:#121215;border:1px solid #2A2A2E;padding:0 14px;cursor:pointer;min-height:40px;white-space:nowrap;transition:color .2s ease,border-color .2s ease,background .2s ease,transform .2s ease}
+.tb:hover{color:#FFFFFF;border-color:#6BB5FF;background:#0B1A2C;transform:translateY(-1px)}
+.tb.on{color:#FFFFFF;border-color:#0A84FF;background:#0A2440}
+.tb .seta{color:#6BB5FF;font-size:13px;line-height:1;transition:transform .2s ease}
+.tb:hover .seta{transform:translateX(3px)}
+.tb.on .seta{display:none}
+.tbdot{position:absolute;top:-4px;right:-4px;width:9px;height:9px}
+.tbdot span{position:absolute;inset:0;background:#0A84FF;border-radius:50%}
+.dica{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding-left:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6BB5FF;white-space:nowrap}
+@keyframes cutuca{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+.hc{height:11px;border-radius:1px}
+.h0{background:#141418}.h1{background:#15314F}.h2c{background:#1B4F86}.h3c{background:#0A84FF}.h4{background:#6BB5FF}
+.flow{display:flex;align-items:center;min-width:820px}
+.node{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;flex-shrink:0;width:124px}
+.dot{width:11px;height:11px;border:1px solid #0A84FF;background:#000;border-radius:50%;position:relative}
+.dot::after{content:"";position:absolute;inset:2px;background:#0A84FF;border-radius:50%}
+.conn{position:relative;flex:1;height:1px;background:#1F1F22;min-width:36px}
+.conn i{position:absolute;top:-2px;left:0;width:18px;height:5px;background:linear-gradient(90deg,rgba(107,181,255,0),#6BB5FF)}
+.mqwrap{overflow:hidden;border-top:1px solid #1F1F22;border-bottom:1px solid #1F1F22}
+.mq{display:flex;width:max-content}
+.mq span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A6A6AD;padding:13px 24px;border-right:1px solid #1F1F22;white-space:nowrap}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes travel{from{left:0;opacity:0}10%{opacity:1}90%{opacity:1}to{left:100%;opacity:0}}
+@keyframes blip{0%{transform:scale(1);opacity:.8}70%{transform:scale(2.6);opacity:0}100%{transform:scale(2.6);opacity:0}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes zoomin{from{transform:scale(.93);opacity:.45}to{transform:scale(1);opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion: no-preference){
+ .i1{animation:rise .8s .05s both cubic-bezier(.16,1,.3,1)}
+ .i2{animation:rise .8s .15s both cubic-bezier(.16,1,.3,1)}
+ .i3{animation:rise .8s .25s both cubic-bezier(.16,1,.3,1)}
+ .i4{animation:rise .8s .35s both cubic-bezier(.16,1,.3,1)}
+ .dr{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.8s .3s ease forwards}
+ .dring{stroke-dashoffset:232;animation:draw 1.4s .35s cubic-bezier(.16,1,.3,1) forwards}
+ .bar{transform-origin:bottom;animation:growY .8s cubic-bezier(.16,1,.3,1) both}
+ .barx{transform-origin:left;animation:growX .9s cubic-bezier(.16,1,.3,1) both}
+ .conn i{animation:travel 2.6s linear infinite}
+ .blip{animation:blip 2s ease-out infinite}
+ .navw{animation:orbita 7s linear infinite}
+ .dica svg{animation:cutuca 1.4s ease-in-out infinite}
+ .mq{animation:slide 42s linear infinite}
+ .mqwrap:hover .mq{animation-play-state:paused}
+ .strip>div{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+ .strip>div:nth-child(2){animation-delay:.06s}.strip>div:nth-child(3){animation-delay:.12s}.strip>div:nth-child(4){animation-delay:.18s}.strip>div:nth-child(5){animation-delay:.24s}.strip>div:nth-child(6){animation-delay:.3s}.strip>div:nth-child(7){animation-delay:.36s}.strip>div:nth-child(8){animation-delay:.42s}
+ @supports (animation-timeline: view()){
+  .rv{opacity:0;transform:translateY(24px);animation:rise .75s cubic-bezier(.16,1,.3,1) forwards;animation-timeline:view();animation-range:entry 5% cover 15%}
+  .zoom{animation:zoomin linear both;animation-timeline:view();animation-range:entry 8% entry 95%}
+  .wipe{animation:wipe linear both;animation-timeline:view();animation-range:entry 15% cover 28%}
+ }
+}
+.dring{stroke-dasharray:232 314;stroke-dashoffset:0}
+.fx0{width:100%;background:#0A84FF;animation-delay:.05s}
+.fx1{width:58%;background:#0A84FF;animation-delay:.15s}
+.fx2{width:31%;background:#0A84FF;animation-delay:.25s}
+.fx3{width:20%;background:#0A84FF;animation-delay:.35s}
+.fx4{width:14%;background:#4ADE70;animation-delay:.45s}
+
+/* ---- linha do tempo com LED ---- */
+.tl{position:relative;view-timeline-name:--tl;padding:6px 0}
+.tl-track,.tl-fill{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px}
+.tl-track{background:#14283F}
+.tl-fill{background:linear-gradient(#0A84FF,#6BB5FF);box-shadow:0 0 12px rgba(10,132,255,.65)}
+.tl-led{display:none;position:absolute;left:50%;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#EAF4FF;box-shadow:0 0 6px 2px #6BB5FF,0 0 26px 10px rgba(10,132,255,.55);z-index:2}
+.tl-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;margin:0 0 14px}
+.tl-item.esq .tl-card{grid-column:1}
+.tl-item.dir .tl-card{grid-column:2}
+.tl-node{position:absolute;left:50%;top:24px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#6BB5FF;border:2px solid #05101C;z-index:1}
+.tl-card{background:#0C0C0F;border:1px solid #1F1F22;padding:18px 20px}
+@keyframes enche{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes desce{from{top:0%}to{top:100%}}
+@keyframes chegaE{0%{opacity:0;transform:translateX(-52px);filter:blur(6px)}55%{opacity:1;transform:translateX(0);filter:blur(0);border-color:#6BB5FF;box-shadow:0 0 30px rgba(10,132,255,.45)}100%{opacity:1;transform:none;filter:none;border-color:#1F1F22;box-shadow:none}}
+@keyframes chegaD{0%{opacity:0;transform:translateX(52px);filter:blur(6px)}55%{opacity:1;transform:translateX(0);filter:blur(0);border-color:#6BB5FF;box-shadow:0 0 30px rgba(10,132,255,.45)}100%{opacity:1;transform:none;filter:none;border-color:#1F1F22;box-shadow:none}}
+@keyframes acende{from{background:#14283F;box-shadow:none}to{background:#6BB5FF;box-shadow:0 0 0 4px rgba(10,132,255,.25),0 0 18px 5px rgba(10,132,255,.6)}}
+@media (prefers-reduced-motion: no-preference){
+ @supports (animation-timeline: view()){
+  .tl-fill{animation:enche linear both;animation-timeline:--tl;animation-range:cover 12% cover 82%}
+  .tl-led{display:block;animation:desce linear both;animation-timeline:--tl;animation-range:cover 12% cover 82%}
+  .tl-item.esq .tl-card{animation:chegaE linear both;animation-timeline:view();animation-range:entry 5% cover 42%}
+  .tl-item.dir .tl-card{animation:chegaD linear both;animation-timeline:view();animation-range:entry 5% cover 42%}
+  .tl-node{animation:acende linear both;animation-timeline:view();animation-range:entry 35% cover 45%}
+ }
+}
+@media (max-width:760px){.tl-track,.tl-fill,.tl-led,.tl-node{left:10px}.tl-item{grid-template-columns:minmax(0,1fr);padding-left:34px}.tl-item.esq .tl-card,.tl-item.dir .tl-card{grid-column:1}}
+
+/* ---- pop-up de demonstração ---- */
+.btn,.btn2{cursor:pointer;font-family:inherit}
+button.btn{border:0}
+.btn2{background:transparent}
+.ovl{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.dlg{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow-y:auto;box-sizing:border-box;background:#0A0A0C;border:1px solid #2A2A2E;padding:30px;box-shadow:0 30px 120px rgba(10,132,255,.2)}
+.dlg::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,rgba(107,181,255,0),#6BB5FF,rgba(107,181,255,0))}
+.fechar{position:absolute;top:12px;right:12px;width:44px;height:44px;background:transparent;border:1px solid #2A2A2E;color:#FFFFFF;font-size:22px;line-height:1;cursor:pointer;transition:border-color .2s ease}
+.fechar:hover{border-color:#6BB5FF}
+.fechar:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){.ovl{animation:fade .25s ease both}.dlg{animation:pop .4s cubic-bezier(.16,1,.3,1) both}}
+
+/* ---- mapa da operação com a Liz (núcleo de IA) ---- */
+.mm-stage{background-image:radial-gradient(rgba(107,181,255,.10) 1px,transparent 1px);background-size:22px 22px}
+.mm{position:relative;height:600px}
+.mm::before{content:"";position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;background:radial-gradient(closest-side,rgba(10,132,255,.20),rgba(10,132,255,0));pointer-events:none}
+.mm-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mm-svg .tr{fill:none;stroke:#1F4C7A;stroke-width:1.25}
+.mm-svg .pk{display:none;fill:none;stroke:#9CD0FF;stroke-width:2.5;stroke-linecap:square;filter:drop-shadow(0 0 3px #0A84FF)}
+.mm-node{position:absolute;width:23%;box-sizing:border-box;background:#08090C;border:1px solid #1C2A3A;padding:13px 15px 12px}
+.mm-node::before{content:"";position:absolute;left:0;top:0;width:28px;height:2px;background:#0A84FF}
+.mm-l{left:0}.mm-r{right:0}
+.mm-ev{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#5A6B80}
+.mm-st{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#4ADE70;margin-top:9px;padding-top:8px;border-top:1px dashed #1C2A3A}
+.mm-core{position:absolute;left:50%;top:50%;width:280px;height:316px;margin:-158px 0 0 -140px;box-sizing:border-box;background:#04101D;border:1px solid #1E5A96;padding:16px 18px;z-index:2;overflow:hidden;box-shadow:0 0 0 1px rgba(10,132,255,.15),0 0 70px rgba(10,132,255,.30)}
+.mm-core::after{content:"";position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(rgba(107,181,255,0),rgba(107,181,255,.07),rgba(107,181,255,0));pointer-events:none}
+.mm-hd{display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#6BB5FF}
+.mm-orb{display:block;width:116px;height:116px;margin:6px auto 2px}
+.mm-orb .r1,.mm-orb .r2{transform-origin:60px 60px}
+.wv{display:flex;align-items:center;justify-content:center;gap:3px;height:20px;margin:4px 0 8px}
+.wv span{display:block;width:3px;height:100%;background:#6BB5FF;transform:scaleY(.35)}
+.mm-log{font-family:'JetBrains Mono',monospace;font-size:10.5px;line-height:17px;color:#8FB6DD;text-align:left;border-top:1px solid #12324F;padding-top:8px}
+.mm-log b{color:#FFFFFF;font-weight:500}
+.caret{display:inline-block;width:6px;height:11px;background:#6BB5FF;vertical-align:-1px;margin-left:2px}
+@keyframes mmline{to{stroke-dashoffset:0}}
+@keyframes mmcore{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes mmnode{0%{opacity:0;clip-path:inset(0 100% 0 0)}45%{opacity:1;clip-path:inset(0 0 0 0);border-color:#6BB5FF;box-shadow:0 0 30px rgba(10,132,255,.45)}100%{opacity:1;clip-path:inset(0 0 0 0);border-color:#1C2A3A;box-shadow:0 0 0 rgba(0,0,0,0)}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes flui{to{stroke-dashoffset:-.2}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes giraInv{to{transform:rotate(-360deg)}}
+@keyframes onda{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes pisca{50%{opacity:0}}
+@keyframes varre{from{transform:translateY(-100%)}to{transform:translateY(260%)}}
+@media (prefers-reduced-motion: no-preference){
+ .mm-orb .r1{animation:gira 14s linear infinite}
+ .mm-orb .r2{animation:giraInv 9s linear infinite}
+ .wv span{animation:onda 1.1s ease-in-out infinite}
+ .wv span:nth-child(2n){animation-delay:.15s}.wv span:nth-child(3n){animation-delay:.3s}.wv span:nth-child(4n){animation-delay:.45s}.wv span:nth-child(5n){animation-delay:.6s}
+ .caret{animation:pisca 1s steps(1) infinite}
+ .mm-core::after{animation:varre 3.2s linear infinite}
+ @supports (animation-timeline: view()){
+  .mm-scroll{height:2300px;view-timeline-name:--mm}
+  .mm-stage{position:sticky;top:72px}
+  .mm-core{animation:mmcore linear both;animation-timeline:--mm;animation-range:contain 0% contain 6%}
+  .mm-node{animation:mmnode linear both;animation-timeline:--mm}
+  .mm-svg .tr{stroke-dasharray:1;stroke-dashoffset:1;animation:mmline linear both;animation-timeline:--mm}
+  .mm-svg .pk{display:block;stroke-dasharray:.03 .17;animation:flui 1.8s linear infinite,aparece linear both;animation-timeline:auto,--mm}
+ }
+}
+@media (max-width:900px){
+ .mm{height:auto;display:flex;flex-direction:column;gap:12px}
+ .mm::before,.mm-svg{display:none}
+ .mm-node,.mm-core{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto;margin:0}
+ .mm-core{height:auto}
+ .mm-scroll{height:auto!important}
+ .mm-stage{position:static!important}
+ .mm-node{animation-timeline:view()!important;animation-range:entry 5% cover 35%!important}
+ .mm-core{animation:none!important}
+}
+@media (max-width:760px){.topo-in{gap:8px 12px!important;padding-top:8px;padding-bottom:8px;min-height:0!important}.topo-in>.navw{order:3;flex-basis:100%}.sec{padding:44px 0}.side{display:none}.g2{gap:28px}.secnum{margin-bottom:20px}}
+</style>
+<style>[hidden]{display:none!important}html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div class="k">
+<header class="topo" style="position: sticky; top: 0; z-index: 40; border-bottom: 1px solid #1F1F22; background: rgba(0,0,0,0.82)">
+<div class="wrap topo-in" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; flex-wrap: wrap">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; flex-shrink: 0">
+<span aria-hidden="true" style="width: 26px; height: 26px; background: #FFFFFF; color: #000000; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">K</span>
+<span style="font-weight: 700; font-size: 16px; letter-spacing: -0.02em">kyron<span style="color: #8A8A90; font-weight: 500">company</span></span>
+</a>
+<div class="navw"><nav aria-label="Principal" class="navl"><a href="/sistemas" class="on">Sistemas</a><a href="/metodo">Método</a><a href="/por-que-a-kyron">Por que a Kyron</a><a href="/planos">Planos</a><a href="/contato">Contato</a></nav></div>
+<button type="button" class="btn" style="min-height: 40px; font-size: 14px; padding: 0 16px; flex-shrink: 0" data-abrir>Demonstração</button>
+</div>
+</header><section class="grid glow" style="padding: 56px 0 44px"><div class="wrap" style="position: relative"><p class="meta i1" style="margin: 0 0 14px">Sistemas · 05 módulos</p><h1 class="dsp i1" style="max-width: 15ch">Cinco módulos. Um sistema só. Começando pelo que dói mais.</h1><p class="lead i2" style="margin-top: 18px; max-width: 700px">Cada módulo funciona sozinho e conversa com os outros. Você usa o primeiro antes de o sistema inteiro ficar pronto, e amplia quando a operação pedir, sem refazer nada.</p><div class="i3" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px"><button type="button" class="btn" data-abrir>Ver funcionando na prática</button><a class="btn2" href="/planos">Ver planos</a></div></div></section><section style="padding: 56px 0"><div class="wrap"><div class="g2 rv"><div><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span class="meta"><b>01</b> / Kyron Intelligence</span><span class="pill pb">Em implantação</span></div><h2 class="h3" style="max-width: 16ch">Atendimento com IA que responde em segundos, de madrugada e no domingo.</h2><p class="lead">A IA conhece seus produtos, seus preços e suas regras. Ela tira dúvidas, qualifica o cliente, agenda visitas e passa a conversa para o vendedor certo na hora certa, com todo o histórico.</p><div style="margin-top: 18px"><div class="chk"><span class="i" style="color: #4ADE70">✓</span>WhatsApp, Instagram e Facebook na mesma caixa de entrada</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Treinada com o jeito de falar da sua empresa</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Todo contato vira lead no CRM, com origem e interesse</div></div></div><div><div class="mk wipe" role="img" aria-label="Tela ilustrativa de conversa no WhatsApp respondida pela IA, dados de demonstração">
+<div class="mkbar"><span style="font-weight: 600; color: #FFFFFF">Caixa de entrada</span><span class="pill pg">IA ativa</span><span style="margin-left: auto" class="demo">DEMONSTRAÇÃO</span></div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 9px">
+<div class="tag" style="text-align: center">Sábado, 22:47 · WhatsApp</div>
+<div style="align-self: flex-start; background: #1A1A1D; padding: 11px 14px; max-width: 80%; font-size: 15px; line-height: 21px">Oi! Vocês fazem a manutenção do ar da loja? Temos 6 aparelhos</div>
+<div style="align-self: flex-end; background: #0062CC; padding: 11px 14px; max-width: 80%; font-size: 15px; line-height: 21px">Fazemos sim! Para 6 aparelhos, o ideal é o plano preventivo com PMOC. Posso agendar uma visita técnica gratuita na segunda às 9h ou às 14h?</div>
+<div style="align-self: flex-start; background: #1A1A1D; padding: 11px 14px; max-width: 80%; font-size: 15px; line-height: 21px">14h fica ótimo</div>
+<div style="align-self: flex-end; background: #0062CC; padding: 11px 14px; max-width: 80%; font-size: 15px; line-height: 21px">Agendado. Segunda, 14h. O Rafael vai até vocês. Me passa o endereço da loja?</div>
+<div style="margin-top: 8px; border: 1px solid #1F1F22; padding: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<span class="pill pg">Lead quente</span><span style="font-size: 14px; font-weight: 600">Loja Central Calçados</span><span class="tag">WhatsApp · visita seg. 14h · Rafael</span></div>
+</div></div><p class="cap">Fig. 03 — Conversa respondida fora do horário comercial.</p></div></div></div></section><section class="band" style="padding: 56px 0"><div class="wrap"><div class="g2 rv"><div><div class="mk wipe" role="img" aria-label="Tela ilustrativa do funil de vendas em colunas, dados de demonstração">
+<div class="mkbar"><span style="font-weight: 600; color: #FFFFFF">Funil comercial</span><span class="tag">R$ 412.300 em negociação</span><span style="margin-left: auto" class="demo">DEMONSTRAÇÃO</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #1F1F22">
+<div style="background: #000000; padding: 14px"><div class="tag" style="margin-bottom: 9px">Qualificação · 14</div>
+<div style="border: 1px solid #1F1F22; padding: 11px; margin-bottom: 7px"><div style="font-size: 13px; font-weight: 600">Posto Estrela</div><div class="tag num">R$ 38.000</div></div>
+<div style="border: 1px solid #1F1F22; padding: 11px"><div style="font-size: 13px; font-weight: 600">Agro Rio Pardo</div><div class="tag num">R$ 61.500</div></div></div>
+<div style="background: #000000; padding: 14px"><div class="tag" style="margin-bottom: 9px">Proposta · 9</div>
+<div style="border: 1px solid #FFB340; padding: 11px; margin-bottom: 7px"><div style="font-size: 13px; font-weight: 600">Mercado Bom Preço</div><div class="tag num">R$ 47.200</div><div class="pill po" style="margin-top: 7px">retornar hoje</div></div>
+<div style="border: 1px solid #1F1F22; padding: 11px"><div style="font-size: 13px; font-weight: 600">Clínica Vida</div><div class="tag num">R$ 18.900</div></div></div>
+<div style="background: #000000; padding: 14px"><div class="tag" style="margin-bottom: 9px">Fechado · 6</div>
+<div style="border: 1px solid #1F1F22; padding: 11px; margin-bottom: 7px"><div style="font-size: 13px; font-weight: 600">Supermercado Vale Verde</div><div class="num" style="font-size: 12px; color: #4ADE70">R$ 24.900 ✓</div></div>
+<div style="border: 1px solid #1F1F22; padding: 11px"><div style="font-size: 13px; font-weight: 600">Indústria Ferrari</div><div class="num" style="font-size: 12px; color: #4ADE70">R$ 9.850 ✓</div></div></div>
+</div></div><p class="cap">Fig. 04 — Funil com as etapas da sua venda.</p></div><div><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span class="meta"><b>02</b> / CRM e funil de vendas</span><span class="pill pg">Em operação</span></div><h2 class="h3" style="max-width: 16ch">Nenhuma proposta esquecida. Nenhum cliente sem dono.</h2><p class="lead">O funil com as etapas da sua venda, e não as de um software americano. Cada negócio tem responsável, próximo passo e prazo. O sistema avisa quem precisa ligar hoje.</p><div style="margin-top: 18px"><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Histórico completo: a carteira é da empresa, não do vendedor</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Propostas em PDF com a sua marca, geradas do próprio CRM</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Metas por vendedor, cadência de follow-up e prospecção</div></div></div></div></div></section><section style="padding: 56px 0"><div class="wrap"><div class="g2 rv"><div><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span class="meta"><b>03</b> / Serviço em campo</span><span class="pill po">Sob projeto</span></div><h2 class="h3" style="max-width: 16ch">Ordem de serviço no celular do técnico. Com prova de que foi feita.</h2><p class="lead">Para empresas de manutenção, instalação e assistência. O técnico recebe a OS, segue o checklist, tira foto e coleta a assinatura do cliente na hora. O relatório chega pronto ao escritório.</p><div style="margin-top: 18px"><div class="chk"><span class="i" style="color: #4ADE70">✓</span>PMOC com as preventivas geradas automaticamente</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Etiqueta QR em cada equipamento, com o histórico completo</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Fim do “o técnico não veio”: hora, local e assinatura registrados</div></div></div><div><div style="display: flex; justify-content: center"><div role="img" aria-label="Tela ilustrativa de ordem de serviço no celular do técnico, dados de demonstração" style="width: 282px; max-width: 100%; background: #0C0C0F; border: 1px solid #1F1F22; border-radius: 40px; padding: 11px">
+<div style="background: #000000; border-radius: 30px; padding: 20px 16px; display: flex; flex-direction: column; gap: 9px">
+<div class="demo" style="text-align: center">DEMONSTRAÇÃO</div>
+<div class="meta" style="color: #6BB5FF">OS 2.418 · Preventiva PMOC</div>
+<div style="font-size: 18px; font-weight: 700; line-height: 24px; letter-spacing: -0.02em">Clima Sul · Split 24.000 BTU · Sala 3</div>
+<div class="tag">Equipamento KY-0193 · última visita 08/11</div>
+<div style="border: 1px solid #1F1F22; padding: 2px 12px">
+<div class="row" style="font-size: 13px"><span style="color: #4ADE70">✓</span>Limpeza dos filtros</div>
+<div class="row" style="font-size: 13px"><span style="color: #4ADE70">✓</span>Verificação do dreno</div>
+<div class="row" style="font-size: 13px"><span style="color: #4ADE70">✓</span>Medição de corrente</div>
+<div class="row" style="font-size: 13px; border-bottom: 0"><span style="color: #6E6E75">○</span>Foto final do equipamento</div></div>
+<div style="border: 1px solid #1F1F22; padding: 11px; height: 56px; display: flex; align-items: flex-end"><span class="tag">Assinatura do cliente</span></div>
+<div style="background: #0062CC; min-height: 46px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px">Concluir e enviar relatório</div>
+</div></div></div><p class="cap">Fig. 05 — App do técnico em campo.</p></div></div></div></section><section class="band" style="padding: 56px 0"><div class="wrap"><div class="g2 rv"><div><div class="mk wipe" role="img" aria-label="Tela ilustrativa de relatório de receita por mês e conversão por etapa, dados de demonstração">
+<div class="mkbar"><span style="font-weight: 600; color: #FFFFFF">Relatórios · Receita e conversão</span><span style="margin-left: auto" class="demo">DEMONSTRAÇÃO</span></div>
+<div style="padding: 16px">
+<div style="display: flex; justify-content: space-between; margin-bottom: 11px"><span style="font-size: 13px; font-weight: 600">Receita por mês</span><span class="tag">últimos 8 meses</span></div>
+<div style="display: flex; align-items: flex-end; gap: 8px; height: 128px">
+<div class="bar" style="flex: 1; height: 42%; background: #26262A; animation-delay: .05s"></div>
+<div class="bar" style="flex: 1; height: 51%; background: #26262A; animation-delay: .1s"></div>
+<div class="bar" style="flex: 1; height: 47%; background: #26262A; animation-delay: .15s"></div>
+<div class="bar" style="flex: 1; height: 63%; background: #26262A; animation-delay: .2s"></div>
+<div class="bar" style="flex: 1; height: 58%; background: #26262A; animation-delay: .25s"></div>
+<div class="bar" style="flex: 1; height: 74%; background: #26262A; animation-delay: .3s"></div>
+<div class="bar" style="flex: 1; height: 81%; background: #26262A; animation-delay: .35s"></div>
+<div class="bar" style="flex: 1; height: 96%; background: #0A84FF; animation-delay: .4s"></div>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 7px" class="tag"><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span></div>
+<div style="border-top: 1px solid #1F1F22; margin-top: 16px; padding-top: 14px">
+<div class="tag" style="margin-bottom: 10px">Conversão por etapa</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 9px; font-size: 12px"><span style="width: 86px" class="tag">Leads</span><div style="flex-grow: 1; background: #141418; height: 10px"><div class="barx" style="width: 100%; height: 10px; background: #0A84FF; animation-delay: .1s"></div></div><span class="num">612</span></div>
+<div style="display: flex; align-items: center; gap: 9px; font-size: 12px"><span style="width: 86px" class="tag">Qualificados</span><div style="flex-grow: 1; background: #141418; height: 10px"><div class="barx" style="width: 58%; height: 10px; background: #0A84FF; animation-delay: .2s"></div></div><span class="num">355</span></div>
+<div style="display: flex; align-items: center; gap: 9px; font-size: 12px"><span style="width: 86px" class="tag">Propostas</span><div style="flex-grow: 1; background: #141418; height: 10px"><div class="barx" style="width: 31%; height: 10px; background: #0A84FF; animation-delay: .3s"></div></div><span class="num">190</span></div>
+<div style="display: flex; align-items: center; gap: 9px; font-size: 12px"><span style="width: 86px" class="tag">Vendas</span><div style="flex-grow: 1; background: #141418; height: 10px"><div class="barx" style="width: 14%; height: 10px; background: #4ADE70; animation-delay: .4s"></div></div><span class="num">86</span></div>
+</div></div></div></div><p class="cap">Fig. 06 — O mês em andamento, não o mês passado.</p></div><div><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span class="meta"><b>04</b> / Gestão e Business Intelligence</span><span class="pill pg">Em operação</span></div><h2 class="h3" style="max-width: 16ch">O mês da sua empresa numa tela. Antes de o mês acabar.</h2><p class="lead">Pedidos, estoque, financeiro e equipe ligados ao comercial. Os indicadores que importam para o seu negócio, atualizados sozinhos, sem esperar a planilha do dia 10.</p><div style="margin-top: 18px"><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Módulos de pedidos, estoque, compras, financeiro e comissões</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Permissões por perfil: cada pessoa vê o que precisa</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Painéis de mercado e viabilidade para decisões de expansão</div></div></div></div></div></section><section style="padding: 56px 0"><div class="wrap"><div class="g2 rv"><div><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span class="meta"><b>05</b> / Kyron Academy</span><span class="pill pg">Em operação</span></div><h2 class="h3" style="max-width: 16ch">Sistema sem equipe treinada é só mais uma tela.</h2><p class="lead">A plataforma de treinamento da Kyron ensina sua equipe a vender e a usar o sistema. Trilhas por cargo, aulas curtas, quiz, níveis e certificado. Você acompanha a evolução de cada pessoa.</p><div style="margin-top: 18px"><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Trilhas por cargo, da linha de frente à gestão</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Quiz, níveis e certificado por trilha</div><div class="chk"><span class="i" style="color: #4ADE70">✓</span>Relatório de evolução por pessoa e por equipe</div></div></div><div><div class="mk wipe" role="img" aria-label="Tela ilustrativa da Kyron Academy com trilhas e progresso do aluno, dados de demonstração">
+<div class="mkbar"><span style="font-weight: 600; color: #FFFFFF">Kyron Academy</span><span style="margin-left: auto" class="demo">DEMONSTRAÇÃO</span></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px"><div><div style="font-size: 16px; font-weight: 600">Juliana · Vendedora</div><div class="tag">Nível Especialista · 2.340 XP</div></div><span class="pill pg">3 certificados</span></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Atendimento que converte</span><span class="num">100%</span></div><div style="background: #141418; height: 8px; margin-top: 7px"><div class="barx" style="width: 100%; height: 8px; background: #4ADE70; animation-delay: .1s"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Negociação e objeções</span><span class="num">72%</span></div><div style="background: #141418; height: 8px; margin-top: 7px"><div class="barx" style="width: 72%; height: 8px; background: #0A84FF; animation-delay: .2s"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Usando o CRM no dia a dia</span><span class="num">40%</span></div><div style="background: #141418; height: 8px; margin-top: 7px"><div class="barx" style="width: 40%; height: 8px; background: #0A84FF; animation-delay: .3s"></div></div></div>
+</div></div><p class="cap">Fig. 07 — Evolução por pessoa, não por certificado de presença.</p></div></div></div></section><section class="sec rule"><div class="wrap"><div class="secnum rv"><span class="meta">Especificações</span><span class="meta" style="margin-left: auto">Módulos e dependências</span></div><div class="g2 rv" style="align-items: start; margin-bottom: 26px"><h2 class="h2" style="max-width: 14ch; margin: 0">O que cada módulo entrega, e do que ele depende.</h2><p class="lead">Nenhum fornecedor sério promete integração antes de olhar o seu caso. Esta é a lista completa, com as condições na mesa desde o começo.</p></div><div class="rv" style="overflow-x: auto"><table class="spec"><thead><tr><th style="width: 22%">Módulo</th><th style="width: 36%">O que entrega</th><th style="width: 20%">Disponível em</th><th style="width: 22%">Depende de</th></tr></thead><tbody><tr><td>Atendimento com IA</td><td>Resposta automática, triagem e qualificação em WhatsApp, Instagram e Facebook</td><td>Atendimento · Completo</td><td>API oficial da Meta e número dedicado</td></tr><tr><td>CRM e funil</td><td>Etapas da sua venda, responsável, histórico, lembretes e metas</td><td>Todos os planos</td><td>—</td></tr><tr><td>Propostas</td><td>PDF com a sua marca, gerado a partir do cadastro do cliente</td><td>Todos os planos</td><td>Catálogo de serviços definido</td></tr><tr><td>Pedidos</td><td>Proposta aprovada vira pedido, sem redigitar nada</td><td>Completo · Sob medida</td><td>—</td></tr><tr><td>Ordens de serviço</td><td>App do técnico com checklist, foto, assinatura e horário</td><td>Sob medida</td><td>Celular com câmera para a equipe</td></tr><tr><td>PMOC</td><td>Plano anual e preventivas geradas automaticamente</td><td>Sob medida</td><td>Cadastro dos equipamentos do cliente</td></tr><tr><td>Etiqueta QR</td><td>Histórico por equipamento, lido pelo celular na visita</td><td>Sob medida</td><td>Impressão das etiquetas</td></tr><tr><td>Estoque e compras</td><td>Saldo, estoque mínimo e sugestão de reposição</td><td>Completo · Sob medida</td><td>Inventário inicial</td></tr><tr><td>Financeiro</td><td>Contas a receber e a pagar, comissões e fluxo de caixa</td><td>Completo · Sob medida</td><td>—</td></tr><tr><td>Indicadores</td><td>Vendas, margem, conversão por etapa e metas da equipe</td><td>Todos os planos</td><td>—</td></tr><tr><td>Treinamento</td><td>Trilhas por cargo, quiz, níveis e certificado na Academy</td><td>Completo</td><td>—</td></tr><tr><td>Integrações</td><td>Troca de dados com ERP, gateway de pagamento e planilhas</td><td>Sob medida</td><td>API ou exportação no sistema atual</td></tr></tbody></table></div><p class="cap">Tabela 01 — Escopo por plano. O que não estiver aqui entra como desenvolvimento, orçado à parte.</p></div></section><section class="grid" style="padding: 72px 0; border-top: 1px solid #1F1F22"><div class="wrap rv" style="text-align: center"><h2 class="h2" style="max-width: 18ch; margin: 0 auto 14px">Quer ver estes módulos com os dados da sua empresa?</h2><p class="lead" style="margin: 0 auto 24px">Na demonstração a gente monta o cenário da sua operação, com as suas etapas de venda.</p><button type="button" class="btn" data-abrir>Quero minha demonstração</button></div></section><footer style="border-top: 1px solid #1F1F22; padding: 36px 0 28px; background: #000000">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 24px; font-size: 14px; line-height: 24px">
+<div><div style="font-weight: 700; font-size: 16px; margin-bottom: 7px; letter-spacing: -0.02em">kyron<span style="color: #8A8A90; font-weight: 500">company</span></div><div style="color: #8A8A90; font-size: 13px; line-height: 20px">Sistemas sob medida, atendimento com IA e consultoria comercial.</div></div>
+<div><div class="meta" style="margin-bottom: 8px">Navegar</div><div><a href="/sistemas" style="color: #A6A6AD; text-decoration: none">Sistemas</a></div><div><a href="/metodo" style="color: #A6A6AD; text-decoration: none">Método</a></div><div><a href="/por-que-a-kyron" style="color: #A6A6AD; text-decoration: none">Por que a Kyron</a></div><div><a href="/planos" style="color: #A6A6AD; text-decoration: none">Planos</a></div></div>
+<div><div class="meta" style="margin-bottom: 8px">Acessos</div><div><a href="/academy" style="color: #A6A6AD; text-decoration: none">Kyron Academy</a></div><div><a href="https://adv.kyroncompany.com" style="color: #A6A6AD; text-decoration: none">Kyron para escritórios</a></div></div>
+<div><div class="meta" style="margin-bottom: 8px">Contato</div><div><a href="https://wa.me/5551982148520" style="color: #A6A6AD; text-decoration: none">(51) 98214-8520</a></div><div><a href="mailto:comercial@kyroncompany.com" style="color: #A6A6AD; text-decoration: none">comercial@kyroncompany.com</a></div><div style="color: #8A8A90; font-size: 13px">Santa Cruz do Sul/RS · todo o Brasil</div></div>
+</div>
+<div class="wrap" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #1F1F22; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px">
+<span class="meta">© 2026 Kyron Company · CNPJ 68.051.031/0001-05</span>
+<span class="meta"><a href="/politica-de-privacidade" style="color: #8A8A90">Política de privacidade</a></span>
+</div>
+</footer>
+<div data-modal hidden><div class="ovl" data-fechar><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="m-titulo"><button type="button" class="fechar" aria-label="Fechar" data-fechar>×</button><p class="meta" style="margin: 0 0 10px; color: #6BB5FF">Demonstração · 30 minutos</p><h2 id="m-titulo" style="font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.03em; margin: 0 0 8px; max-width: 18ch">Veja o sistema com o cenário da sua empresa.</h2><p style="font-size: 15px; line-height: 23px; color: #A6A6AD; margin: 0 0 22px">Sem compromisso. Você sai com o diagnóstico dos seus vazamentos.</p><div class="fwrap"><div data-form><form style="display: flex; flex-direction: column; gap: 18px" action="#" method="post" data-wa><div><label for="m-nome">Seu nome</label><input class="in" id="m-nome" name="nome" type="text" autocomplete="name" required></div><div><label for="m-empresa">Empresa</label><input class="in" id="m-empresa" name="empresa" type="text" autocomplete="organization" required></div><div><label for="m-whats">WhatsApp</label><input class="in" id="m-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(51) 9 0000-0000" required></div><div><label for="m-prob">O que organizar primeiro</label><select class="in" id="m-prob" name="prioridade" required><option value="">Escolha uma opção</option><option>Atendimento e WhatsApp</option><option>Funil de vendas e propostas</option><option>Ordens de serviço e equipe de campo</option><option>Gestão, estoque e financeiro</option><option>Ainda não sei, quero um diagnóstico</option></select></div><label style="display: flex; gap: 11px; align-items: flex-start; font-family: inherit; font-size: 13px; line-height: 20px; letter-spacing: 0; text-transform: none; color: #A6A6AD"><input type="checkbox" name="lgpd" required style="width: 20px; height: 20px; margin-top: 1px; accent-color: #0A84FF; flex-shrink: 0">Autorizo a Kyron a usar estes dados para contato sobre a demonstração, conforme a <a href="/politica-de-privacidade">Política de Privacidade</a>.</label><button type="submit" class="btn" style="width: 100%">Quero minha demonstração</button><p class="tag" style="margin: 0; text-align: center">Prefere falar agora? <a href="https://wa.me/5551982148520">Chamar no WhatsApp</a></p></form></div><div data-ok hidden><div class="okmsg" role="status"><div class="meta" style="color: #4ADE70; margin-bottom: 10px">✓ Dados prontos</div><p style="font-size: 18px; line-height: 26px; font-weight: 600; margin: 0 0 8px">Abrimos o WhatsApp com a sua mensagem.</p><p style="font-size: 14px; line-height: 22px; color: #A6A6AD; margin: 0 0 16px">É só tocar em enviar. Respondemos no mesmo dia útil.</p><a class="btn2" href="https://wa.me/5551982148520" style="width: 100%; box-sizing: border-box">Não abriu? Chamar no WhatsApp</a></div></div></div></div></div></div>
+</div>
+<script>
+(function () {
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(v, t) { v = Math.round(v); var s = v.toLocaleString('pt-BR'); return t === 'brl' ? 'R$ ' + s : s; }
+  function contar(raiz) {
+    raiz.querySelectorAll('[data-conta]').forEach(function (el) {
+      var alvo = Number(el.getAttribute('data-conta')), t = el.getAttribute('data-fmt');
+      if (reduz) { el.textContent = fmt(alvo, t); return; }
+      var i = 0, n = 20; el.textContent = fmt(0, t);
+      var id = setInterval(function () {
+        i++; el.textContent = fmt(alvo * (1 - Math.pow(1 - i / n, 3)), t);
+        if (i >= n) { clearInterval(id); el.textContent = fmt(alvo, t); }
+      }, 55);
+    });
+  }
+  function reanimar(raiz) {
+    raiz.querySelectorAll('.barx,.dr,.dring,.bar').forEach(function (el) {
+      el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    });
+  }
+  // abas do painel
+  var abas = document.querySelectorAll('[data-aba]');
+  abas.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.getAttribute('data-aba');
+      abas.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      document.querySelectorAll('[data-painel]').forEach(function (p) {
+        var on = p.getAttribute('data-painel') === a;
+        p.hidden = !on;
+        if (on) { reanimar(p); contar(p); }
+      });
+      document.querySelectorAll('[data-side]').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-side') === a); });
+      document.querySelectorAll('[data-dica]').forEach(function (d) { d.parentNode.removeChild(d); });
+    });
+  });
+  var visivel = document.querySelector('[data-painel]:not([hidden])');
+  if (visivel) { contar(visivel); }
+  // pop-up de demonstração
+  var modal = document.querySelector('[data-modal]'), anterior = null;
+  function abrir() {
+    if (!modal) { return; }
+    anterior = document.activeElement; modal.hidden = false; document.body.style.overflow = 'hidden';
+    var campo = modal.querySelector('input'); if (campo) { setTimeout(function () { campo.focus(); }, 60); }
+  }
+  function fechar() {
+    if (!modal) { return; }
+    modal.hidden = true; document.body.style.overflow = '';
+    if (anterior && anterior.focus) { anterior.focus(); }
+  }
+  document.querySelectorAll('[data-abrir]').forEach(function (b) { b.addEventListener('click', abrir); });
+  if (modal) {
+    modal.querySelectorAll('[data-fechar]').forEach(function (b) {
+      b.addEventListener('click', function (e) { if (e.target === b) { fechar(); } });
+    });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal && !modal.hidden) { fechar(); } });
+  // formulário → WhatsApp
+  var rotulos = { nome: 'Nome', empresa: 'Empresa', whatsapp: 'WhatsApp', prioridade: 'Quero organizar', equipe: 'Equipe comercial' };
+  document.querySelectorAll('form[data-wa]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(f), l = ['Olá! Quero uma demonstração da Kyron.'];
+      Object.keys(rotulos).forEach(function (k) { var v = d.get(k); if (v) { l.push(rotulos[k] + ': ' + v); } });
+      window.open('https://wa.me/5551982148520?text=' + encodeURIComponent(l.join('\n')), '_blank', 'noopener');
+      var w = f.closest('.fwrap');
+      if (w) { w.querySelector('[data-form]').hidden = true; var ok = w.querySelector('[data-ok]'); ok.hidden = false; }
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

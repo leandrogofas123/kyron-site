@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Award, BarChart3, BookOpen, Building2, Headphones, Home, Library, LogOut, Sparkles, Trophy,
+  Award, BarChart3, BookOpen, Building2, Headphones, Home, Library, LogOut, Repeat2, Sparkles, Trophy,
 } from "lucide-react";
 
 import { acaoLogout } from "@/lib/auth/actions";
@@ -27,6 +27,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
 const ITENS_APRENDIZADO = [
   { href: "/academy", label: "Início", Icone: Home },
   { href: "/academy/trilhas", label: "Minhas trilhas", Icone: BookOpen },
+  { href: "/academy/revisao", label: "Revisão do dia", Icone: Repeat2 },
   { href: "/academy/novidades", label: "Novidades", Icone: Sparkles },
   { href: "/academy/progresso", label: "Meu progresso", Icone: BarChart3 },
 ] as const;

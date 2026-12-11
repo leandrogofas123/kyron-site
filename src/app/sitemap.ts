@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paginas: { url: string; priority: number; freq: "weekly" | "monthly" }[] = [
     { url: "/", priority: 1, freq: "weekly" },
     { url: "/sistemas", priority: 0.9, freq: "monthly" },
+    { url: "/cursos", priority: 0.8, freq: "weekly" },
     { url: "/metodo", priority: 0.8, freq: "monthly" },
     { url: "/planos", priority: 0.8, freq: "monthly" },
     { url: "/por-que-a-kyron", priority: 0.7, freq: "monthly" },

@@ -43,7 +43,7 @@ export default async function AppConquistasPage() {
               <h3>{c.nome}</h3>
               <p>{c.descricao}</p>
               {c.conquistada && c.conquistadoEm && (
-                <p style={{ marginTop: 8, fontSize: 8, color: "var(--academy-dim)" }}>Conquistada em {dataBR(c.conquistadoEm)}</p>
+                <p style={{ marginTop: 8, fontSize: 12, color: "var(--academy-dim)" }}>Conquistada em {dataBR(c.conquistadoEm)}</p>
               )}
             </div>
           </article>

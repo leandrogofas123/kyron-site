@@ -12,6 +12,8 @@
 import { randomBytes, scryptSync } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 
+import { semearCursosModelo } from "./seed-cursos.mjs";
+
 const db = new PrismaClient();
 
 function gerarHash(senha) {
@@ -238,9 +240,22 @@ async function semearAcademy() {
   }
 }
 
+/** Modelos de curso (rascunho, só a equipe vê) — ver prisma/seed-cursos.mjs. */
+async function semearCursos() {
+  try {
+    const empresa = await db.empresa.findUnique({ where: { slug: "kyron" } });
+    if (!empresa) return;
+    const criados = await semearCursosModelo(db, empresa.id);
+    if (criados) console.log(`  Academy: ${criados} modelo(s) de curso criado(s) em rascunho.`);
+  } catch (e) {
+    console.error("  Falha ao semear modelos de curso (ignorado):", e?.message ?? e);
+  }
+}
+
 async function main() {
   await semearAuth();
   await semearAcademy();
+  await semearCursos();
 
   console.log("Semeando categorias…");
   const idPorSlug = {};

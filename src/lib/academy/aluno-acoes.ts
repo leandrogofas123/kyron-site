@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { guardaAcademy } from "../auth/areas";
 import { buscarConteudoAcademy, type ResultadoBuscaAluno } from "./aluno-dados";
-import { concluirAula, registrarHeartbeat, responderQuiz } from "./progresso";
+import { concluirAula, registrarHeartbeat, responderQuiz, responderRevisao, type ResultadoRevisao } from "./progresso";
 
 /**
  * Server Actions do lado do ALUNO (Kyron Academy V2). Equivalente funcional
@@ -43,4 +43,14 @@ export async function acaoBuscarAcademy(termo: string): Promise<ResultadoBuscaAl
   const usuario = await guardaAcademy();
   if (!usuario.aprovado) return [];
   return buscarConteudoAcademy(termo);
+}
+
+/** Revisão do dia (repetição espaçada) — ver progresso.ts. */
+export async function acaoResponderRevisao(respostas: Record<number, number>): Promise<ResultadoRevisao> {
+  const usuario = await guardaAcademy();
+  if (!usuario.aprovado) return { ok: false, motivo: "Conta ainda não aprovada." };
+  const r = await responderRevisao(usuario.id, respostas);
+  revalidatePath("/academy");
+  revalidatePath("/academy/progresso");
+  return r;
 }

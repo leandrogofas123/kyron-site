@@ -3,6 +3,7 @@ import "server-only";
 import { db } from "../db";
 import { empresaPadrao } from "./dados";
 import { nivelPorXp } from "./progresso";
+import { progressoNivel, sequenciaVigente } from "./regras-puras";
 
 /**
  * Leitura do conteúdo da Kyron Academy (V2) — lado do ALUNO.
@@ -68,13 +69,21 @@ export async function getPerfilAluno(usuarioId: number) {
   return {
     xpTotal,
     nivel: perfil?.nivel ?? nivelPorXp(xpTotal),
-    streakDias: perfil?.streakDias ?? 0,
+    // Sequência real de hoje: se já furou, mostra 0 (o perfil só atualiza na próxima atividade).
+    streakDias: sequenciaVigente({
+      streak: perfil?.streakDias ?? 0,
+      ultimoAcessoEm: perfil?.ultimoAcessoEm ?? null,
+      congeladoEm: perfil?.congelaStreakAte ?? null,
+      agora: new Date(),
+    }),
+    proximoNivel: progressoNivel(xpTotal),
   };
 }
 
 const ORIGEM_XP: Record<string, string> = {
   aula: "Aula concluída", modulo: "Módulo completo", trilha: "Trilha completa",
   quiz: "Quiz aprovado", streak: "Dia de estudo", manual: "Concedido pela equipe Kyron",
+  revisao: "Revisão do dia",
 };
 
 /** Histórico recente de XP — para a página /academy/progresso. */
@@ -120,8 +129,10 @@ export async function getTrilhaAluno(slug: string, usuarioId: number) {
 }
 
 export async function getAulaAluno(slug: string, usuarioId: number) {
+  // Aula só abre se o módulo e a trilha também estiverem publicados — uma aula
+  // publicada dentro de uma trilha em rascunho não pode vazar para o aluno.
   const aula = await db.aula.findFirst({
-    where: { slug, status: "PUBLICADO" },
+    where: { slug, status: "PUBLICADO", modulo: { status: "PUBLICADO", trilha: { status: "PUBLICADO" } } },
     include: {
       modulo: { include: { trilha: true } },
       preRequisitos: { include: { dependeDe: { select: { id: true, titulo: true, slug: true } } } },
@@ -141,6 +152,17 @@ export async function getAulaAluno(slug: string, usuarioId: number) {
   const pendente = aula.preRequisitos.find((p) => !concluidasSet.has(p.dependeDeId));
 
   const progresso = await db.progresso.findUnique({ where: { usuarioId_aulaId: { usuarioId, aulaId: aula.id } } });
+
+  // Próxima aula publicada da mesma trilha (ordem do módulo, depois da aula) —
+  // para o botão "Próxima aula" depois de concluir.
+  const modulosDaTrilha = await db.modulo.findMany({
+    where: { trilhaId: aula.modulo.trilhaId, status: "PUBLICADO" },
+    orderBy: { ordem: "asc" },
+    select: { aulas: { where: { status: "PUBLICADO" }, orderBy: { ordem: "asc" }, select: { id: true, slug: true, titulo: true } } },
+  });
+  const sequencia = modulosDaTrilha.flatMap((m) => m.aulas);
+  const posicao = sequencia.findIndex((a) => a.id === aula.id);
+  const proximaAula = posicao >= 0 ? sequencia[posicao + 1] ?? null : null;
 
   // Nunca envia qual alternativa é correta para o cliente.
   const quiz = aula.quiz
@@ -162,6 +184,7 @@ export async function getAulaAluno(slug: string, usuarioId: number) {
     progresso,
     quiz,
     bloqueadaPor: pendente ? pendente.dependeDe : null,
+    proximaAula: proximaAula ? { slug: proximaAula.slug, titulo: proximaAula.titulo } : null,
   };
 }
 
@@ -199,7 +222,7 @@ export type NovidadeAluno = {
 export async function getNovidadesAluno(limite = 6): Promise<NovidadeAluno[]> {
   const [aulas, posts] = await Promise.all([
     db.aula.findMany({
-      where: { status: "PUBLICADO" },
+      where: { status: "PUBLICADO", modulo: { status: "PUBLICADO", trilha: { status: "PUBLICADO" } } },
       orderBy: { publicadoEm: "desc" },
       take: limite,
       select: { id: true, slug: true, titulo: true, resumo: true, tipo: true, publicadoEm: true, criadoEm: true },
@@ -257,7 +280,7 @@ export async function buscarConteudoAcademy(termoBruto: string): Promise<Resulta
       select: { slug: true, nome: true },
     }),
     db.aula.findMany({
-      where: { status: "PUBLICADO", titulo: contem },
+      where: { status: "PUBLICADO", titulo: contem, modulo: { status: "PUBLICADO", trilha: { status: "PUBLICADO" } } },
       take: 5,
       select: { slug: true, titulo: true, tipo: true },
     }),

@@ -7,6 +7,7 @@ import { CONTATO, linkWhatsApp } from "@/lib/kyron/site";
 
 const CATALOGO = [
   { label: "Sistemas", href: "/sistemas" },
+  { label: "Cursos (Academy)", href: "/cursos" },
   { label: "Método", href: "/metodo" },
   { label: "Por que a Kyron", href: "/por-que-a-kyron" },
   { label: "Planos", href: "/planos" },

@@ -3,7 +3,10 @@ import "server-only";
 import { db } from "../db";
 import { SITE_URL } from "../kyron/site";
 import { enviarTemplate } from "../notificacao/servico";
-import { diaSeguinte, mesmoDia, NIVEIS, nivelPorXp } from "./regras-puras";
+import {
+  chaveDia, diaSeguinte, escolherPerguntasDoDia, inicioDoDia, mesmoDia, NIVEIS, nivelPorXp,
+  proximaSequencia, xpRevisao,
+} from "./regras-puras";
 
 /**
  * Progresso, XP e streak do aluno (Kyron Academy V2).
@@ -12,6 +15,7 @@ import { diaSeguinte, mesmoDia, NIVEIS, nivelPorXp } from "./regras-puras";
  * - XP nasce SEMPRE de EventoXP (ledger). Nunca somar direto no perfil.
  * - Concluir aula exige ≥90% assistido (antifraude: clique sem tempo é rejeitado).
  * - Streak: 1 congelamento por mês; XP de "dia com atividade" só 1x/dia.
+ * - "Dia" é sempre o dia de São Paulo (regras-puras.ts), não o do servidor.
  *
  * NIVEIS/nivelPorXp/mesmoDia/diaSeguinte vêm de regras-puras.ts (sem Prisma
  * nem e-mail) — é a parte com teste automatizado (tests/academy-regras.test.mjs).
@@ -39,36 +43,30 @@ async function concederXp(usuarioId: number, tipo: string, xp: number, refTipo?:
 }
 
 /**
- * Marca atividade do dia: streak +1 (dia seguinte), reset (dia não seguinte)
- * ou congelamento (1x/mês, quando faltou 1 dia). Concede +5 XP na 1ª
- * atividade do dia, com bônus ×1,2 a partir de 7 dias seguidos.
+ * Marca atividade do dia: streak +1 (dia seguinte), congelamento (1x/mês,
+ * quando faltou exatamente 1 dia) ou reinício. Concede +5 XP na 1ª atividade
+ * do dia, com bônus ×1,2 a partir de 7 dias seguidos. A regra está em
+ * `proximaSequencia` (regras-puras.ts, com teste).
  */
 async function marcarAtividadeDoDia(usuarioId: number) {
   const perfil = await perfilDoAluno(usuarioId);
   const agora = new Date();
-  if (perfil.ultimoAcessoEm && mesmoDia(perfil.ultimoAcessoEm, agora)) return; // já contabilizado hoje
+  const r = proximaSequencia({
+    streak: perfil.streakDias,
+    ultimoAcessoEm: perfil.ultimoAcessoEm,
+    congeladoEm: perfil.congelaStreakAte, // campo guarda QUANDO o congelamento foi usado
+    agora,
+  });
+  if (!r.contaDia) return; // já contabilizado hoje
 
-  let streak = perfil.streakDias;
-  if (perfil.ultimoAcessoEm && diaSeguinte(perfil.ultimoAcessoEm, agora)) {
-    streak += 1;
-  } else if (
-    perfil.ultimoAcessoEm &&
-    perfil.congelaStreakAte &&
-    perfil.congelaStreakAte >= agora &&
-    !mesmoDia(perfil.ultimoAcessoEm, agora)
-  ) {
-    // Congelamento ativo: mantém a sequência mesmo com 1 dia de furo.
-    streak += 1;
-  } else if (perfil.ultimoAcessoEm) {
-    streak = 1; // furou sem congelamento: reinicia
-  } else {
-    streak = 1; // primeira atividade
-  }
-
-  const xpDia = streak >= 7 ? Math.round(5 * 1.2) : 5;
+  const xpDia = r.streak >= 7 ? Math.round(5 * 1.2) : 5;
   await db.alunoPerfil.update({
     where: { usuarioId },
-    data: { streakDias: streak, ultimoAcessoEm: agora },
+    data: {
+      streakDias: r.streak,
+      ultimoAcessoEm: agora,
+      ...(r.usouCongelamento ? { congelaStreakAte: agora } : {}),
+    },
   });
   await concederXp(usuarioId, "streak", xpDia);
 }
@@ -170,6 +168,8 @@ async function verificarModuloETrilhaCompletos(usuarioId: number, moduloId: numb
     await emitirCertificado(usuarioId, modulo.trilhaId);
     const trilhasConcluidas = await db.certificado.count({ where: { usuarioId } });
     await concederConquistasPorCriterio(usuarioId, "trilha-completa", trilhasConcluidas);
+    // "Trajetória Completa" (seed) usa o critério no plural — antes nunca era avaliado.
+    await concederConquistasPorCriterio(usuarioId, "trilhas-completas", trilhasConcluidas);
   }
 }
 
@@ -234,8 +234,7 @@ async function verificarConquistas(usuarioId: number) {
   const totalConcluidas = await db.progresso.count({ where: { usuarioId, status: "CONCLUIDA" } });
   await concederConquistasPorCriterio(usuarioId, "primeira-aula", totalConcluidas);
 
-  const hoje = new Date();
-  const inicioDia = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const inicioDia = inicioDoDia(new Date());
   const noDia = await db.progresso.count({
     where: { usuarioId, status: "CONCLUIDA", concluidoEm: { gte: inicioDia } },
   });
@@ -257,7 +256,7 @@ export async function responderQuiz(
   });
   if (!quiz) return { ok: false, motivo: "Quiz não encontrado." };
 
-  const inicioDia = new Date(); inicioDia.setHours(0, 0, 0, 0);
+  const inicioDia = inicioDoDia(new Date());
   const tentativasHoje = await db.tentativaQuiz.count({
     where: { usuarioId, quizId, criadoEm: { gte: inicioDia } },
   });
@@ -284,4 +283,103 @@ export async function responderQuiz(
   }
 
   return { ok: true, nota, aprovado };
+}
+
+/* ------------------------------------------------------------------------ */
+/* Revisão do dia — repetição espaçada                                       */
+/* ------------------------------------------------------------------------ */
+/*
+ * 3 perguntas por dia, sorteadas (de forma estável) entre os quizzes das aulas
+ * que o aluno JÁ concluiu. Relembrar o que já foi estudado em dias diferentes
+ * é o que fixa o conteúdo (efeito de espaçamento + prática de recuperação);
+ * é o mecanismo central de plataformas de varejo como Axonify e YOOBIC.
+ * XP: 5 por acerto (+5 se gabaritar), uma vez por dia — registrado no ledger
+ * como EventoXP tipo "revisao" (refId = acertos). Sem tabela nova.
+ */
+
+export type PerguntaRevisao = {
+  id: number;
+  enunciado: string;
+  alternativas: { id: number; texto: string }[];
+  aula: { titulo: string; slug: string };
+};
+
+async function revisaoFeitaHoje(usuarioId: number, agora: Date) {
+  return db.eventoXP.findFirst({
+    where: { usuarioId, tipo: "revisao", criadoEm: { gte: inicioDoDia(agora) } },
+    select: { xp: true, refId: true },
+  });
+}
+
+async function idsPerguntasDoDia(usuarioId: number, agora: Date) {
+  const pool = await db.quizPergunta.findMany({
+    where: {
+      alternativas: { some: { correta: true } },
+      quiz: { aula: { status: "PUBLICADO", modulo: { status: "PUBLICADO", trilha: { status: "PUBLICADO" } }, progresso: { some: { usuarioId, status: "CONCLUIDA" } } } },
+    },
+    select: { id: true },
+  });
+  const ids = pool.map((p) => p.id);
+  return { totalDisponivel: ids.length, escolhidas: escolherPerguntasDoDia(ids, usuarioId, chaveDia(agora)) };
+}
+
+export async function getRevisaoDoDia(usuarioId: number) {
+  const agora = new Date();
+  const [feita, { totalDisponivel, escolhidas }] = await Promise.all([
+    revisaoFeitaHoje(usuarioId, agora),
+    idsPerguntasDoDia(usuarioId, agora),
+  ]);
+  const linhas = escolhidas.length
+    ? await db.quizPergunta.findMany({
+        where: { id: { in: escolhidas } },
+        include: {
+          alternativas: { select: { id: true, texto: true } },
+          quiz: { select: { aula: { select: { titulo: true, slug: true } } } },
+        },
+      })
+    : [];
+  const porId = new Map(linhas.map((l) => [l.id, l]));
+  // Nunca envia qual alternativa é a correta antes da resposta.
+  const perguntas: PerguntaRevisao[] = escolhidas.flatMap((id) => {
+    const l = porId.get(id);
+    return l ? [{ id: l.id, enunciado: l.enunciado, alternativas: l.alternativas, aula: l.quiz.aula }] : [];
+  });
+  return {
+    feitaHoje: Boolean(feita),
+    acertosHoje: feita?.refId ?? null,
+    xpHoje: feita?.xp ?? null,
+    totalDisponivel,
+    perguntas,
+  };
+}
+
+export type ResultadoRevisao =
+  | { ok: true; acertos: number; total: number; xpGanho: number; gabarito: { perguntaId: number; corretaId: number | null; acertou: boolean }[] }
+  | { ok: false; motivo: string };
+
+export async function responderRevisao(usuarioId: number, respostas: Record<number, number>): Promise<ResultadoRevisao> {
+  const agora = new Date();
+  if (await revisaoFeitaHoje(usuarioId, agora)) return { ok: false, motivo: "Você já fez a revisão de hoje. Volte amanhã!" };
+
+  const { escolhidas } = await idsPerguntasDoDia(usuarioId, agora);
+  if (escolhidas.length === 0) return { ok: false, motivo: "Conclua uma aula com avaliação para liberar a revisão." };
+
+  const corretas = await db.quizAlternativa.findMany({
+    where: { perguntaId: { in: escolhidas }, correta: true },
+    select: { id: true, perguntaId: true },
+  });
+  const corretaPorPergunta = new Map(corretas.map((c) => [c.perguntaId, c.id]));
+  const gabarito = escolhidas.map((perguntaId) => {
+    const corretaId = corretaPorPergunta.get(perguntaId) ?? null;
+    return { perguntaId, corretaId, acertou: corretaId !== null && respostas[perguntaId] === corretaId };
+  });
+  const acertos = gabarito.filter((g) => g.acertou).length;
+  const xpGanho = xpRevisao(acertos, escolhidas.length);
+
+  await concederXp(usuarioId, "revisao", xpGanho, "Revisao", acertos);
+  await marcarAtividadeDoDia(usuarioId);
+  const perfil = await perfilDoAluno(usuarioId);
+  await concederConquistasPorCriterio(usuarioId, "streak", perfil.streakDias);
+
+  return { ok: true, acertos, total: escolhidas.length, xpGanho, gabarito };
 }

@@ -817,6 +817,7 @@ model Trilha {
   modulos      Modulo[]
   materiais    Material[]
   certificados Certificado[]
+  cursos       Curso[]
 
   @@unique([empresaId, slug])
   @@index([status])
@@ -992,13 +993,13 @@ model AlunoPerfil {
 }
 
 model Conquista {
-  id            Int    @id @default(autoincrement())
-  slug          String @unique
+  id            Int     @id @default(autoincrement())
+  slug          String  @unique
   nome          String
   descricao     String?
   icone         String?
   criterioTipo  String // primeira-aula | streak | aulas-dia | quiz-100 | trilha-completa
-  criterioValor Int    @default(0)
+  criterioValor Int     @default(0)
 
   alunos ConquistaAluno[]
 }
@@ -1026,6 +1027,42 @@ model Certificado {
 
   @@unique([usuarioId, trilhaId])
   @@index([codigo])
+}
+
+/// Curso à venda na vitrine pública (/cursos, menu "Academy" do site).
+/// O pagamento acontece FORA do site: `checkoutUrl` aponta para o checkout
+/// da plataforma escolhida (Kiwify, Hotmart, Mercado Pago…). Só PUBLICADO
+/// aparece na vitrine; `emBreve` mostra o curso sem botão de compra.
+/// `trilhaId` liga o curso à trilha da Academy com o conteúdo (opcional).
+model Curso {
+  id              Int            @id @default(autoincrement())
+  slug            String         @unique
+  titulo          String
+  subtitulo       String?
+  categoria       String         @default("Vendas") // Vendas | Inteligência artificial | Gestão | …
+  descricao       String?
+  paraQuem        String? // uma linha por perfil
+  aprendizados    String? // uma linha por resultado
+  ementa          String? // uma linha por módulo: "Título do módulo | o que cobre"
+  cargaHoraria    String?
+  formato         String? // "Online, no seu ritmo" | "Ao vivo" | …
+  precoCentavos   Int?
+  precoDeCentavos Int? // preço "de" riscado (opcional)
+  parcelamento    String? // ex.: "ou 12x de R$ 19,70"
+  checkoutUrl     String?
+  garantiaDias    Int            @default(7)
+  emBreve         Boolean        @default(false)
+  destaque        Boolean        @default(false)
+  ordem           Int            @default(0)
+  status          StatusConteudo @default(RASCUNHO)
+  trilhaId        Int?
+  trilha          Trilha?        @relation(fields: [trilhaId], references: [id], onDelete: SetNull)
+  publicadoEm     DateTime?
+  criadoEm        DateTime       @default(now())
+  atualizadoEm    DateTime       @updatedAt
+
+  @@index([status, ordem])
+  @@index([trilhaId])
 }
 
 /// Auditoria específica das ações administrativas da Academy.

@@ -14,7 +14,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  return { title: slug };
+  return { title: slug.replace(/-/g, " ") };
 }
 
 export default async function AppAulaPage({ params }: Props) {
@@ -54,11 +54,15 @@ export default async function AppAulaPage({ params }: Props) {
           youtubeId={aula.youtubeId}
           conteudoMd={aula.conteudoMd}
           percentualInicial={aula.progresso?.percentual ?? 0}
+          segundosIniciais={aula.progresso?.segundosAssistidos ?? 0}
+          proximaAula={aula.proximaAula}
           jaConcluida={aula.progresso?.status === "CONCLUIDA"}
           quiz={aula.quiz}
           onHeartbeat={heartbeat}
           onConcluir={concluir}
-          onResponderQuiz={responderQuiz ?? (async () => ({ ok: false, motivo: "Sem quiz nesta aula." }))}
+          // Só server actions podem ir para o componente cliente: uma função
+          // comum aqui derrubava (erro 500) toda aula sem quiz.
+          onResponderQuiz={responderQuiz}
         />
       )}
     </div>

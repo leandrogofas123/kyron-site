@@ -3,9 +3,8 @@ import Link from "next/link";
 export default function NotFound() {
   const destinos = [
     { label: "Início", href: "/" },
-    { label: "Produtos", href: "/produtos" },
-    { label: "iPhone seminovos", href: "/seminovos" },
-    { label: "Serviços", href: "/servicos" },
+    { label: "Sistemas", href: "/sistemas" },
+    { label: "Planos", href: "/planos" },
     { label: "Contato", href: "/contato" },
   ];
 
@@ -20,7 +19,7 @@ export default function NotFound() {
       </h1>
 
       <p className="mt-fluid-md max-w-[48ch] text-fluid-lg text-kyron-silver">
-        O produto pode ter saído do catálogo ou o link estar incorreto. Veja por
+        O link pode estar incorreto ou a página ter mudado de lugar. Veja por
         onde continuar:
       </p>
 

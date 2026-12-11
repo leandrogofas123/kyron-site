@@ -6,15 +6,16 @@ import { KYRON_COMPANY } from "@/lib/kyron/company";
 import { CONTATO, linkWhatsApp } from "@/lib/kyron/site";
 
 const CATALOGO = [
-  { label: "Produtos", href: "/produtos" },
-  { label: "iPhone seminovos", href: "/seminovos" },
-  { label: "Assistência", href: "/servicos" },
+  { label: "Sistemas", href: "/sistemas" },
+  { label: "Método", href: "/metodo" },
+  { label: "Por que a Kyron", href: "/por-que-a-kyron" },
+  { label: "Planos", href: "/planos" },
 ];
 
 const EMPRESA = [
-  { label: "Sobre a Kyron", href: "/sobre" },
+  { label: "Kyron Academy", href: "/academy/login" },
+  { label: "Kyron ERP", href: "/erp/entrar" },
   { label: "Contato", href: "/contato" },
-  { label: "Pedir orçamento", href: "/orcamento" },
 ];
 
 export function Footer() {
@@ -26,16 +27,16 @@ export function Footer() {
       <div className="container-kyron">
         <div className="grid-fluida-4 [--gap:var(--spacing-fluid-lg)]">
           <div>
-            <Logo altura={34} />
+            <Logo variante="company" altura={32} />
             <p className="mt-fluid-sm max-w-[34ch] text-fluid-xs text-kyron-silver/70">
-              Apple, casa inteligente, áudio e serviços de instalação em Santa
-              Cruz do Sul e região.
+              Sistemas sob medida, atendimento com IA e consultoria comercial.
+              Santa Cruz do Sul/RS, atendendo todo o Brasil.
             </p>
           </div>
 
           <div>
             <h2 className="kyron-label mb-fluid-xs text-fluid-2xs text-kyron-silver/50">
-              Catálogo
+              Navegar
             </h2>
             <ul>
               {CATALOGO.map((item) => (
@@ -53,7 +54,7 @@ export function Footer() {
 
           <div>
             <h2 className="kyron-label mb-fluid-xs text-fluid-2xs text-kyron-silver/50">
-              A loja
+              Acessos
             </h2>
             <ul>
               {EMPRESA.map((item) => (
@@ -106,7 +107,7 @@ export function Footer() {
 
         <div className="mt-fluid-lg flex flex-wrap justify-between gap-fluid-xs border-t border-[var(--kyron-hairline)] pt-fluid-md text-fluid-2xs text-kyron-silver/55">
           <p>
-            © {ano} {KYRON_COMPANY.nomeFantasia} · {KYRON_COMPANY.razaoSocial}
+            © {ano} Kyron Company · CNPJ {KYRON_COMPANY.cnpj}
           </p>
           <p className="flex flex-wrap gap-fluid-xs">
             <Link href="/politica-de-privacidade" className="inline-block py-1.5 hover:text-kyron-silver">

@@ -10,7 +10,7 @@ import { ImageResponse } from "next/og";
  */
 
 export const alt =
-  "Kyron Tecnologia — Apple, Casa Inteligente e Automação em Santa Cruz do Sul";
+  "Kyron Company — Sistemas sob medida, CRM e atendimento com IA";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default function OpengraphImage() {
             fontSize: 150,
             fontWeight: 800,
             letterSpacing: 16,
-            color: "#FFFFFF",
+            color: "#f4f6ef",
           }}
         >
           KYRON
@@ -51,7 +51,7 @@ export default function OpengraphImage() {
             color: "#7cff00",
           }}
         >
-          TECNOLOGIA
+          COMPANY
         </div>
         <div
           style={{
@@ -61,7 +61,7 @@ export default function OpengraphImage() {
             color: "#c8d5ce",
           }}
         >
-          Apple · Seminovos · Casa Inteligente · Áudio
+          CRM · Atendimento com IA · Gestão · Academy
         </div>
         <div
           style={{
@@ -71,7 +71,7 @@ export default function OpengraphImage() {
             color: "#95aea1",
           }}
         >
-          Santa Cruz do Sul · RS
+          Santa Cruz do Sul · RS · todo o Brasil
         </div>
       </div>
     ),

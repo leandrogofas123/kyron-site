@@ -1,40 +1,30 @@
-import { FloatingWhatsApp } from "@/components/catalogo/FloatingWhatsApp";
-import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Analytics } from "@/components/site/Analytics";
-import { AvisoLoja } from "@/components/site/AvisoLoja";
 import { ConsentimentoCookies } from "@/components/site/ConsentimentoCookies";
 import { ShellSite } from "@/components/site/ShellSite";
 import { KYRON_COMPANY } from "@/lib/kyron/company";
 import { CONTATO, SITE_URL } from "@/lib/kyron/site";
 
 /**
- * Casca da loja pública — cabeçalho, rodapé, WhatsApp flutuante, assistente,
- * cookies e medição. Aplica-se a tudo dentro de (site), nunca ao /admin.
+ * Casca das páginas em Next do site da Kyron Company (a home e as páginas
+ * institucionais são HTML estático em public/site). Nunca vale no /erp nem na
+ * /academy, que têm casca própria.
  */
-
-/**
- * Schema LocalBusiness — loja física. É o que o Google usa na busca local
- * ("loja de iphone em santa cruz do sul") e no painel do Maps. Só dados
- * verificáveis; horário e geo entram quando confirmados.
- */
-const schemaLoja = {
+const schemaEmpresa = {
   "@context": "https://schema.org",
-  "@type": ["Store", "LocalBusiness"],
-  name: KYRON_COMPANY.nomeFantasia,
+  "@type": "Organization",
+  name: "Kyron Company",
   legalName: KYRON_COMPANY.razaoSocial,
   taxID: KYRON_COMPANY.cnpj,
   url: SITE_URL,
   logo: `${SITE_URL}/marca/kyron-horizontal.png`,
-  image: `${SITE_URL}/marca/kyron-horizontal.png`,
   description:
-    "Loja e integradora de tecnologia em Santa Cruz do Sul: Apple novos e seminovos, casa inteligente, áudio e serviços de instalação.",
+    "Sistemas sob medida, CRM, atendimento com IA e consultoria comercial. Santa Cruz do Sul/RS.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Santa Cruz do Sul",
     addressRegion: "RS",
     addressCountry: "BR",
   },
-  areaServed: { "@type": "City", name: "Santa Cruz do Sul" },
   ...(KYRON_COMPANY.whatsapp && {
     telephone: `+${KYRON_COMPANY.whatsapp.replace(/\D/g, "")}`,
   }),
@@ -53,16 +43,13 @@ export default function SiteLayout({
         Pular para o conteúdo
       </a>
 
-      <AvisoLoja />
       <ShellSite>{children}</ShellSite>
-      <FloatingWhatsApp />
-      <ChatWidget />
       <ConsentimentoCookies />
       <Analytics />
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaLoja) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaEmpresa) }}
       />
     </>
   );

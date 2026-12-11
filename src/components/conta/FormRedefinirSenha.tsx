@@ -19,7 +19,7 @@ export function FormRedefinirSenha({ token }: { token: string }) {
           {estado.mensagem}
         </p>
         <Link
-          href="/entrar"
+          href="/academy/login"
           className="kyron-label inline-block rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue"
         >
           Ir para o login

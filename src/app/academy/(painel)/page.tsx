@@ -1,12 +1,12 @@
 import {
-  ArrowRight, Award, BookOpen, Clock3, Compass, LayoutDashboard, LockKeyhole,
-  Play, Sparkles, Target, TrendingUp, Trophy,
+  ArrowRight, Award, BookOpen, CheckCircle2, Clock3, Compass, Flame, LayoutDashboard, LockKeyhole,
+  Play, Repeat2, Sparkles, Target, TrendingUp, Trophy,
 } from "lucide-react";
 import Link from "next/link";
 
 import { getMateriaisAluno, getNovidadesAluno, getPerfilAluno, getTrilhasAluno, type NovidadeAluno } from "@/lib/academy/aluno-dados";
+import { getRevisaoDoDia } from "@/lib/academy/progresso";
 import { guardaAcademy } from "@/lib/auth/areas";
-import { getPosts } from "@/lib/manual";
 
 export const dynamic = "force-dynamic";
 
@@ -15,10 +15,13 @@ type TrilhaCard = Awaited<ReturnType<typeof getTrilhasAluno>>[number];
 export default async function AcademyPage() {
   const usuario = await guardaAcademy(); // aprovado já garantido pelo layout (painel)
 
-  const [posts, trilhas, materiais, novidades, perfil] = await Promise.all([
-    getPosts(), getTrilhasAluno(usuario.id), getMateriaisAluno(), getNovidadesAluno(4), getPerfilAluno(usuario.id),
+  const [trilhas, materiais, novidades, perfil, revisao] = await Promise.all([
+    getTrilhasAluno(usuario.id), getMateriaisAluno(), getNovidadesAluno(4), getPerfilAluno(usuario.id),
+    getRevisaoDoDia(usuario.id),
   ]);
-  const treinamentos = posts.filter((post) => Boolean(post.youtubeId));
+  const aulasTotal = trilhas.reduce((soma, t) => soma + t.totalAulas, 0);
+  const aulasFeitas = trilhas.reduce((soma, t) => soma + t.aulasConcluidas, 0);
+  const { proximoNivel } = perfil;
   const primeiroNome = usuario.nome.split(" ")[0] || usuario.nome;
   // Próxima trilha a concluir: a primeira não-100%, ou a primeira de todas se já concluiu tudo.
   const proximaTrilha = trilhas.find((t) => t.percentual < 100) ?? trilhas[0];
@@ -43,12 +46,26 @@ export default async function AcademyPage() {
 
       <ContinueCard alvo={proximaAulaGlobal} />
 
-      <section className="academy-stats" aria-label="Resumo do aprendizado">
-        <Stat icon={<TrendingUp size={19} />} tone="blue" label="Trilhas disponíveis" value={String(trilhas.length)} detail="N1 a N6" />
-        <Stat icon={<Play size={19} />} tone="violet" label="Aulas publicadas" value={String(treinamentos.length)} detail="Conteúdo em vídeo" />
-        <Stat icon={<BookOpen size={19} />} tone="green" label="Materiais práticos" value={String(materiais.length)} detail="Guias para consultar" />
+      <RevisaoCard revisao={revisao} />
+
+      {/* Números do ALUNO (o que ele já fez e o que falta), não do catálogo. */}
+      <section className="academy-stats" aria-label="Resumo do seu aprendizado">
         <Stat
-          icon={<Trophy size={19} />} tone="orange" label="Próxima trilha"
+          icon={<CheckCircle2 size={19} />} tone="green" label="Aulas concluídas"
+          value={aulasTotal ? `${aulasFeitas} de ${aulasTotal}` : "—"}
+          detail={aulasTotal ? `${Math.round((aulasFeitas / aulasTotal) * 100)}% das trilhas abertas` : "Trilhas em preparação"}
+        />
+        <Stat
+          icon={<TrendingUp size={19} />} tone="violet" label="Nível" value={perfil.nivel}
+          detail={proximoNivel.proximo ? `Faltam ${proximoNivel.faltam} XP para ${proximoNivel.proximo}` : "Nível máximo"}
+        />
+        <Stat
+          icon={<Flame size={19} />} tone="orange" label="Sequência"
+          value={`${perfil.streakDias} dia${perfil.streakDias === 1 ? "" : "s"}`}
+          detail={perfil.streakDias > 0 ? "Estude hoje para manter" : "Uma aula ou revisão começa"}
+        />
+        <Stat
+          icon={<Trophy size={19} />} tone="blue" label="Próxima trilha"
           value={proximaTrilha?.nivel ?? "—"} detail={proximaTrilha?.nome ?? "Em preparação"}
         />
       </section>
@@ -113,6 +130,20 @@ function ContinueCard({ alvo }: { alvo: TrilhaCard | null | undefined }) {
       </div>
       <span className="academy-track-number">{alvo?.nivel ?? "01"}</span>
     </section>
+  );
+}
+
+function RevisaoCard({ revisao }: { revisao: Awaited<ReturnType<typeof getRevisaoDoDia>> }) {
+  if (revisao.totalDisponivel === 0 && !revisao.feitaHoje) return null; // ainda não há o que revisar
+  return (
+    <Link href="/academy/revisao" className={`academy-revisao-card ${revisao.feitaHoje ? "feita" : ""}`}>
+      <span>{revisao.feitaHoje ? <CheckCircle2 size={20} /> : <Repeat2 size={20} />}</span>
+      <div>
+        <b>{revisao.feitaHoje ? "Revisão de hoje feita" : "Revisão do dia: 3 perguntas, 2 minutos"}</b>
+        <small>{revisao.feitaHoje ? `+${revisao.xpHoje ?? 0} XP. Amanhã tem mais.` : "Relembre o que já estudou e mantenha sua sequência."}</small>
+      </div>
+      {!revisao.feitaHoje && <em>Fazer agora <ArrowRight size={14} /></em>}
+    </Link>
   );
 }
 

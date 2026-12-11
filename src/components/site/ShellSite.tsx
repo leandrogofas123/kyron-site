@@ -13,6 +13,7 @@ import { TemaToggle } from "./TemaToggle";
  */
 const MENU = [
   { label: "Sistemas", href: "/sistemas" },
+  { label: "Academy", href: "/cursos" },
   { label: "Método", href: "/metodo" },
   { label: "Por que a Kyron", href: "/por-que-a-kyron" },
   { label: "Planos", href: "/planos" },

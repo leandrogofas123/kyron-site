@@ -2,6 +2,10 @@ import "server-only";
 
 import { db } from "../db";
 import { empresaPadrao } from "./dados";
+import { chaveDia, sequenciaVigente, situacaoAluno, type SituacaoAluno } from "./regras-puras";
+
+/** Aluno = papel CLIENTE aprovado (equipe e master ficam fora das médias). */
+const FILTRO_ALUNO = { aprovado: true, papeis: { some: { papel: { chave: "CLIENTE" } } } };
 
 /**
  * Relatórios da Kyron Academy — leitura pura, sem efeito colateral.
@@ -17,7 +21,7 @@ export async function conclusaoPorTrilha() {
     orderBy: { ordem: "asc" },
     include: { modulos: { include: { aulas: { where: { status: "PUBLICADO" } } } } },
   });
-  const alunosAprovados = await db.usuario.count({ where: { aprovado: true } });
+  const alunosAprovados = await db.usuario.count({ where: FILTRO_ALUNO });
 
   return Promise.all(
     trilhas.map(async (t) => {
@@ -25,7 +29,7 @@ export async function conclusaoPorTrilha() {
       if (aulaIds.length === 0 || alunosAprovados === 0) {
         return { id: t.id, nome: t.nome, nivel: t.nivel, status: t.status, conclusaoMedia: 0, aulas: aulaIds.length };
       }
-      const concluidas = await db.progresso.count({ where: { aulaId: { in: aulaIds }, status: "CONCLUIDA" } });
+      const concluidas = await db.progresso.count({ where: { aulaId: { in: aulaIds }, status: "CONCLUIDA", usuario: FILTRO_ALUNO } });
       const possivel = aulaIds.length * alunosAprovados;
       return {
         id: t.id, nome: t.nome, nivel: t.nivel, status: t.status,
@@ -68,12 +72,82 @@ export async function alunosInativos() {
   cortes.d30.setDate(cortes.d30.getDate() - 30);
 
   const [total, comPerfil, inativos7, inativos14, inativos30] = await Promise.all([
-    db.usuario.count({ where: { aprovado: true } }),
-    db.alunoPerfil.count({ where: { usuario: { aprovado: true } } }),
-    db.alunoPerfil.count({ where: { usuario: { aprovado: true }, ultimoAcessoEm: { lt: cortes.d7 } } }),
-    db.alunoPerfil.count({ where: { usuario: { aprovado: true }, ultimoAcessoEm: { lt: cortes.d14 } } }),
-    db.alunoPerfil.count({ where: { usuario: { aprovado: true }, ultimoAcessoEm: { lt: cortes.d30 } } }),
+    db.usuario.count({ where: FILTRO_ALUNO }),
+    db.alunoPerfil.count({ where: { usuario: FILTRO_ALUNO, ultimoAcessoEm: { not: null } } }),
+    db.alunoPerfil.count({ where: { usuario: FILTRO_ALUNO, ultimoAcessoEm: { lt: cortes.d7 } } }),
+    db.alunoPerfil.count({ where: { usuario: FILTRO_ALUNO, ultimoAcessoEm: { lt: cortes.d14 } } }),
+    db.alunoPerfil.count({ where: { usuario: FILTRO_ALUNO, ultimoAcessoEm: { lt: cortes.d30 } } }),
   ]);
 
   return { total, nuncaComecou: total - comPerfil, inativos7, inativos14, inativos30 };
+}
+
+export type LinhaAluno = {
+  id: number; nome: string; email: string;
+  situacao: SituacaoAluno; ultimoEstudo: Date | null;
+  aulasConcluidas: number; aulasTotal: number; percentual: number;
+  xp: number; nivel: string; sequencia: number; certificados: number;
+};
+
+const PRIORIDADE: Record<SituacaoAluno, number> = { inativo: 0, atencao: 1, "nunca-comecou": 2, "em-dia": 3 };
+
+/**
+ * Uma linha por aluno — o que o gestor usa para cobrar e elogiar. Ordem:
+ * quem precisa de atenção primeiro (inativo, atenção, nunca começou), depois
+ * do menor para o maior progresso.
+ */
+export async function progressoPorAluno(): Promise<LinhaAluno[]> {
+  const empresa = await empresaPadrao();
+  const agora = new Date();
+  const [alunos, aulas] = await Promise.all([
+    db.usuario.findMany({
+      where: FILTRO_ALUNO,
+      select: { id: true, nome: true, email: true, alunoPerfil: true },
+      orderBy: { nome: "asc" },
+    }),
+    db.aula.findMany({
+      where: { status: "PUBLICADO", modulo: { status: "PUBLICADO", trilha: { empresaId: empresa.id, status: "PUBLICADO" } } },
+      select: { id: true },
+    }),
+  ]);
+  if (alunos.length === 0) return [];
+
+  const aulaIds = aulas.map((a) => a.id);
+  const ids = alunos.map((a) => a.id);
+  const [concluidas, certificados] = await Promise.all([
+    aulaIds.length
+      ? db.progresso.groupBy({ by: ["usuarioId"], where: { usuarioId: { in: ids }, aulaId: { in: aulaIds }, status: "CONCLUIDA" }, _count: { _all: true } })
+      : Promise.resolve([] as { usuarioId: number; _count: { _all: number } }[]),
+    db.certificado.groupBy({ by: ["usuarioId"], where: { usuarioId: { in: ids } }, _count: { _all: true } }),
+  ]);
+  const feitasPor = new Map(concluidas.map((c) => [c.usuarioId, c._count._all]));
+  const certPor = new Map(certificados.map((c) => [c.usuarioId, c._count._all]));
+
+  return alunos
+    .map((a) => {
+      const p = a.alunoPerfil;
+      const feitas = feitasPor.get(a.id) ?? 0;
+      const ultimo = p?.ultimoAcessoEm ?? null;
+      return {
+        id: a.id, nome: a.nome, email: a.email,
+        situacao: situacaoAluno(ultimo, agora), ultimoEstudo: ultimo,
+        aulasConcluidas: feitas, aulasTotal: aulaIds.length,
+        percentual: aulaIds.length ? Math.round((feitas / aulaIds.length) * 100) : 0,
+        xp: p?.xpTotal ?? 0, nivel: p?.nivel ?? "Recruta",
+        sequencia: sequenciaVigente({ streak: p?.streakDias ?? 0, ultimoAcessoEm: ultimo, congeladoEm: p?.congelaStreakAte ?? null, agora }),
+        certificados: certPor.get(a.id) ?? 0,
+      };
+    })
+    .sort((x, y) => PRIORIDADE[x.situacao] - PRIORIDADE[y.situacao] || x.percentual - y.percentual || x.nome.localeCompare(y.nome));
+}
+
+export const ROTULO_SITUACAO: Record<SituacaoAluno, string> = {
+  "nunca-comecou": "Nunca começou", "em-dia": "Em dia", atencao: "Sem estudar há 8+ dias", inativo: "Inativo há 15+ dias",
+};
+
+/** Data do último estudo em dd/mm/aaaa (dia de São Paulo). */
+export function dataEstudo(d: Date | null): string {
+  if (!d) return "—";
+  const [a, m, dia] = chaveDia(d).split("-");
+  return `${dia}/${m}/${a}`;
 }

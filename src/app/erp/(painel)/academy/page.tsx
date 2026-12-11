@@ -40,6 +40,12 @@ export default async function ErpAcademyPage() {
             Biblioteca / materiais
           </Link>
           <Link
+            href="/erp/academy/cursos"
+            className="kyron-label inline-flex items-center rounded-kyron-sm border border-[var(--kyron-hairline-strong)] px-fluid-sm py-fluid-xs text-fluid-2xs text-kyron-silver transition-colors hover:border-[var(--kyron-blue-line)] hover:bg-kyron-blue/10 hover:text-kyron-white"
+          >
+            Cursos à venda
+          </Link>
+          <Link
             href="/erp/academy/conquistas"
             className="kyron-label inline-flex items-center rounded-kyron-sm border border-[var(--kyron-hairline-strong)] px-fluid-sm py-fluid-xs text-fluid-2xs text-kyron-silver transition-colors hover:border-[var(--kyron-blue-line)] hover:bg-kyron-blue/10 hover:text-kyron-white"
           >

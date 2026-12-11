@@ -54,7 +54,7 @@ export default async function AppProgressoPage() {
         <div className="academy-progress" style={{ marginTop: 10 }}>
           <span><i style={{ width: `${percentualNivel}%` }} /></span>
         </div>
-        {!ultimoNivel && <small style={{ display: "block", marginTop: 8, color: "var(--academy-dim)", fontSize: 10 }}>Faltam {proximo.minXp - perfil.xpTotal} XP para virar {proximo.nome}</small>}
+        {!ultimoNivel && <small style={{ display: "block", marginTop: 8, color: "var(--academy-dim)", fontSize: 12 }}>Faltam {proximo.minXp - perfil.xpTotal} XP para virar {proximo.nome}</small>}
       </section>
 
       <section className="academy-section">
@@ -86,7 +86,7 @@ export default async function AppProgressoPage() {
             <div key={e.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 18px", borderTop: "1px solid var(--academy-border-soft)", fontSize: 12 }}>
               <span style={{ color: "var(--academy-text)" }}>{e.descricao}</span>
               <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <small style={{ color: "var(--academy-dim)", fontSize: 10 }}>{dataBR(e.criadoEm)}</small>
+                <small style={{ color: "var(--academy-dim)", fontSize: 12 }}>{dataBR(e.criadoEm)}</small>
                 <b style={{ color: "var(--academy-blue-bright)" }}>+{e.xp} XP</b>
               </span>
             </div>

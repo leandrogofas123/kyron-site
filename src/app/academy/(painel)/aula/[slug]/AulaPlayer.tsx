@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 type Quiz = {
   id: number; notaMinima: number;
@@ -9,7 +10,7 @@ type Quiz = {
 };
 
 export function AulaPlayer({
-  aulaId, tipo, youtubeId, conteudoMd, percentualInicial, jaConcluida, quiz,
+  aulaId, tipo, youtubeId, conteudoMd, percentualInicial, segundosIniciais = 0, jaConcluida, quiz, proximaAula = null,
   onHeartbeat, onConcluir, onResponderQuiz,
 }: {
   aulaId: number;
@@ -17,21 +18,26 @@ export function AulaPlayer({
   youtubeId: string | null;
   conteudoMd: string | null;
   percentualInicial: number;
+  /** Tempo já registrado: a contagem continua de onde parou, não volta a zero a cada visita. */
+  segundosIniciais?: number;
   jaConcluida: boolean;
   quiz: Quiz | null;
+  proximaAula?: { slug: string; titulo: string } | null;
   onHeartbeat: (aulaId: number, segundos: number) => Promise<{ percentual: number }>;
   onConcluir: () => Promise<{ ok: boolean; xpGanho?: number; motivo?: string }>;
-  onResponderQuiz: (respostas: Record<number, number>) => Promise<{ ok: boolean; nota?: number; aprovado?: boolean; motivo?: string }>;
+  onResponderQuiz: ((respostas: Record<number, number>) => Promise<{ ok: boolean; nota?: number; aprovado?: boolean; motivo?: string }>) | null;
 }) {
   const [percentual, setPercentual] = useState(percentualInicial);
   const [concluida, setConcluida] = useState(jaConcluida);
   const [erro, setErro] = useState<string | null>(null);
   const [pend, start] = useTransition();
-  const segundos = useRef(0);
+  const segundos = useRef(segundosIniciais);
 
   useEffect(() => {
     if (tipo !== "VIDEO" || concluida) return;
     const t = setInterval(() => {
+      // Só conta tempo com a aula na tela: aba escondida não vale como "assistido".
+      if (document.visibilityState !== "visible") return;
       segundos.current += 15;
       onHeartbeat(aulaId, segundos.current).then((r) => setPercentual((p) => Math.max(p, r.percentual)));
     }, 15000);
@@ -48,8 +54,19 @@ export function AulaPlayer({
     });
   }
 
-  if (tipo === "QUIZ" && quiz) {
-    return <QuizBloco quiz={quiz} concluida={concluida} onResponder={onResponderQuiz} onConcluida={() => setConcluida(true)} />;
+  const seguir = concluida && proximaAula ? (
+    <Link href={`/academy/aula/${proximaAula.slug}`} className="academy-secondary" style={{ marginLeft: 10 }}>
+      Próxima aula: {proximaAula.titulo} <ArrowRight size={15} />
+    </Link>
+  ) : null;
+
+  if (tipo === "QUIZ" && quiz && onResponderQuiz) {
+    return (
+      <>
+        <QuizBloco quiz={quiz} concluida={concluida} onResponder={onResponderQuiz} onConcluida={() => setConcluida(true)} />
+        {seguir && <div style={{ marginTop: 14 }}>{seguir}</div>}
+      </>
+    );
   }
 
   return (
@@ -84,9 +101,12 @@ export function AulaPlayer({
 
       <div style={{ marginTop: 20 }}>
         {concluida ? (
-          <span className="academy-primary" style={{ background: "var(--academy-green)", border: "none" }}>
-            <CheckCircle2 size={16} /> Aula concluída
-          </span>
+          <>
+            <span className="academy-primary" style={{ background: "var(--academy-green)", border: "none" }}>
+              <CheckCircle2 size={16} /> Aula concluída
+            </span>
+            {seguir}
+          </>
         ) : (
           <button
             type="button"

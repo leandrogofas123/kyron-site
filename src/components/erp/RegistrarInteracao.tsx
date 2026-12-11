@@ -58,7 +58,7 @@ export function RegistrarInteracao({ clienteId }: { clienteId: number }) {
       <button
         type="submit"
         disabled={pendente}
-        className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-white transition-all hover:-translate-y-px disabled:opacity-50"
+        className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-kyron-on-blue transition-all hover:-translate-y-px disabled:opacity-50"
       >
         {pendente ? "Registrando…" : "Registrar"}
       </button>

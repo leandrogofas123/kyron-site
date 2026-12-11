@@ -10,7 +10,7 @@ export async function AvisoLoja() {
 
   return (
     <div className="bg-kyron-blue px-fluid-md py-fluid-2xs text-center">
-      <p className="text-fluid-2xs text-white">{texto}</p>
+      <p className="text-fluid-2xs text-kyron-on-blue">{texto}</p>
     </div>
   );
 }

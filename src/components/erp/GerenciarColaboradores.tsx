@@ -132,7 +132,7 @@ export function GerenciarColaboradores({
                     <button
                       type="submit"
                       disabled={redefinindo}
-                      className="kyron-label rounded-kyron-sm bg-kyron-blue px-3 text-fluid-2xs text-white disabled:opacity-50"
+                      className="kyron-label rounded-kyron-sm bg-kyron-blue px-3 text-fluid-2xs text-kyron-on-blue disabled:opacity-50"
                     >
                       {redefinindo ? "Salvando…" : "Salvar"}
                     </button>
@@ -225,7 +225,7 @@ export function GerenciarColaboradores({
           <button
             type="submit"
             disabled={criando}
-            className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px disabled:opacity-50"
+            className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px disabled:opacity-50"
           >
             {criando ? "Criando…" : "Conceder acesso"}
           </button>

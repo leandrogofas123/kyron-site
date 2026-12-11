@@ -128,7 +128,7 @@ function TrackCard({ trilha }: { trilha: TrilhaCard }) {
   const disponivel = trilha.totalAulas > 0;
   return (
     <article className="academy-track">
-      <div className="academy-track-art" style={trilha.corHex ? { background: `radial-gradient(circle at 66% 50%, ${trilha.corHex}4d, transparent 27%), linear-gradient(125deg,#0b1420,#12243a)` } : undefined}>
+      <div className="academy-track-art" style={trilha.corHex ? { background: `radial-gradient(circle at 66% 50%, ${trilha.corHex}4d, transparent 27%), linear-gradient(125deg,#0d1e17,#183429)` } : undefined}>
         <span>{trilha.sigla ?? trilha.nivel}</span><i /><small>KYRON ACADEMY</small>
       </div>
       <div className="academy-track-body">

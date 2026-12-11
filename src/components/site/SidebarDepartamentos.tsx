@@ -200,7 +200,7 @@ export function SidebarDepartamentos({
                         </span>
                         <span className="min-w-0 flex-1 truncate">{item.label}</span>
                         {destaque && (
-                          <span className="kyron-label shrink-0 rounded-full bg-kyron-blue px-1.5 py-0.5 text-[0.6rem] text-white">
+                          <span className="kyron-label shrink-0 rounded-full bg-kyron-blue px-1.5 py-0.5 text-[0.6rem] text-kyron-on-blue">
                             garantia
                           </span>
                         )}

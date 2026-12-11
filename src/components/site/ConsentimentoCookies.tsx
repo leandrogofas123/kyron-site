@@ -83,7 +83,7 @@ export function ConsentimentoCookies() {
               <button
                 type="button"
                 onClick={() => decidir(true)}
-                className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px"
+                className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px"
               >
                 Aceitar todos
               </button>
@@ -142,7 +142,7 @@ export function ConsentimentoCookies() {
                     type="checkbox"
                     checked={analytics}
                     onChange={(e) => setAnalytics(e.target.checked)}
-                    className="mt-1 h-5 w-5 shrink-0 accent-[#1e6bff]"
+                    className="mt-1 h-5 w-5 shrink-0 accent-[#7cff00]"
                     aria-label="Permitir cookies de medição de audiência"
                   />
                 </label>
@@ -154,7 +154,7 @@ export function ConsentimentoCookies() {
                 ref={primeiroBotao}
                 type="button"
                 onClick={() => decidir(analytics)}
-                className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px"
+                className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px"
               >
                 Salvar preferências
               </button>

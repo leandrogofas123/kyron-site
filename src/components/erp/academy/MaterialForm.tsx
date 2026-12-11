@@ -44,7 +44,7 @@ export function MaterialForm({ trilhas }: { trilhas: Array<{ id: number; nome: s
       {estado?.ok && <p className="text-fluid-2xs text-emerald-400">Material enviado.</p>}
 
       <button type="submit" disabled={pendente}
-        className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-white disabled:opacity-50">
+        className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-kyron-on-blue disabled:opacity-50">
         {pendente ? "Enviando…" : "Enviar material"}
       </button>
     </form>

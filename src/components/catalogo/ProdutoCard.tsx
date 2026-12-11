@@ -50,7 +50,7 @@ export function ProdutoCard({
             </span>
           )}
           {emPromocao && (
-            <span className="kyron-label rounded-full bg-kyron-blue px-fluid-xs py-1 text-fluid-2xs text-white">
+            <span className="kyron-label rounded-full bg-kyron-blue px-fluid-xs py-1 text-fluid-2xs text-kyron-on-blue">
               Oferta
             </span>
           )}

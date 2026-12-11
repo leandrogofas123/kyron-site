@@ -34,7 +34,7 @@ export default async function AppConquistasPage() {
               <span style={{
                 display: "inline-flex", width: 52, height: 52, borderRadius: "50%",
                 alignItems: "center", justifyContent: "center", marginBottom: 12,
-                background: c.conquistada ? "rgba(37,135,255,.14)" : "rgba(255,255,255,.04)",
+                background: c.conquistada ? "rgba(124,255,0,.14)" : "rgba(255,255,255,.04)",
                 color: c.conquistada ? "var(--academy-blue-bright)" : "var(--academy-dim)",
                 fontSize: c.icone ? 24 : undefined,
               }}>

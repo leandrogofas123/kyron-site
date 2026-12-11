@@ -29,9 +29,9 @@ export default async function ValidarCertificadoPage({ params }: Props) {
         @media print {
           .no-print { display: none !important; }
           body, main { background: #ffffff !important; }
-          .certificado-print { background: #ffffff !important; border-color: #1E6BFF !important; box-shadow: none !important; }
-          .certificado-print * { color: #0b0f14 !important; }
-          .certificado-print .certificado-selo { color: #1E6BFF !important; }
+          .certificado-print { background: #ffffff !important; border-color: #327500 !important; box-shadow: none !important; }
+          .certificado-print * { color: #0b1410 !important; }
+          .certificado-print .certificado-selo { color: #327500 !important; }
         }
       `}</style>
       <div className="certificado-print w-full max-w-[26rem] rounded-kyron-lg border border-[var(--kyron-hairline)] bg-kyron-graphite p-fluid-lg text-center">

@@ -47,7 +47,7 @@ export default async function ErpAcademyPage() {
           </Link>
           <Link
             href="/erp/academy/relatorios"
-            className="kyron-label inline-flex items-center rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-white transition-all hover:-translate-y-px"
+            className="kyron-label inline-flex items-center rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-kyron-on-blue transition-all hover:-translate-y-px"
           >
             Ver relatórios
           </Link>

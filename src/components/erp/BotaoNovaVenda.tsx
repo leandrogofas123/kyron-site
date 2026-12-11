@@ -29,7 +29,7 @@ export function BotaoNovaVenda({
       <button
         type="button"
         onClick={() => setModal(true)}
-        className="kyron-label inline-flex items-center gap-2 rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-xs text-white transition-all hover:-translate-y-px"
+        className="kyron-label inline-flex items-center gap-2 rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-xs text-kyron-on-blue transition-all hover:-translate-y-px"
       >
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M12 5v14M5 12h14" /></svg>
         {rotulo}

@@ -25,9 +25,9 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#060709",
+          backgroundColor: "#112820",
           backgroundImage:
-            "radial-gradient(circle at 50% 20%, rgba(30,107,255,0.30), transparent 62%)",
+            "radial-gradient(circle at 50% 20%, rgba(124,255,0,0.30), transparent 62%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -48,7 +48,7 @@ export default function OpengraphImage() {
             marginTop: 6,
             fontSize: 34,
             letterSpacing: 28,
-            color: "#1E6BFF",
+            color: "#7cff00",
           }}
         >
           TECNOLOGIA
@@ -58,7 +58,7 @@ export default function OpengraphImage() {
             display: "flex",
             marginTop: 52,
             fontSize: 32,
-            color: "#C9CDD4",
+            color: "#c8d5ce",
           }}
         >
           Apple · Seminovos · Casa Inteligente · Áudio
@@ -68,7 +68,7 @@ export default function OpengraphImage() {
             display: "flex",
             marginTop: 16,
             fontSize: 24,
-            color: "#9AA0A9",
+            color: "#95aea1",
           }}
         >
           Santa Cruz do Sul · RS

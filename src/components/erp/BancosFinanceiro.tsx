@@ -99,7 +99,7 @@ export function BancosFinanceiro({ bancos }: { bancos: Banco[] }) {
           <input name="descricao" className={inp} />
         </div>
         {estado?.erro && <p role="alert" className="text-fluid-2xs text-[var(--kyron-amber,#d9902f)]">{estado.erro}</p>}
-        <button type="submit" disabled={pend || bancos.length === 0} className="kyron-label mt-fluid-sm w-full rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-white disabled:opacity-50">
+        <button type="submit" disabled={pend || bancos.length === 0} className="kyron-label mt-fluid-sm w-full rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-kyron-on-blue disabled:opacity-50">
           {pend ? "Registrando…" : "Registrar movimentação"}
         </button>
       </form>

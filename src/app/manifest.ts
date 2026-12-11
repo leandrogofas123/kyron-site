@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Apple novos e seminovos, casa inteligente, áudio e serviços de instalação em Santa Cruz do Sul.",
     start_url: "/",
     display: "standalone",
-    background_color: "#060709",
-    theme_color: "#060709",
+    background_color: "#0d1c17",
+    theme_color: "#0d1c17",
     icons: [
       {
         src: "/marca/kyron-simbolo.png",

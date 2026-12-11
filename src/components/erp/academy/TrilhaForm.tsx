@@ -56,7 +56,7 @@ export function TrilhaForm({ trilha }: { trilha?: TrilhaEdit }) {
       <div className="grid grid-cols-1 gap-fluid-sm sm:grid-cols-3">
         <div>
           <label htmlFor="t-cor" className={rotulo}>Cor (hex)</label>
-          <input id="t-cor" name="corHex" defaultValue={trilha?.corHex ?? "#1E6BFF"} className={campo} />
+          <input id="t-cor" name="corHex" defaultValue={trilha?.corHex ?? "#7cff00"} className={campo} />
         </div>
         <div>
           <label htmlFor="t-regiao" className={rotulo}>Região do mapa</label>
@@ -70,7 +70,7 @@ export function TrilhaForm({ trilha }: { trilha?: TrilhaEdit }) {
 
       {estado?.erro && <p role="alert" className="text-fluid-sm text-[var(--kyron-amber,#d9902f)]">{estado.erro}</p>}
 
-      <button type="submit" disabled={pendente} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px disabled:opacity-50">
+      <button type="submit" disabled={pendente} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px disabled:opacity-50">
         {pendente ? "Salvando…" : trilha ? "Salvar alterações" : "Criar trilha"}
       </button>
     </form>

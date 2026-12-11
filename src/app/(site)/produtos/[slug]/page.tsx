@@ -127,7 +127,7 @@ export default async function PaginaProduto({ params }: Props) {
                 href={whats}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="kyron-label mt-fluid-lg inline-flex w-full items-center justify-center gap-fluid-xs rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(30,107,255,0.28)] sm:w-auto"
+                className="kyron-label mt-fluid-lg inline-flex w-full items-center justify-center gap-fluid-xs rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(124,255,0,0.28)] sm:w-auto"
               >
                 <IconeWhats />
                 Falar no WhatsApp
@@ -135,7 +135,7 @@ export default async function PaginaProduto({ params }: Props) {
             ) : (
               <Link
                 href="/contato"
-                className="kyron-label mt-fluid-lg inline-block rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white"
+                className="kyron-label mt-fluid-lg inline-block rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue"
               >
                 Entrar em contato
               </Link>

@@ -74,7 +74,7 @@ export function Header({
 
         <Link
           href={CTA_PRIMARIO.href}
-          className="kyron-label hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-2xs text-white transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(30,107,255,0.28)] sm:inline-flex"
+          className="kyron-label hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-2xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(124,255,0,0.28)] sm:inline-flex"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70" />

@@ -112,7 +112,7 @@ export function FormularioOrcamento({
       </div>
 
       <button type="submit" disabled={estado === "enviando"}
-        className="kyron-label w-full rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(30,107,255,0.28)] disabled:opacity-50 sm:w-auto">
+        className="kyron-label w-full rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(124,255,0,0.28)] disabled:opacity-50 sm:w-auto">
         {estado === "enviando" ? "Enviando…" : "Pedir orçamento"}
       </button>
 

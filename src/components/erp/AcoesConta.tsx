@@ -13,7 +13,7 @@ export function AcoesConta({ contaId }: { contaId: number }) {
         type="button"
         disabled={pendente}
         onClick={() => start(async () => void (await acaoBaixarConta(contaId)))}
-        className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-1 text-fluid-2xs text-white transition-all hover:-translate-y-px disabled:opacity-50"
+        className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-1 text-fluid-2xs text-kyron-on-blue transition-all hover:-translate-y-px disabled:opacity-50"
       >
         Dar baixa
       </button>

@@ -184,11 +184,11 @@ export function ProdutoErpForm({
 
       <Bloco titulo="Publicação no site (SEO)">
         <label className="flex items-center gap-fluid-xs text-fluid-sm text-kyron-silver">
-          <input type="checkbox" name="ativo" value="on" defaultChecked={produto ? produto.ativo : true} className="h-4 w-4 accent-[#1e6bff]" />
+          <input type="checkbox" name="ativo" value="on" defaultChecked={produto ? produto.ativo : true} className="h-4 w-4 accent-[#7cff00]" />
           Publicar na loja
         </label>
         <label className="flex items-center gap-fluid-xs text-fluid-sm text-kyron-silver">
-          <input type="checkbox" name="destaque" value="on" defaultChecked={produto ? produto.destaque : false} className="h-4 w-4 accent-[#1e6bff]" />
+          <input type="checkbox" name="destaque" value="on" defaultChecked={produto ? produto.destaque : false} className="h-4 w-4 accent-[#7cff00]" />
           Destaque na home
         </label>
         <Campo id="ordem" label="Ordem de exibição">
@@ -218,7 +218,7 @@ export function ProdutoErpForm({
         <button
           type="submit"
           disabled={salvando}
-          className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all hover:-translate-y-px disabled:opacity-50"
+          className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all hover:-translate-y-px disabled:opacity-50"
         >
           {salvando ? "Salvando…" : produto ? "Salvar alterações" : "Cadastrar produto"}
         </button>

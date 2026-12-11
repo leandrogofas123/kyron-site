@@ -48,7 +48,7 @@ export default function SiteLayout({
     <>
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-kyron-sm focus:bg-kyron-blue focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-kyron-sm focus:bg-kyron-blue focus:px-4 focus:py-2 focus:text-kyron-on-blue"
       >
         Pular para o conteúdo
       </a>

@@ -16,7 +16,7 @@ export function BotaoVendido({ produtoId, vendido }: { produtoId: number; vendid
       className={`kyron-label rounded-full px-fluid-sm py-1 text-fluid-2xs transition-colors disabled:opacity-50 ${
         vendido
           ? "border border-[var(--kyron-hairline-strong)] text-kyron-silver hover:text-kyron-white"
-          : "bg-kyron-blue text-white hover:-translate-y-px"
+          : "bg-kyron-blue text-kyron-on-blue hover:-translate-y-px"
       }`}
     >
       {vendido ? "Reativar" : "Marcar vendido"}

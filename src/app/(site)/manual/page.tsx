@@ -137,7 +137,7 @@ function BarraConta({
       <div className="flex flex-wrap items-center justify-center gap-fluid-xs">
         <Link
           href="/entrar"
-          className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px"
+          className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px"
         >
           Entrar
         </Link>

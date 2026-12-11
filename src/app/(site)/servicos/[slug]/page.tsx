@@ -65,7 +65,7 @@ export default async function PaginaServico({ params }: Props) {
         <div className="mt-fluid-xl flex flex-wrap gap-fluid-xs">
           <Link
             href={`/orcamento?servico=${servico.slug}`}
-            className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(30,107,255,0.28)]"
+            className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(124,255,0,0.28)]"
           >
             Pedir orçamento
           </Link>

@@ -16,13 +16,20 @@
  * continua sendo atendido, e o texto ainda escala com a tela.
  */
 @theme {
-  /* Paleta oficial — Manual de Marca §4 */
-  --color-kyron-black: #060709;
-  --color-kyron-graphite: #14161b;
-  --color-kyron-surface: #1c1f26;
-  --color-kyron-silver: #c9cdd4;
-  --color-kyron-white: #f4f5f7;
-  --color-kyron-blue: #1e6bff;
+  /* Paleta oficial — manual KYRON VERTEX (dez/2026), a mesma do app.
+     Neon Volt #7CFF00, Deep Forest #112820, Mineral White #F4F6EF, Sage #8BADA0.
+     Os nomes antigos (black, graphite, blue…) ficaram por compatibilidade: são
+     papéis (fundo, cartão, acento), não cores. "kyron-blue" agora é o acento
+     verde da marca; "kyron-on-blue" é o texto sobre ele. */
+  --color-kyron-black: #0d1c17;    /* fundo da página (escuro) */
+  --color-kyron-graphite: #192e25; /* cartões */
+  --color-kyron-surface: #213a2f;
+  --color-kyron-silver: #a4b9ae;   /* texto secundário */
+  --color-kyron-white: #f4f6ef;    /* texto principal: Mineral White */
+  --color-kyron-blue: #7cff00;     /* acento: Neon Volt */
+  --color-kyron-on-blue: #112820;  /* texto sobre o acento: Deep Forest */
+  --color-kyron-forest: #112820;
+  --color-kyron-sage: #8bada0;
 
   /* Fonte padrão do sistema em tudo (site e ERP) — sem webfonts. */
   --font-system: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -60,10 +67,12 @@
 }
 
 :root {
-  --kyron-hairline: rgba(201, 205, 212, 0.11);
-  --kyron-hairline-strong: rgba(201, 205, 212, 0.22);
-  --kyron-blue-line: rgba(30, 107, 255, 0.4);
-  --kyron-blue-soft: rgba(30, 107, 255, 0.14);
+  --kyron-hairline: rgba(244, 246, 239, 0.1);
+  --kyron-hairline-strong: rgba(244, 246, 239, 0.2);
+  --kyron-blue-line: rgba(124, 255, 0, 0.45);
+  --kyron-blue-soft: rgba(124, 255, 0, 0.14);
+  --logo-accent: #7cff00;
+  --logo-ink: #f4f6ef;
 
   /* Largura máxima do conteúdo, em rem para acompanhar a fonte base. */
   --largura-conteudo: 75rem;
@@ -74,20 +83,26 @@
 /*
  * TEMA CLARO (fundo branco). As cores da marca são semânticas: kyron-white é
  * "texto", kyron-black é "fundo", etc. Então basta inverter os VALORES das
- * variáveis sob este seletor — nenhum componente precisa mudar. O azul da
- * marca permanece igual nos dois temas.
+ * variáveis sob este seletor — nenhum componente precisa mudar. O acento
+ * muda de tom (neon no escuro, verde profundo no claro), como no app.
  */
 :root[data-tema="claro"] {
-  --color-kyron-black: #f6f7f9; /* fundo da página */
+  --color-kyron-black: #f4f6ef; /* fundo da página: Mineral White */
   --color-kyron-graphite: #ffffff; /* fundo de cards */
-  --color-kyron-surface: #eceef2;
-  --color-kyron-silver: #55606e; /* texto secundário */
-  --color-kyron-white: #14161b; /* texto principal */
+  --color-kyron-surface: #e9eee3;
+  --color-kyron-silver: #52685c; /* texto secundário */
+  --color-kyron-white: #112820; /* texto principal: Deep Forest */
+  /* Regra do manual: neon não vira texto em fundo claro. No claro o acento
+     é o verde profundo #327500 (5,7:1 sobre branco), com texto branco. */
+  --color-kyron-blue: #327500;
+  --color-kyron-on-blue: #ffffff;
 
-  --kyron-hairline: rgba(20, 22, 27, 0.12);
-  --kyron-hairline-strong: rgba(20, 22, 27, 0.24);
-  --kyron-blue-line: rgba(30, 107, 255, 0.45);
-  --kyron-blue-soft: rgba(30, 107, 255, 0.1);
+  --kyron-hairline: rgba(17, 40, 32, 0.12);
+  --kyron-hairline-strong: rgba(17, 40, 32, 0.24);
+  --kyron-blue-line: rgba(50, 117, 0, 0.45);
+  --kyron-blue-soft: rgba(50, 117, 0, 0.1);
+  --logo-accent: #327500;
+  --logo-ink: #112820;
 
   color-scheme: light;
 }

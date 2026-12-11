@@ -16,7 +16,7 @@ const INTERVALO_MS = 5000;
 const LIMIAR_SWIPE = 40;
 
 const CTA_CLASSE =
-  "kyron-label inline-flex items-center gap-2 rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(30,107,255,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kyron-blue";
+  "kyron-label inline-flex items-center gap-2 rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(124,255,0,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kyron-blue";
 
 /**
  * Carrossel de Automação Residencial da Home. Sem biblioteca externa.
@@ -275,7 +275,7 @@ function VisualBanner({ banner }: { banner: Banner }) {
 /** Painel da marca quando não há foto real: glow azul + ícone do tema. */
 function PainelGrafico({ icone }: { icone: IconeBanner }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_65%_35%,rgba(30,107,255,0.22),transparent_62%)]">
+    <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_65%_35%,rgba(124,255,0,0.22),transparent_62%)]">
       <span className="text-kyron-blue/90">
         <IconeTema icone={icone} />
       </span>

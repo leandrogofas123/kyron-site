@@ -29,7 +29,7 @@ export function ProdutoImagem({
       ) : (
         <div
           aria-hidden="true"
-          className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(30,107,255,0.08),transparent_70%)]"
+          className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(124,255,0,0.08),transparent_70%)]"
         >
           <span className="kyron-display text-[clamp(2rem,8vw,3.5rem)] tracking-[0.2em] text-kyron-silver/15">
             K

@@ -16,7 +16,7 @@ export function PageHero({
     <section className="relative overflow-hidden pb-fluid-md pt-fluid-lg">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 -top-[18vw] aspect-square w-[min(34rem,80vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(30,107,255,0.1),transparent_68%)]"
+        className="pointer-events-none absolute left-1/2 -top-[18vw] aspect-square w-[min(34rem,80vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(124,255,0,0.1),transparent_68%)]"
       />
 
       <div className="container-kyron relative flex flex-col items-center text-center">

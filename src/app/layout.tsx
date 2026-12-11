@@ -5,39 +5,36 @@ import { SITE_URL } from "@/lib/kyron/site";
 import "./globals.css";
 
 /*
- * Layout raiz — só o essencial que vale para TODAS as rotas (loja e ERP):
+ * Layout raiz — só o essencial que vale para TODAS as rotas (site, Academy e ERP):
  * <html> e <body>. A tipografia é a fonte padrão do sistema (globals.css),
- * sem webfonts. A casca visual da loja (cabeçalho, rodapé, WhatsApp, robô,
- * cookies) vive em (site)/layout.tsx, para NÃO aparecer no ERP.
+ * sem webfonts. A casca visual do site vive em (site)/layout.tsx, para NÃO aparecer no ERP.
  */
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Kyron Tecnologia — Apple, Casa Inteligente e Automação em Santa Cruz do Sul",
-    template: "%s | Kyron Tecnologia",
+    default: "Kyron Company — Sistemas sob medida, CRM e atendimento com IA",
+    template: "%s | Kyron Company",
   },
   description:
-    "Apple novos e seminovos, casa inteligente, áudio e serviços de instalação em Santa Cruz do Sul. Atendimento consultivo e conversa direta no WhatsApp.",
+    "A Kyron Company estrutura a operação comercial e constrói o sistema que ela precisa: CRM, atendimento com IA no WhatsApp e Instagram, serviço em campo e gestão.",
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: "Kyron Tecnologia",
+    siteName: "Kyron Company",
     url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Kyron Tecnologia — Apple, Casa Inteligente e Automação em Santa Cruz do Sul",
+    title: "Kyron Company — Sistemas sob medida, CRM e atendimento com IA",
     description:
-      "Apple novos e seminovos, casa inteligente, áudio e serviços de instalação. Conversa direta no WhatsApp.",
+      "CRM, atendimento com IA no WhatsApp e Instagram, serviço em campo e gestão, a partir do jeito que a sua empresa vende.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060709",
+  themeColor: "#0d1c17",
 };
 
 export default function RootLayout({

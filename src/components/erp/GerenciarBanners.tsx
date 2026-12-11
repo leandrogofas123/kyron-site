@@ -125,7 +125,7 @@ export function GerenciarBanners({ banners, posicoes }: { banners: Banner[]; pos
 
         {estado?.erro && <p role="alert" className="mt-fluid-xs text-fluid-2xs text-[var(--kyron-amber,#d9902f)]">{estado.erro}</p>}
         <div className="mt-fluid-md flex gap-fluid-xs">
-          <button type="submit" disabled={pend} className="kyron-label flex-1 rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-white disabled:opacity-50">
+          <button type="submit" disabled={pend} className="kyron-label flex-1 rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-kyron-on-blue disabled:opacity-50">
             {pend ? "Salvando…" : editando ? "Salvar alterações" : "Publicar banner"}
           </button>
           {editando && <button type="button" onClick={() => setEditando(null)} className="kyron-label rounded-kyron-sm border border-[var(--kyron-hairline-strong)] px-fluid-sm py-fluid-2xs text-fluid-2xs text-kyron-silver">Cancelar</button>}

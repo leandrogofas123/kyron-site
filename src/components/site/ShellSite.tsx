@@ -1,67 +1,55 @@
-"use client";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
-import { useEffect, useState, type ReactNode } from "react";
-
+import { EntrarMenu } from "./EntrarMenu";
 import { Footer } from "./Footer";
-import { Header } from "./Header";
-import { SidebarDepartamentos } from "./SidebarDepartamentos";
+import { Logo } from "./Logo";
+import { TemaToggle } from "./TemaToggle";
 
 /**
- * Casca da loja: cabeçalho + o MENU LATERAL (única navegação — não há barra de
- * menu no topo). No desktop o menu fica FIXO e aberto por padrão; um botão no
- * cabeçalho oculta/mostra. O estado é lembrado (localStorage) entre visitas e
- * persiste durante a navegação (o layout não remonta).
+ * Casca das páginas em Next do site (termos, senha, manual legado). A home e
+ * as páginas institucionais são HTML estático em public/site, com o mesmo topo:
+ * logo, menu, claro/escuro e o botão discreto "Entrar" (ERP ou Academy).
  */
+const MENU = [
+  { label: "Sistemas", href: "/sistemas" },
+  { label: "Método", href: "/metodo" },
+  { label: "Por que a Kyron", href: "/por-que-a-kyron" },
+  { label: "Planos", href: "/planos" },
+  { label: "Contato", href: "/contato" },
+];
+
 export function ShellSite({ children }: { children: ReactNode }) {
-  const [aberta, setAberta] = useState(false);
-
-  useEffect(() => {
-    try {
-      const salvo = localStorage.getItem("kyron_menu");
-      const desktop = window.matchMedia("(min-width: 1024px)").matches;
-      setAberta(salvo != null ? salvo === "1" : desktop);
-    } catch {
-      /* sem localStorage: segue fechado */
-    }
-  }, []);
-
-  const gravar = (v: boolean) => {
-    try {
-      localStorage.setItem("kyron_menu", v ? "1" : "0");
-    } catch {
-      /* ignore */
-    }
-  };
-
-  const alternar = () => setAberta((v) => { gravar(!v); return !v; });
-
   return (
-    <div className="site-recua">
-      <Header sidebarAberta={aberta} onAlternarSidebar={alternar} />
-
-      {/* "Orelhinha" azul ao lado da lateral — abrir/fechar no desktop. */}
-      <button
-        type="button"
-        onClick={alternar}
-        aria-label={aberta ? "Fechar menu lateral" : "Abrir menu lateral"}
-        aria-controls="departamentos-kyron"
-        aria-expanded={aberta}
-        style={{ left: aberta ? "17rem" : "0" }}
-        className="fixed top-1/2 z-40 hidden h-14 w-6 -translate-y-1/2 items-center justify-center rounded-r-kyron-sm bg-kyron-blue text-white shadow-[0_4px_16px_rgba(30,107,255,0.45)] transition-[left,width] duration-300 hover:w-7 lg:flex"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d={aberta ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
-        </svg>
-      </button>
-
-      <div className="flex">
-        <SidebarDepartamentos aberta={aberta} onFechar={() => { gravar(false); setAberta(false); }} />
-
-        <div className="min-w-0 flex-1">
-          <main id="conteudo">{children}</main>
-          <Footer />
+    <div>
+      <header className="sticky top-0 z-40 border-b border-[var(--kyron-hairline)] bg-kyron-black/90 backdrop-blur-[14px]">
+        <div className="container-kyron flex min-h-[3.75rem] flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2">
+          <Logo variante="company" altura={30} />
+          <nav aria-label="Principal" className="order-3 flex w-full gap-1 overflow-x-auto md:order-none md:w-auto">
+            {MENU.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="whitespace-nowrap rounded-full px-3.5 py-2 text-[0.88rem] font-medium text-kyron-silver transition-colors hover:bg-kyron-surface hover:text-kyron-white"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <TemaToggle />
+            <EntrarMenu />
+            <Link
+              href="/contato"
+              className="hidden h-9 items-center rounded-full bg-kyron-blue px-4 text-[0.85rem] font-semibold text-kyron-on-blue transition-transform hover:-translate-y-px sm:inline-flex"
+            >
+              Solicitar demonstração
+            </Link>
+          </div>
         </div>
-      </div>
+      </header>
+      <main id="conteudo">{children}</main>
+      <Footer />
     </div>
   );
 }

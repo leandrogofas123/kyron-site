@@ -15,7 +15,7 @@ const rotulo = "kyron-label mb-1 block text-fluid-2xs text-kyron-silver/60";
 const cartao =
   "rounded-kyron-md border border-[var(--kyron-hairline)] bg-kyron-graphite p-fluid-md";
 const botao =
-  "kyron-label w-full rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-white transition-all hover:-translate-y-px disabled:opacity-50";
+  "kyron-label w-full rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-kyron-on-blue transition-all hover:-translate-y-px disabled:opacity-50";
 
 export function FormsFinanceiro() {
   return (

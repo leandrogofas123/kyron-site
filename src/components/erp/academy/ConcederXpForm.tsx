@@ -27,7 +27,7 @@ export function ConcederXpForm({ usuarioId }: { usuarioId: number }) {
         <label className={rotulo}>Motivo (opcional)</label>
         <input name="motivo" placeholder="Ex.: bônus por ajudar colega" className={campo} />
       </div>
-      <button type="submit" disabled={pendente} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-white disabled:opacity-50">
+      <button type="submit" disabled={pendente} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-kyron-on-blue disabled:opacity-50">
         {pendente ? "Concedendo…" : "Conceder XP"}
       </button>
       {estado?.erro && <p role="alert" className="w-full text-fluid-2xs text-[var(--kyron-amber,#d9902f)]">{estado.erro}</p>}
@@ -53,7 +53,7 @@ export function ConcederConquistaForm({
           {conquistas.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
         </select>
       </div>
-      <button type="submit" disabled={pendente} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-white disabled:opacity-50">
+      <button type="submit" disabled={pendente} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-kyron-on-blue disabled:opacity-50">
         {pendente ? "Concedendo…" : "Conceder badge"}
       </button>
       {estado?.erro && <p role="alert" className="w-full text-fluid-2xs text-[var(--kyron-amber,#d9902f)]">{estado.erro}</p>}

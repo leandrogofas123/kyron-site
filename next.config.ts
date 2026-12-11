@@ -31,7 +31,12 @@ const nextConfig: NextConfig = {
     return [
       "/produtos", "/produtos/:slug*", "/seminovos", "/monte-seu-kit",
       "/servicos", "/servicos/:slug*", "/orcamento", "/sobre",
-    ].map((source) => ({ source, destination: "/", permanent: true, missing: foraDoApp }));
+    ].map((source) => ({ source, destination: "/", permanent: true, missing: foraDoApp })).concat(
+      // Login antigo da loja: quem tem conta entra pela Academy (o master entra nos dois).
+      ["/entrar", "/criar-conta"].map((source) => ({
+        source, destination: "/academy/login", permanent: false, missing: foraDoApp,
+      })),
+    );
   },
   async headers() {
     return [

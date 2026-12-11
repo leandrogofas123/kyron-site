@@ -111,7 +111,7 @@ export function ConferenciaNota({
                       disabled={op === "vincular" && item.sugestoes.length === 0}
                       className={`kyron-label rounded-[3px] px-2 py-1 transition-colors disabled:opacity-30 ${
                         acao === op
-                          ? "bg-kyron-blue text-white"
+                          ? "bg-kyron-blue text-kyron-on-blue"
                           : "text-kyron-silver hover:text-kyron-white"
                       }`}
                     >
@@ -174,7 +174,7 @@ export function ConferenciaNota({
       <button
         type="submit"
         disabled={confirmando}
-        className="kyron-label mt-fluid-lg rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all hover:-translate-y-px disabled:opacity-50"
+        className="kyron-label mt-fluid-lg rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all hover:-translate-y-px disabled:opacity-50"
       >
         {confirmando ? "Finalizando…" : "Finalizar entrada"}
       </button>

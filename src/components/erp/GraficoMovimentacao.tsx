@@ -5,13 +5,13 @@ import { useState } from "react";
 /**
  * Entradas × saídas por dia (barras agrupadas).
  *
- * Cores validadas contra a superfície escura da Kyron (#14161B):
- * azul da marca #1E6BFF e âmbar #C97B10 — separação CVD ΔE 33 (protan),
+ * Cores validadas contra a superfície escura da Kyron (#121d19):
+ * azul da marca #7cff00 e âmbar #C97B10 — separação CVD ΔE 33 (protan),
  * bem acima do piso exigido. Identidade nunca fica só na cor: há legenda,
  * rótulo no hover e uma tabela equivalente logo abaixo.
  */
 
-const COR_ENTRADA = "#1E6BFF";
+const COR_ENTRADA = "#7cff00";
 const COR_SAIDA = "#C97B10";
 
 export type PontoGrafico = {

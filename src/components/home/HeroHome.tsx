@@ -32,7 +32,7 @@ export function HeroHome() {
     <section className="relative overflow-hidden py-fluid-lg">
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-[10vw] -top-[8vw] aspect-square w-[min(38rem,80vw)] rounded-full bg-[radial-gradient(circle,rgba(30,107,255,0.14),transparent_66%)]"
+        className="pointer-events-none absolute -right-[10vw] -top-[8vw] aspect-square w-[min(38rem,80vw)] rounded-full bg-[radial-gradient(circle,rgba(124,255,0,0.14),transparent_66%)]"
       />
       <div className="container-kyron relative grid items-center gap-fluid-lg lg:grid-cols-[1.05fr_0.95fr]">
         {/* Texto */}
@@ -52,7 +52,7 @@ export function HeroHome() {
           <div className="mt-fluid-lg flex flex-wrap gap-fluid-xs">
             <Link
               href="/produtos"
-              className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(30,107,255,0.28)]"
+              className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(124,255,0,0.28)]"
             >
               Ver produtos
             </Link>
@@ -89,7 +89,7 @@ export function HeroHome() {
 
         {/* Visual */}
         <div className="relative">
-          <div className="relative mx-auto aspect-square w-full max-w-[28rem] overflow-hidden rounded-kyron-lg border border-[var(--kyron-hairline)] bg-[radial-gradient(circle_at_50%_38%,rgba(30,107,255,0.18),transparent_60%)]">
+          <div className="relative mx-auto aspect-square w-full max-w-[28rem] overflow-hidden rounded-kyron-lg border border-[var(--kyron-hairline)] bg-[radial-gradient(circle_at_50%_38%,rgba(124,255,0,0.18),transparent_60%)]">
             <Image
               src="/exemplos/iphone-novo.webp"
               alt="iPhone novo — toda a linha Apple na Kyron"
@@ -100,7 +100,7 @@ export function HeroHome() {
             />
             <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/70 to-transparent p-fluid-md">
               <span className="kyron-label text-fluid-2xs text-kyron-white">iPhone · toda a linha Apple</span>
-              <span className="kyron-label rounded-full bg-kyron-blue px-fluid-xs py-1 text-fluid-2xs text-white">Novo · lacrado</span>
+              <span className="kyron-label rounded-full bg-kyron-blue px-fluid-xs py-1 text-fluid-2xs text-kyron-on-blue">Novo · lacrado</span>
             </div>
           </div>
 

@@ -87,7 +87,7 @@ export function ProdutoLink({ id, nome, podeEditar }: { id: number; nome: string
                   <Link href={`/erp/produtos/${p.id}`} className="text-fluid-2xs text-kyron-silver hover:text-kyron-white">Abrir ficha completa →</Link>
                   <div className="flex gap-fluid-xs">
                     {podeEditar && (
-                      <button onClick={salvar} disabled={pend} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-white disabled:opacity-50">
+                      <button onClick={salvar} disabled={pend} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-kyron-on-blue disabled:opacity-50">
                         {pend ? "Salvando…" : "Salvar"}
                       </button>
                     )}

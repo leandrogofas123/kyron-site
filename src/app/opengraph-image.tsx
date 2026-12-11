@@ -10,7 +10,7 @@ import { ImageResponse } from "next/og";
  */
 
 export const alt =
-  "Kyron Tecnologia — Apple, Casa Inteligente e Automação em Santa Cruz do Sul";
+  "Kyron Company — Sistemas sob medida, CRM e atendimento com IA";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -25,9 +25,9 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#060709",
+          backgroundColor: "#112820",
           backgroundImage:
-            "radial-gradient(circle at 50% 20%, rgba(30,107,255,0.30), transparent 62%)",
+            "radial-gradient(circle at 50% 20%, rgba(124,255,0,0.30), transparent 62%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -37,7 +37,7 @@ export default function OpengraphImage() {
             fontSize: 150,
             fontWeight: 800,
             letterSpacing: 16,
-            color: "#FFFFFF",
+            color: "#f4f6ef",
           }}
         >
           KYRON
@@ -48,30 +48,30 @@ export default function OpengraphImage() {
             marginTop: 6,
             fontSize: 34,
             letterSpacing: 28,
-            color: "#1E6BFF",
+            color: "#7cff00",
           }}
         >
-          TECNOLOGIA
+          COMPANY
         </div>
         <div
           style={{
             display: "flex",
             marginTop: 52,
             fontSize: 32,
-            color: "#C9CDD4",
+            color: "#c8d5ce",
           }}
         >
-          Apple · Seminovos · Casa Inteligente · Áudio
+          CRM · Atendimento com IA · Gestão · Academy
         </div>
         <div
           style={{
             display: "flex",
             marginTop: 16,
             fontSize: 24,
-            color: "#9AA0A9",
+            color: "#95aea1",
           }}
         >
-          Santa Cruz do Sul · RS
+          Santa Cruz do Sul · RS · todo o Brasil
         </div>
       </div>
     ),

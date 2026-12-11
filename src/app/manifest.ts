@@ -7,14 +7,14 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kyron Tecnologia",
+    name: "Kyron Company",
     short_name: "Kyron",
     description:
-      "Apple novos e seminovos, casa inteligente, áudio e serviços de instalação em Santa Cruz do Sul.",
+      "Sistemas sob medida, CRM, atendimento com IA e consultoria comercial.",
     start_url: "/",
     display: "standalone",
-    background_color: "#060709",
-    theme_color: "#060709",
+    background_color: "#0d1c17",
+    theme_color: "#0d1c17",
     icons: [
       {
         src: "/marca/kyron-simbolo.png",

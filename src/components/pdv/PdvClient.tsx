@@ -303,7 +303,7 @@ export function PdvClient({
                 type="button"
                 aria-pressed={!descPct}
                 onClick={() => setDescPct(false)}
-                className={`flex min-w-[2.75rem] items-center justify-center px-fluid-sm text-fluid-sm font-bold leading-none transition-colors ${!descPct ? "bg-kyron-blue text-white" : "bg-kyron-graphite text-kyron-silver hover:text-kyron-white"}`}
+                className={`flex min-w-[2.75rem] items-center justify-center px-fluid-sm text-fluid-sm font-bold leading-none transition-colors ${!descPct ? "bg-kyron-blue text-kyron-on-blue" : "bg-kyron-graphite text-kyron-silver hover:text-kyron-white"}`}
               >
                 R$
               </button>
@@ -311,7 +311,7 @@ export function PdvClient({
                 type="button"
                 aria-pressed={descPct}
                 onClick={() => setDescPct(true)}
-                className={`flex min-w-[2.75rem] items-center justify-center border-l border-[var(--kyron-hairline-strong)] px-fluid-sm text-fluid-sm font-bold leading-none transition-colors ${descPct ? "bg-kyron-blue text-white" : "bg-kyron-graphite text-kyron-silver hover:text-kyron-white"}`}
+                className={`flex min-w-[2.75rem] items-center justify-center border-l border-[var(--kyron-hairline-strong)] px-fluid-sm text-fluid-sm font-bold leading-none transition-colors ${descPct ? "bg-kyron-blue text-kyron-on-blue" : "bg-kyron-graphite text-kyron-silver hover:text-kyron-white"}`}
               >
                 %
               </button>
@@ -391,7 +391,7 @@ export function PdvClient({
           type="button"
           onClick={finalizar}
           disabled={itens.length === 0 || pend}
-          className="flex w-full items-center justify-center gap-fluid-xs rounded-kyron-md bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-base font-bold text-white transition-all hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex w-full items-center justify-center gap-fluid-xs rounded-kyron-md bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-base font-bold text-kyron-on-blue transition-all hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
         >
           {pend ? "Finalizando…" : "Finalizar venda"}
           <span className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-fluid-2xs">F2</span>
@@ -447,7 +447,7 @@ function ModalCliente({
         </div>
         <div className="mt-fluid-md flex justify-end gap-fluid-xs">
           <button type="button" onClick={onFechar} className="kyron-label rounded-kyron-sm border border-[var(--kyron-hairline-strong)] px-fluid-md py-fluid-2xs text-fluid-2xs text-kyron-silver hover:text-kyron-white">Cancelar</button>
-          <button type="button" onClick={() => onSalvar({ nome, telefone, cpf, email })} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-white">Salvar cliente</button>
+          <button type="button" onClick={() => onSalvar({ nome, telefone, cpf, email })} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-kyron-on-blue">Salvar cliente</button>
         </div>
       </div>
     </div>

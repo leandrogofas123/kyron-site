@@ -135,7 +135,7 @@ export function ErpShell({
         </button>
 
         <div className={`erp-aside-topo flex items-center gap-fluid-xs px-fluid-md py-fluid-md ${colapsada ? "lg:justify-center lg:px-0" : ""}`}>
-          <Link href="/erp" className="grid h-8 w-8 shrink-0 place-items-center rounded-kyron-sm bg-kyron-blue font-bold text-white">K</Link>
+          <Link href="/erp" className="grid h-8 w-8 shrink-0 place-items-center rounded-kyron-sm bg-kyron-blue font-bold text-kyron-on-blue">K</Link>
           <span className="erp-label kyron-display text-fluid-sm tracking-[0.18em] text-kyron-white">
             KYR<span className="text-kyron-blue">O</span>N
           </span>

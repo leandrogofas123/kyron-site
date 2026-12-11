@@ -27,7 +27,7 @@ export function ModuloForm({
       </div>
       <input name="ordem" type="number" defaultValue={modulo?.ordem ?? 0} className={`${campo} w-20`} />
       <button type="submit" disabled={pendente}
-        className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-white disabled:opacity-50">
+        className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-kyron-on-blue disabled:opacity-50">
         {pendente ? "Salvando…" : modulo ? "Salvar" : "Adicionar módulo"}
       </button>
       {estado?.erro && <p role="alert" className="w-full text-fluid-2xs text-[var(--kyron-amber,#d9902f)]">{estado.erro}</p>}

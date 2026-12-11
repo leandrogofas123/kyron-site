@@ -142,7 +142,7 @@ export function GerenciarFornecedores({
             <button
               type="submit"
               disabled={salvando}
-              className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all hover:-translate-y-px disabled:opacity-50"
+              className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all hover:-translate-y-px disabled:opacity-50"
             >
               {salvando ? "Salvando…" : editando ? "Salvar alterações" : "Cadastrar"}
             </button>

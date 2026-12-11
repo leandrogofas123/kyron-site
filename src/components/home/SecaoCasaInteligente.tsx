@@ -76,7 +76,7 @@ export function SecaoCasaInteligente() {
           <div className="mt-fluid-lg flex flex-wrap gap-fluid-xs">
             <Link
               href="/produtos?categoria=casa-inteligente"
-              className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(30,107,255,0.28)]"
+              className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue transition-all duration-300 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(124,255,0,0.28)]"
             >
               Ver produtos
             </Link>

@@ -59,7 +59,7 @@ export function ConquistaForm({ conquista }: { conquista?: ConquistaEdit }) {
         </div>
       </div>
       {estado?.erro && <p role="alert" className="text-fluid-2xs text-[var(--kyron-amber,#d9902f)]">{estado.erro}</p>}
-      <button type="submit" disabled={pendente} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-white disabled:opacity-50">
+      <button type="submit" disabled={pendente} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-sm py-fluid-xs text-fluid-2xs text-kyron-on-blue disabled:opacity-50">
         {pendente ? "Salvando…" : conquista ? "Salvar alterações" : "Criar conquista"}
       </button>
     </form>

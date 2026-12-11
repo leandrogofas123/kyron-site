@@ -1,65 +1,51 @@
-import Image from "next/image";
 import Link from "next/link";
 
-import horizontal from "../../../public/marca/kyron-horizontal.png";
-import simbolo from "../../../public/marca/kyron-simbolo.png";
+import { KyronLogo, KyronMonograma } from "@/components/marca/KyronLogo";
 
 /**
- * Logotipo oficial da Kyron.
+ * Logotipo da Kyron Company (manual KYRON VERTEX), o mesmo desenho do app.
  *
- * O arquivo é usado como está — o Manual §11 proíbe recriar, redesenhar ou
- * alterar cores, proporções e inclinação da marca. Nada aqui reconstrói o
- * logotipo em código.
- *
- * Proporções reais dos arquivos:
- *   horizontal  1474 × 484  (≈ 3,05:1)
- *   símbolo      490 × 512  (≈ 0,96:1)
- *
- * A PROVIDENCIAR: versão SVG. O PNG funciona, mas vetor é mais nítido em tela
- * de alta densidade e pesa menos. Consta como pendência no LEIA-ME da marca.
+ * Vetor (SVG), sem PNG: nítido em qualquer densidade de tela. O "KY" usa o
+ * acento do tema (Neon Volt no escuro, verde profundo no claro, regra do
+ * manual) e o "RON" usa a cor do texto. Variáveis em globals.css
+ * (--logo-accent, --logo-ink).
  */
 
 type Props = {
   /** `null` remove o link — usar quando o logo já está dentro de outro link. */
   href?: string | null;
-  /** `simbolo` mostra só o K. Use em espaços muito estreitos. */
-  variante?: "horizontal" | "simbolo";
-  /** Altura renderizada. Mínimo do Manual: 24px (símbolo isolado: 48px). */
+  /** `simbolo` mostra só o "KY". Use em espaços muito estreitos. */
+  variante?: "horizontal" | "simbolo" | "company" | "frase";
+  /** Altura renderizada em px (convertida para rem). */
   altura?: number;
+  /** Mantido por compatibilidade: o SVG é inline e não precisa de preload. */
   prioridade?: boolean;
 };
 
-export function Logo({
-  href = "/",
-  variante = "horizontal",
-  altura = 30,
-  prioridade = false,
-}: Props) {
-  const fonte = variante === "horizontal" ? horizontal : simbolo;
-  const largura = Math.round((fonte.width / fonte.height) * altura);
+export function Logo({ href = "/", variante = "horizontal", altura = 30 }: Props) {
+  const estilo = { height: `${altura / 16}rem`, width: "auto" };
+  const marca =
+    variante === "simbolo" ? (
+      <KyronMonograma className="block" titulo="Kyron Company" />
+    ) : (
+      <KyronLogo
+        variante={variante === "horizontal" ? "palavra" : variante}
+        className="block"
+        titulo="Kyron Company"
+      />
+    );
 
-  const marca = (
-    <Image
-      src={fonte}
-      alt="Kyron Tecnologia"
-      width={largura}
-      height={altura}
-      priority={prioridade}
-      // Altura fixa em rem para acompanhar a escala do restante do site.
-      style={{ height: `${altura / 16}rem`, width: "auto" }}
-    />
-  );
+  const comAltura = <span style={estilo} className="inline-flex [&>svg]:h-full [&>svg]:w-auto">{marca}</span>;
 
-  if (!href) return marca;
+  if (!href) return comAltura;
 
   return (
     <Link
       href={href}
-      aria-label="Kyron Tecnologia — página inicial"
-      // Área de respiro = metade da altura do símbolo (Manual §11).
+      aria-label="Kyron Company — página inicial"
       className="inline-flex items-center py-1"
     >
-      {marca}
+      {comAltura}
     </Link>
   );
 }

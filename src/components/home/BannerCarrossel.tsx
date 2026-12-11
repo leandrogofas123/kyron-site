@@ -40,7 +40,7 @@ export function BannerCarrossel({ banners }: { banners: BannerPublico[] }) {
       />
       {b.botaoTexto && (
         <div className="absolute bottom-fluid-md left-fluid-md">
-          <span className="kyron-label inline-block rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-xs text-white">
+          <span className="kyron-label inline-block rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-xs text-fluid-xs text-kyron-on-blue">
             {b.botaoTexto}
           </span>
         </div>

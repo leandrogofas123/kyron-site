@@ -38,7 +38,7 @@ export default async function RedefinirSenhaPage({
               </p>
               <Link
                 href="/recuperar-senha"
-                className="kyron-label inline-block rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-white"
+                className="kyron-label inline-block rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-xs text-kyron-on-blue"
               >
                 Recuperar senha
               </Link>

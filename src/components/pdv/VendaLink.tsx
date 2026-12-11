@@ -142,7 +142,7 @@ fiscal (NF-e).`;
                       {pend ? "Estornando…" : "Cancelar / estornar"}
                     </button>
                   )}
-                  <button onClick={() => setAberto(false)} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-white">Fechar</button>
+                  <button onClick={() => setAberto(false)} className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-kyron-on-blue">Fechar</button>
                 </div>
               </>
             ) : null}

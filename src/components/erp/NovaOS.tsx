@@ -70,7 +70,7 @@ export function NovaOS({ clientes }: { clientes: { id: number; nome: string }[] 
       <button
         type="submit"
         disabled={pendente}
-        className="kyron-label mt-fluid-sm rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-white transition-all hover:-translate-y-px disabled:opacity-50"
+        className="kyron-label mt-fluid-sm rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-2xs text-fluid-2xs text-kyron-on-blue transition-all hover:-translate-y-px disabled:opacity-50"
       >
         {pendente ? "Abrindo…" : "Abrir OS"}
       </button>

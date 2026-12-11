@@ -34,7 +34,7 @@ export function CatalogoHome({
   const chip = (ativo: boolean) =>
     `kyron-label whitespace-nowrap rounded-full border px-fluid-sm py-fluid-2xs text-fluid-2xs transition-colors ${
       ativo
-        ? "border-[var(--kyron-blue-line)] bg-kyron-blue text-white"
+        ? "border-[var(--kyron-blue-line)] bg-kyron-blue text-kyron-on-blue"
         : "border-[var(--kyron-hairline-strong)] text-kyron-silver hover:border-[var(--kyron-blue-line)] hover:text-kyron-white"
     }`;
 

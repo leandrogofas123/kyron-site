@@ -53,7 +53,7 @@ export default async function ErpProdutos({
         {podeEditar && (
           <Link
             href="/erp/produtos/novo"
-            className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-2xs text-white transition-all hover:-translate-y-px"
+            className="kyron-label rounded-kyron-sm bg-kyron-blue px-fluid-md py-fluid-sm text-fluid-2xs text-kyron-on-blue transition-all hover:-translate-y-px"
           >
             Novo produto
           </Link>

@@ -284,7 +284,7 @@ export function ChatWidget() {
                   type="submit"
                   disabled={!draft.trim()}
                   aria-label="Enviar mensagem"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-kyron-sm bg-kyron-blue text-kyron-white transition-opacity duration-300 ease-in-out disabled:opacity-35"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-kyron-sm bg-kyron-blue text-kyron-on-blue transition-opacity duration-300 ease-in-out disabled:opacity-35"
                 >
                   <IconSend />
                 </button>
@@ -327,7 +327,7 @@ function renderConteudo(texto: string): ReactNode[] {
         {...(externo
           ? { target: "_blank", rel: "noopener noreferrer" }
           : {})}
-        className="my-1 inline-flex items-center gap-1.5 rounded-kyron-sm bg-kyron-blue px-3.5 py-2 text-fluid-xs font-medium text-white no-underline transition-all duration-300 hover:-translate-y-px hover:shadow-[0_6px_18px_rgba(30,107,255,0.3)]"
+        className="my-1 inline-flex items-center gap-1.5 rounded-kyron-sm bg-kyron-blue px-3.5 py-2 text-fluid-xs font-medium text-kyron-on-blue no-underline transition-all duration-300 hover:-translate-y-px hover:shadow-[0_6px_18px_rgba(124,255,0,0.3)]"
       >
         {rotulo}
         <span aria-hidden="true">→</span>

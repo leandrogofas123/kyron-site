@@ -89,7 +89,7 @@ function SaudeBateria({ pct }: { pct: number }) {
             cy="31"
             r={r}
             fill="none"
-            stroke="rgba(201,205,212,0.16)"
+            stroke="rgba(200,213,206,0.16)"
             strokeWidth="6"
           />
           <circle

@@ -23,7 +23,6 @@ const ICONES = {
 };
 
 const FRASES = [
-  "responde o cliente às 22h47.",
   "não esquece nenhuma proposta.",
   "mostra o mês antes de ele acabar.",
   "treina a equipe todo dia.",

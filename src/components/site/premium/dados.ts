@@ -137,3 +137,38 @@ export const FAQ_PLANOS = [
   { p: "E a LGPD?", r: "Consentimento nos formulários, acesso por perfil, registro de quem fez o quê e dados exportáveis ou apagáveis a pedido do titular." },
   { p: "Preciso trocar de celular ou comprar equipamento?", r: "Para o CRM e a IA, não: funciona no navegador. Para ordens de serviço em campo, a equipe precisa de celular com câmera, que normalmente já tem." },
 ];
+
+/** Conteúdo que ensina: três guias curtos, escritos como prática de gestão comercial. */
+export const GUIAS = [
+  {
+    titulo: "Os 5 números para olhar toda segunda-feira",
+    intro: "Cinco minutos com eles e você sabe onde a semana precisa de você.",
+    itens: [
+      ["Contatos novos por canal", "de onde a demanda está vindo e o que secou."],
+      ["Tempo até a primeira resposta", "o número que mais pesa em quem pesquisa vários fornecedores."],
+      ["Conversão por etapa do funil", "mostra onde a venda trava, e não só quanto entrou."],
+      ["Negócios parados há mais de 7 dias", "a lista de ligações da semana."],
+      ["Meta x realizado até hoje", "o mês ainda dá para virar."],
+    ],
+  },
+  {
+    titulo: "Uma cadência de retorno que não incomoda",
+    intro: "Uma sugestão simples para depois de enviar a proposta. Ajuste ao ciclo da sua venda.",
+    itens: [
+      ["Dia 1", "confirme que a proposta chegou e combine quando conversar."],
+      ["Dia 3", "mande algo útil: um caso, uma foto da instalação, uma dúvida comum respondida."],
+      ["Dia 7", "pergunte direto o que falta para decidir."],
+      ["Dia 15", "encerre com educação e deixe a porta aberta. Muita venda volta aqui."],
+    ],
+  },
+  {
+    titulo: "Quatro perguntas que qualificam qualquer cliente",
+    intro: "Faça antes do orçamento. A proposta sai mais certa e mais rápida.",
+    itens: [
+      ["O que você precisa resolver?", "a dor, nas palavras do cliente."],
+      ["Para quando?", "o prazo separa quem pesquisa de quem compra."],
+      ["Quem mais participa da decisão?", "evita a proposta que morre na mesa de outra pessoa."],
+      ["Como vocês fazem hoje?", "mostra o que comparar e o que não pode faltar."],
+    ],
+  },
+] as const;

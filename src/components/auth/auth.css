@@ -1,0 +1,260 @@
+/*
+ * Telas de acesso (login, criar conta, recuperar e redefinir senha).
+ * Cópia fiel do login do app.kyroncompany.com (components/auth-frame.tsx do
+ * Kyron Business Intelligence): sempre no tema escuro, Deep Forest à esquerda
+ * com grade fina e brilho verde, formulário à direita, rótulos monoespaçados
+ * e o Neon Volt como acento. Cores fixas de propósito: o login não muda com
+ * o tema claro do site, igual ao app.
+ */
+.kauth {
+  --ka-bg: #0d1c17;
+  --ka-panel: #112820;
+  --ka-surface: #192e25;
+  --ka-surface-2: #213a2f;
+  --ka-border: #31483b;
+  --ka-border-strong: #456052;
+  --ka-text: #f4f6ef;
+  --ka-muted: #a4b9ae;
+  --ka-primary: #7cff00;
+  --ka-primary-hover: #a3ff4d;
+  --ka-primary-fg: #112820;
+  --ka-ring: rgb(124 255 0 / 0.45);
+  --ka-danger: #ff725d;
+  --ka-danger-soft: rgb(255 114 93 / 0.16);
+  --ka-success: #65d79f;
+  --ka-success-soft: rgb(101 215 159 / 0.16);
+  --ka-mono: ui-monospace, "SF Mono", "Geist Mono", Menlo, Consolas, monospace;
+  --ka-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter Variable", "Inter", system-ui, sans-serif;
+
+  display: grid;
+  min-height: 100dvh;
+  background: var(--ka-bg);
+  color: var(--ka-text);
+  font-family: var(--ka-sans);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+@media (min-width: 1024px) {
+  .kauth { grid-template-columns: 1.1fr 1fr; }
+}
+
+.kauth-kicker {
+  font-family: var(--ka-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ka-muted);
+}
+
+/* ---------- Painel da marca (esquerda) ---------- */
+.kauth-brand {
+  position: relative;
+  display: none;
+  overflow: hidden;
+  flex-direction: column;
+  padding: 48px;
+  background: var(--ka-panel);
+  border-right: 1px solid var(--ka-border);
+  color: #fff;
+}
+@media (min-width: 1024px) {
+  .kauth-brand { display: flex; }
+}
+.kauth-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(244 246 239 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(244 246 239 / 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(90% 70% at 20% 10%, #000, transparent);
+  mask-image: radial-gradient(90% 70% at 20% 10%, #000, transparent);
+}
+.kauth-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(140px);
+}
+.kauth-glow--1 { left: -160px; top: -160px; width: 560px; height: 560px; background: rgb(124 255 0 / 0.18); }
+.kauth-glow--2 { bottom: -192px; right: 0; width: 420px; height: 420px; background: rgb(18 227 220 / 0.08); }
+
+/* A logo ocupa a largura da coluna, como no app (lá o SVG fica com a largura toda). */
+.kauth-logo { position: relative; display: block; width: 100%; }
+.kauth-logo svg { display: block; width: 100%; height: auto; }
+.kauth-brand .kauth-kicker { position: relative; margin-top: 40px; color: var(--ka-muted); }
+
+.kauth-pitch { position: relative; margin-top: auto; max-width: 32rem; }
+.kauth-h2 {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.kauth-h2 em { font-style: normal; color: var(--ka-primary); }
+.kauth-lead {
+  margin: 16px 0 0;
+  max-width: 28rem;
+  font-size: 15px;
+  line-height: 1.625;
+  color: var(--ka-muted);
+}
+.kauth-points {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ka-border);
+}
+.kauth-points li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ka-border);
+  font-size: 14px;
+  color: var(--ka-text);
+}
+.kauth-points li span {
+  font-family: var(--ka-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ka-primary);
+}
+
+/* ---------- Formulário (direita) ---------- */
+.kauth-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+.kauth-box { width: 100%; max-width: 24rem; }
+.kauth-mobile-logo { display: flex; height: 36px; align-items: center; margin-bottom: 40px; }
+.kauth-mobile-logo svg { display: block; height: 22px; width: auto; }
+@media (min-width: 1024px) {
+  .kauth-mobile-logo { display: none; }
+}
+.kauth-box > .kauth-kicker { margin-bottom: 12px; }
+.kauth-h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.kauth-sub { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--ka-muted); }
+.kauth-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  margin: 0;
+  text-align: center;
+  font-size: 10px !important;
+}
+
+.kauth-form { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+.kauth-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; }
+.kauth-input {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid var(--ka-border);
+  background: var(--ka-surface-2);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.kauth-input:focus-within { border-color: var(--ka-primary); box-shadow: 0 0 0 4px var(--ka-ring); }
+.kauth-input svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--ka-muted); }
+.kauth-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ka-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+}
+.kauth-input input::placeholder { color: var(--ka-muted); }
+.kauth-hint { font-size: 12px; font-weight: 400; color: var(--ka-muted); }
+
+.kauth-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.kauth-btn:disabled { opacity: 0.6; cursor: wait; }
+.kauth-btn--primary { margin-top: 8px; background: var(--ka-primary); color: var(--ka-primary-fg); }
+.kauth-btn--primary:hover:not(:disabled) { background: var(--ka-primary-hover); }
+.kauth-btn--secondary { background: var(--ka-surface); color: var(--ka-text); border-color: var(--ka-border-strong); }
+.kauth-btn--secondary:hover { border-color: var(--ka-primary); }
+.kauth-btn .kauth-in {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 3px;
+  background: #0a66c2;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.kauth-link {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ka-primary);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.kauth-link:hover { text-decoration: underline; }
+.kauth-alt { margin: 0; text-align: center; font-size: 13px; color: var(--ka-muted); }
+
+.kauth-msg { margin: 0; border-radius: 4px; padding: 8px 12px; font-size: 13px; line-height: 1.4; }
+.kauth-msg--erro { background: var(--ka-danger-soft); color: var(--ka-danger); }
+.kauth-msg--ok { background: var(--ka-success-soft); color: var(--ka-success); }
+.kauth-box > .kauth-msg { margin-top: 24px; }
+
+.kauth-sep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+.kauth-sep::before,
+.kauth-sep::after { content: ""; height: 1px; flex: 1; background: var(--ka-border); }
+.kauth-oauth { display: flex; flex-direction: column; gap: 10px; }
+.kauth-terms { margin: 20px 0 0; text-align: center; font-size: 12px; line-height: 1.5; color: var(--ka-muted); }
+.kauth-terms a { color: var(--ka-text); text-decoration: underline; text-underline-offset: 2px; }
+
+.kauth :focus-visible { outline: 2px solid var(--ka-primary); outline-offset: 2px; }
+.kauth ::selection { background: rgb(124 255 0 / 0.14); }
+.kauth-gap { margin-top: 24px; }
+.kauth-gap-sm { margin-top: 16px; }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AcademyLoginScreen } from "./AcademyLoginScreen";
+import { AcademyAuth } from "./AcademyAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -22,9 +22,10 @@ const MENSAGENS: Record<string, string> = {
   "somente-alunos": "Esta área é exclusiva de alunos da Academy. Contas de gestão devem acessar o ERP.",
 };
 
+/** Login da Kyron Academy no mesmo padrão do login do app.kyroncompany.com. */
 export default async function AppLoginPage({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
   const { erro } = await searchParams;
   const erroOAuth = erro ? MENSAGENS[erro] ?? "Não foi possível concluir o login." : null;
 
-  return <AcademyLoginScreen erroOAuth={erroOAuth} />;
+  return <AcademyAuth erroOAuth={erroOAuth} />;
 }

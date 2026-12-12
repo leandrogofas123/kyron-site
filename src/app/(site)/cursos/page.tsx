@@ -71,7 +71,8 @@ export default async function CursosPage() {
               e um painel para o gestor ver quem está evoluindo. Tudo no celular, entre um cliente e outro.
             </p>
             <div className="kv-actions">
-              <a href="#cursos" className="kv-btn kv-btn-primary">Ver os cursos</a>
+              <a href="/cursos/aula-aberta" className="kv-btn kv-btn-primary">Fazer a aula aberta grátis</a>
+              <a href="#cursos" className="kv-btn kv-btn-glass">Ver os cursos</a>
               {empresa && (
                 <a href={empresa} target="_blank" rel="noopener noreferrer" className="kv-btn kv-btn-glass">Treinar minha equipe</a>
               )}
@@ -83,6 +84,32 @@ export default async function CursosPage() {
             </ul>
           </div>
           <IphoneAcademy />
+        </div>
+      </section>
+
+      {/* ── Aula aberta: uma aula de verdade para quem visita ── */}
+      <section className="kv-section">
+        <div className="kv-wrap">
+          <div className="pz-aula">
+            <div>
+              <p className="pz-kicker">Aula aberta, grátis e sem cadastro</p>
+              <h2 className="pz-h2">Aprenda agora a primeira resposta que não deixa o cliente ir embora.</h2>
+              <p className="pz-sub">Oito minutos: o método em três partes, treino com quatro clientes de WhatsApp e os roteiros prontos para copiar.</p>
+              <div className="pz-actions">
+                <a className="pz-btn pz-btn-primary" href="/cursos/aula-aberta">Começar a aula</a>
+              </div>
+            </div>
+            <div className="pz-aula-cartao">
+              <small>8 minutos</small>
+              <b>A primeira resposta no WhatsApp</b>
+              <ol>
+                <li>Por que os primeiros minutos decidem a venda</li>
+                <li>A resposta em três partes</li>
+                <li>Treino com quatro clientes</li>
+                <li>Seu roteiro pronto para copiar</li>
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
 

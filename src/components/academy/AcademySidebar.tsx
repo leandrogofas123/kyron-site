@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, Headphones, LogOut } from "lucide-react";
+import { Building2, Headphones, UserRound } from "lucide-react";
 
-import { acaoLogout } from "@/lib/auth/actions";
-import { ABAS, ITENS_APRENDER, ITENS_CONTEUDO, iniciais, linkAjuda, type Item } from "./nav-academy";
+import { KyronShell, type ShellGrupo, type ShellItem } from "@/components/shell/KyronShell";
+import { ABAS, ITENS_APRENDER, ITENS_CONTEUDO, linkAjuda, type Item } from "./nav-academy";
 
 /**
  * Navegação da Kyron Academy no padrão iOS:
@@ -27,51 +27,60 @@ function useAtivo() {
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/academy" className={compact ? "ax-navbar-brand" : "ax-brand"} aria-label="Kyron Academy, início">
-      <span className="ax-brand-mark" aria-hidden="true">K</span>
-      {compact ? <span>Academy</span> : <span><b>Kyron Academy</b><small>Aprenda. Pratique. Evolua.</small></span>}
+    <Link href="/academy" className="ks-marca-academy" aria-label="Kyron Academy, início">
+      <span className="ks-marca-k" aria-hidden="true">K</span>
+      {!compact && <span><b>Kyron Academy</b><small>Aprenda. Pratique. Evolua.</small></span>}
     </Link>
   );
 }
 
-export function AcademySidebar({
-  nome, ehMaster, novidadesCount,
-}: { nome: string; ehMaster: boolean; novidadesCount: number }) {
-  const ativo = useAtivo();
-  const sair = acaoLogout.bind(null, "/academy/login");
-
-  const linha = ({ href, label, Icone, cor }: Item) => (
-    <Link key={href} href={href} className="ax-side-item" aria-current={ativo(href) ? "page" : undefined}>
-      <span className={`ax-tile ${cor}`} aria-hidden="true"><Icone size={17} strokeWidth={2.2} /></span>
-      <span>{label}</span>
-      {href === "/academy/novidades" && novidadesCount > 0 && <em className="ax-count">{novidadesCount}</em>}
-    </Link>
-  );
-
+/**
+ * Casca da Academy no padrão do app.kyroncompany.com (a mesma do ERP):
+ * lateral por categorias, barra de cima com caminho, busca, novidades,
+ * tema e conta. No celular, a gaveta do menu e a barra de abas do iPhone.
+ */
+export function AcademyShell({
+  usuario, ehMaster, novidadesCount, acaoSair, busca, extras, children,
+}: {
+  usuario: { nome: string; email: string; papel: string };
+  ehMaster: boolean;
+  novidadesCount: number;
+  acaoSair: (formData: FormData) => void | Promise<void>;
+  busca: React.ReactNode;
+  extras: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const item = (i: Item, extra: Partial<ShellItem> = {}): ShellItem => ({ label: i.label, href: i.href, icone: <i.Icone />, ...extra });
+  const [hoje, ...aprender] = ITENS_APRENDER;
+  const grupos: ShellGrupo[] = [
+    { label: "Aprender", itens: aprender.map((i) => item(i, i.href === "/academy/trilhas" ? { ativoEm: ["/academy/aula"] } : {})) },
+    { label: "Conteúdo", itens: ITENS_CONTEUDO.map((i) => item(i, i.href === "/academy/novidades" && novidadesCount ? { badge: novidadesCount } : {})) },
+    ...(ehMaster ? [{ label: "Kyron", itens: [{ label: "Ir para o ERP", href: "/erp", icone: <Building2 /> }] }] : []),
+  ];
   return (
-    <aside className="ax-sidebar" aria-label="Navegação da Academy">
-      <Logo />
-      <nav className="ax-side-list">{ITENS_APRENDER.map(linha)}</nav>
-      <p className="ax-side-title">Conteúdo</p>
-      <nav className="ax-side-list" aria-label="Conteúdo">{ITENS_CONTEUDO.map(linha)}</nav>
-      <div className="ax-side-foot">
-        <nav className="ax-side-list" aria-label="Ajuda">
-          {ehMaster && (
-            <Link href="/erp" className="ax-side-item">
-              <span className="ax-tile gray" aria-hidden="true"><Building2 size={17} strokeWidth={2.2} /></span><span>Ir para o ERP</span>
-            </Link>
-          )}
-          <a className="ax-side-item" href={linkAjuda()} target="_blank" rel="noopener noreferrer">
-            <span className="ax-tile green" aria-hidden="true"><Headphones size={17} strokeWidth={2.2} /></span><span>Falar com a Kyron</span>
-          </a>
-        </nav>
-        <div className="ax-user">
-          <span className="ax-avatar" aria-hidden="true">{iniciais(nome)}</span>
-          <div><b>{nome}</b><small>{ehMaster ? "Conta master" : "Aluno"}</small></div>
-          <form action={sair}><button type="submit" className="ax-icon-btn" aria-label="Sair da Academy"><LogOut size={16} /></button></form>
-        </div>
-      </div>
-    </aside>
+    <KyronShell
+      chave="academy"
+      raiz="/academy"
+      rotuloSistema="Kyron Academy"
+      className="ax-app"
+      marca={<Logo />}
+      marcaCompacta={<Logo compact />}
+      inicio={item(hoje)}
+      grupos={grupos}
+      conta={{ label: "Minha conta", href: "/academy/mais", icone: <UserRound /> }}
+      busca={busca}
+      extras={extras}
+      usuario={usuario}
+      linksConta={[
+        { label: "Minha conta", href: "/academy/mais", icone: <UserRound size={16} aria-hidden="true" /> },
+        { label: "Falar com a Kyron", href: linkAjuda(), icone: <Headphones size={16} aria-hidden="true" /> },
+        ...(ehMaster ? [{ label: "Ir para o ERP", href: "/erp", icone: <Building2 size={16} aria-hidden="true" /> }] : []),
+      ]}
+      acaoSair={acaoSair}
+      rodapeCelular={<AcademyTabBar />}
+    >
+      {children}
+    </KyronShell>
   );
 }
 

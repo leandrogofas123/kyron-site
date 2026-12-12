@@ -355,7 +355,7 @@ a.ax-widget:active { transform: scale(.98); }
 
 /* ───────────────────────── Aula (modo leitura) ───────────────────────── */
 .ax-reader { max-width: 720px; }
-.ax-reader-progress { position: sticky; top: 60px; z-index: 15; height: 3px; margin: 0 calc(-1 * clamp(16px, 4vw, 44px)); background: transparent; }
+.ax-reader-progress { position: sticky; top: 61px; z-index: 15; height: 3px; margin: 0 calc(-1 * clamp(16px, 4vw, 44px)); background: transparent; }
 .ax-reader-progress i { display: block; height: 100%; background: var(--ax-tint); }
 .ax-lesson-meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
 .ax-chip { min-height: 28px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; color: var(--ax-label-2); background: var(--ax-fill-2); border-radius: 999px; font-size: 13px; font-weight: 600; }
@@ -505,7 +505,7 @@ html .academy-scope .ax-app .academy-revisao-icone.ok { background: var(--ax-gre
   .ax-content { width: calc(100% - 32px); padding: 18px 0 120px; }
   .ax-footer { width: calc(100% - 32px); padding-bottom: 110px; }
   .ax-two { grid-template-columns: 1fr; }
-  .ax-reader-progress { top: 54px; margin: 0 -16px; }
+  .ax-reader-progress { top: 57px; margin: 0 -16px; }
   .ax-tabbar {
     position: fixed; z-index: 40; left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
     width: min(520px, calc(100% - 24px)); height: 64px; padding: 6px;

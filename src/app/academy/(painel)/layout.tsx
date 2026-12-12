@@ -1,7 +1,7 @@
 import { CheckCircle2, Circle, LogOut } from "lucide-react";
 
 import { AcademyBusca } from "@/components/academy/AcademyBusca";
-import { AcademySidebar, AcademyTabBar, Logo } from "@/components/academy/AcademySidebar";
+import { AcademyShell } from "@/components/academy/AcademySidebar";
 import { AcademyTemaToggle } from "@/components/academy/AcademyTemaToggle";
 import { NotificacoesBell } from "@/components/academy/NotificacoesBell";
 import { getNovidadesAluno } from "@/lib/academy/aluno-dados";
@@ -10,8 +10,8 @@ import { guardaAcademy } from "@/lib/auth/areas";
 
 /**
  * Casca ÚNICA de toda a área logada da Academy (exceto /academy/login, que tem
- * seu próprio design de página cheia), no padrão iOS: barra lateral do iPadOS
- * no computador, barra de abas no celular e barra de navegação com vidro.
+ * seu próprio design de página cheia), com os menus no padrão do
+ * app.kyroncompany.com (a mesma casca do ERP) e a barra de abas no celular.
  * O aprovado/pendente é checado UMA vez, aqui, não em cada página.
  */
 export default async function PainelLayout({ children }: { children: React.ReactNode }) {
@@ -22,28 +22,19 @@ export default async function PainelLayout({ children }: { children: React.React
   const ehMaster = usuario.papeis.includes("ADMIN_MASTER");
 
   return (
-    <div className="ax-app">
-      <AcademySidebar nome={usuario.nome} ehMaster={ehMaster} novidadesCount={novidades.length} />
-
-      <div className="ax-main">
-        <header className="ax-navbar">
-          <Logo compact />
-          <AcademyBusca />
-          <div className="ax-navbar-actions">
-            <AcademyTemaToggle />
-            <NotificacoesBell novidades={novidades} />
-          </div>
-        </header>
-
-        <main className="ax-content" id="conteudo">{children}</main>
-
-        <footer className="ax-footer">
-          <span>© 2026 Kyron Academy</span><span>Aprenda. Pratique. Evolua.</span>
-        </footer>
-      </div>
-
-      <AcademyTabBar />
-    </div>
+    <AcademyShell
+      usuario={{ nome: usuario.nome, email: usuario.email, papel: ehMaster ? "Administrador" : "Aluno" }}
+      ehMaster={ehMaster}
+      novidadesCount={novidades.length}
+      acaoSair={acaoLogout.bind(null, "/academy/login")}
+      busca={<AcademyBusca />}
+      extras={<><AcademyTemaToggle /><NotificacoesBell novidades={novidades} /></>}
+    >
+      <div className="ax-content">{children}</div>
+      <footer className="ax-footer">
+        <span>© 2026 Kyron Academy</span><span>Aprenda. Pratique. Evolua.</span>
+      </footer>
+    </AcademyShell>
   );
 }
 

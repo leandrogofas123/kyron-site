@@ -67,8 +67,9 @@ export function Analytics() {
 }
 
 /**
- * Registra uma conversão. Não faz nada sem consentimento — a checagem do
- * gtag no window já cobre isso, porque ele só existe após o aceite.
+ * Registra uma conversão. No Google, não faz nada sem consentimento — a checagem do
+ * gtag no window já cobre isso, porque ele só existe após o aceite. Na medição
+ * própria da Kyron (sem cookie e sem dado pessoal), vale sempre.
  *
  * Eventos previstos: form_submit · schedule_click · whatsapp_click ·
  * practice_view · chat_open · chat_lead
@@ -78,6 +79,9 @@ export function registrarEvento(
   parametros?: Record<string, string | number | boolean>,
 ) {
   if (typeof window === "undefined") return;
+  // Medição própria (sem cookie): vale com ou sem aceite.
+  const kyron = (window as unknown as { kyron?: (...args: unknown[]) => void }).kyron;
+  kyron?.("evento", nome, parametros);
   const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void })
     .gtag;
   gtag?.("event", nome, parametros);

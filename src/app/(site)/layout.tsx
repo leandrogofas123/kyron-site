@@ -1,5 +1,6 @@
 import { Analytics } from "@/components/site/Analytics";
 import { ConsentimentoCookies } from "@/components/site/ConsentimentoCookies";
+import { MedicaoKyron } from "@/components/site/MedicaoKyron";
 import { ShellSite } from "@/components/site/ShellSite";
 import { KYRON_COMPANY } from "@/lib/kyron/company";
 import { CONTATO, SITE_URL } from "@/lib/kyron/site";
@@ -46,6 +47,7 @@ export default function SiteLayout({
       <ShellSite>{children}</ShellSite>
       <ConsentimentoCookies />
       <Analytics />
+      <MedicaoKyron />
 
       <script
         type="application/ld+json"

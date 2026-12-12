@@ -23,7 +23,7 @@ const MENU = [
 export function ShellSite({ children }: { children: ReactNode }) {
   return (
     <div>
-      <header className="sticky top-0 z-40 border-b border-[var(--kyron-hairline)] bg-kyron-black/90 backdrop-blur-[14px]">
+      <header className="sticky top-0 z-40 border-b border-[var(--kyron-hairline)] bg-kyron-black/72 backdrop-blur-xl backdrop-saturate-150">
         <div className="container-kyron flex min-h-[3.75rem] flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2">
           <Logo variante="company" altura={30} />
           <nav aria-label="Principal" className="order-3 flex w-full gap-1 overflow-x-auto md:order-none md:w-auto">

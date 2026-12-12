@@ -3,7 +3,7 @@ import "server-only";
 import { db } from "../db";
 import { empresaPadrao } from "./dados";
 import { nivelPorXp } from "./progresso";
-import { progressoNivel, sequenciaVigente } from "./regras-puras";
+import { chaveDia, inicioDoDia, progressoNivel, sequenciaVigente } from "./regras-puras";
 
 /**
  * Leitura do conteúdo da Kyron Academy (V2) — lado do ALUNO.
@@ -306,3 +306,27 @@ export async function buscarConteudoAcademy(termoBruto: string): Promise<Resulta
     ...materiais.map((m) => ({ id: `material-${m.id}`, titulo: m.titulo, tipoLabel: "MATERIAL", href: m.url })),
   ].slice(0, 8);
 }
+
+/**
+ * Painel "Hoje": dias com estudo nos últimos 7 dias (fuso de São Paulo) e
+ * contagens de certificados, conquistas e materiais — leitura pura.
+ */
+export async function getResumoHojeAluno(usuarioId: number) {
+  const agora = new Date();
+  const inicio = new Date(inicioDoDia(agora).getTime() - 6 * 86_400_000);
+  const [eventos, certificados, conquistas, conquistasTotal] = await Promise.all([
+    db.eventoXP.findMany({ where: { usuarioId, criadoEm: { gte: inicio } }, select: { criadoEm: true } }),
+    db.certificado.count({ where: { usuarioId } }),
+    db.conquistaAluno.count({ where: { usuarioId } }),
+    db.conquista.count(),
+  ]);
+  const comEstudo = new Set(eventos.map((e) => chaveDia(e.criadoEm)));
+  const semana = Array.from({ length: 7 }, (_, i) => {
+    const dia = new Date(inicio.getTime() + i * 86_400_000 + 12 * 3_600_000); // meio-dia evita borda de fuso
+    const chave = chaveDia(dia);
+    return { chave, letra: LETRA_DIA[new Date(`${chave}T12:00:00-03:00`).getUTCDay()], estudou: comEstudo.has(chave), hoje: chave === chaveDia(agora) };
+  });
+  return { semana, certificados, conquistas, conquistasTotal };
+}
+
+const LETRA_DIA = ["D", "S", "T", "Q", "Q", "S", "S"];

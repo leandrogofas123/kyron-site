@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./academy.css";
+import "./academy-ios.css";
 
 const APP_URL = `https://${process.env.APP_HOST ?? "app.kyrontecnologia.com"}`;
 

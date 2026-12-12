@@ -246,7 +246,7 @@ async function semearCursos() {
     const empresa = await db.empresa.findUnique({ where: { slug: "kyron" } });
     if (!empresa) return;
     const criados = await semearCursosModelo(db, empresa.id);
-    if (criados) console.log(`  Academy: ${criados} modelo(s) de curso criado(s) em rascunho.`);
+    if (criados) console.log(`  Academy: ${criados} treinamento(s) ou módulo(s) novo(s) em rascunho.`);
   } catch (e) {
     console.error("  Falha ao semear modelos de curso (ignorado):", e?.message ?? e);
   }

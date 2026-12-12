@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Lock } from "lucide-react";
+import { Clock, Lock, Sparkles } from "lucide-react";
 
+import { ConteudoAula } from "@/components/academy/ConteudoAula";
 import { VoltarLink } from "@/components/academy/VoltarLink";
 import { getAulaAluno } from "@/lib/academy/aluno-dados";
 import { acaoConcluirAula, acaoHeartbeat, acaoResponderQuiz } from "@/lib/academy/aluno-acoes";
@@ -27,44 +28,48 @@ export default async function AppAulaPage({ params }: Props) {
   const concluir = acaoConcluirAula.bind(null, aula.id, aula.trilha.slug);
   const heartbeat = acaoHeartbeat;
   const responderQuiz = aula.quiz ? acaoResponderQuiz.bind(null, aula.quiz.id, aula.trilha.slug) : null;
+  const ehQuiz = aula.tipo === "QUIZ";
 
   return (
-    <div style={{ maxWidth: 760 }}>
+    <article className="ax-reader ax-enter">
       <VoltarLink href={`/academy/trilhas/${aula.trilha.slug}`} label={aula.trilha.nome} />
 
-      <div>
-        <p className="academy-eyebrow blue"><i /> {aula.modulo.nome.toUpperCase()}</p>
-        <h1 style={{ margin: "10px 0 8px", color: "var(--academy-text)", fontSize: "clamp(1.4rem,2.4vw,1.9rem)", letterSpacing: "-.03em" }}>
-          {aula.titulo}
-        </h1>
-        {aula.resumo && <p style={{ color: "var(--academy-muted)", fontSize: 13, marginBottom: 20 }}>{aula.resumo}</p>}
-      </div>
+      <header style={{ margin: "14px 0 22px" }}>
+        <p className="ax-subhead" style={{ color: "var(--ax-tint)" }}>{aula.modulo.nome}</p>
+        <h1 className="ax-large-title" style={{ marginTop: 4 }}>{aula.titulo}</h1>
+        {aula.resumo && <p className="ax-body" style={{ color: "var(--ax-label-2)", marginTop: 8 }}>{aula.resumo}</p>}
+        <div className="ax-lesson-meta">
+          <span className="ax-chip"><Clock size={13} aria-hidden="true" /> {aula.duracaoMin ?? 5} min</span>
+          <span className="ax-chip"><Sparkles size={13} aria-hidden="true" /> {aula.xp} XP</span>
+          {ehQuiz && aula.quiz && <span className="ax-chip">{aula.quiz.perguntas.length} perguntas</span>}
+        </div>
+      </header>
 
       {aula.bloqueadaPor ? (
-        <div className="academy-panel" style={{ textAlign: "center", padding: 40 }}>
-          <Lock size={24} color="var(--academy-dim)" />
-          <p style={{ marginTop: 12, color: "var(--academy-muted)", fontSize: 13 }}>
-            Conclua <strong style={{ color: "var(--academy-text)" }}>{aula.bloqueadaPor.titulo}</strong> antes desta aula.
-          </p>
+        <div className="ax-lock">
+          <span className="ax-tile lg gray" aria-hidden="true"><Lock size={20} /></span>
+          <p>Conclua <b>{aula.bloqueadaPor.titulo}</b> antes desta aula.</p>
         </div>
       ) : (
         <AulaPlayer
           aulaId={aula.id}
           tipo={aula.tipo}
           youtubeId={aula.youtubeId}
-          conteudoMd={aula.conteudoMd}
           percentualInicial={aula.progresso?.percentual ?? 0}
           segundosIniciais={aula.progresso?.segundosAssistidos ?? 0}
           proximaAula={aula.proximaAula}
           jaConcluida={aula.progresso?.status === "CONCLUIDA"}
           quiz={aula.quiz}
+          xp={aula.xp}
           onHeartbeat={heartbeat}
           onConcluir={concluir}
           // Só server actions podem ir para o componente cliente: uma função
           // comum aqui derrubava (erro 500) toda aula sem quiz.
           onResponderQuiz={responderQuiz}
-        />
+        >
+          {aula.conteudoMd ? <ConteudoAula texto={aula.conteudoMd} /> : null}
+        </AulaPlayer>
       )}
-    </div>
+    </article>
   );
 }

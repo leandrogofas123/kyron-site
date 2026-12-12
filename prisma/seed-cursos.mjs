@@ -11,6 +11,8 @@
 // um exercício prático no fim de cada uma e uma avaliação curta por módulo
 // (as perguntas alimentam a Revisão do dia do aluno).
 
+import { COMPLEMENTOS, TREINAMENTOS } from "./seed-treinamentos.mjs";
+
 const MODELOS = [
   {
     curso: {
@@ -481,9 +483,64 @@ async function slugAulaLivre(db, base) {
   return slug;
 }
 
+/** Cria um módulo com as aulas de leitura e a avaliação (quiz) no fim. */
+async function criarModulo(db, trilhaId, sigla, mod, ordem) {
+  const modulo = await db.modulo.create({
+    data: { trilhaId, slug: slugificar(mod.nome), nome: mod.nome, ordem, status: "PUBLICADO" },
+  });
+  let ordemAula = 0;
+  for (const aula of mod.aulas) {
+    await db.aula.create({
+      data: {
+        moduloId: modulo.id,
+        slug: await slugAulaLivre(db, `${sigla.toLowerCase()}-${slugificar(aula.titulo)}`),
+        titulo: aula.titulo,
+        resumo: aula.resumo,
+        tipo: "TEXTO",
+        conteudoMd: aula.texto,
+        duracaoMin: 5,
+        ordem: ordemAula++,
+        xp: 10,
+        status: "PUBLICADO",
+        publicadoEm: new Date(),
+      },
+    });
+  }
+  if (mod.quiz?.length) {
+    const aulaQuiz = await db.aula.create({
+      data: {
+        moduloId: modulo.id,
+        slug: await slugAulaLivre(db, `${sigla.toLowerCase()}-avaliacao-${slugificar(mod.nome)}`),
+        titulo: `Avaliação: ${mod.nome}`,
+        resumo: `${mod.quiz.length} perguntas rápidas para fixar o módulo.`,
+        tipo: "QUIZ",
+        duracaoMin: 3,
+        ordem: ordemAula++,
+        xp: 20,
+        status: "PUBLICADO",
+        publicadoEm: new Date(),
+      },
+    });
+    await db.quiz.create({
+      data: {
+        aulaId: aulaQuiz.id,
+        notaMinima: 70,
+        tentativasDia: 3,
+        perguntas: {
+          create: mod.quiz.map((q, ordemPergunta) => ({
+            enunciado: q.p,
+            ordem: ordemPergunta,
+            alternativas: { create: q.a.map((texto, k) => ({ texto, correta: k === q.c })) },
+          })),
+        },
+      },
+    });
+  }
+}
+
 export async function semearCursosModelo(db, empresaId) {
   let criados = 0;
-  for (const modelo of MODELOS) {
+  for (const modelo of [...MODELOS, ...TREINAMENTOS]) {
     const existente = await db.curso.findUnique({ where: { slug: modelo.curso.slug } });
     if (existente) continue; // nunca sobrescreve: o dono pode ter editado
 
@@ -504,57 +561,7 @@ export async function semearCursosModelo(db, empresaId) {
       });
 
       for (const [i, mod] of modelo.modulos.entries()) {
-        const modulo = await db.modulo.create({
-          data: { trilhaId: trilha.id, slug: slugificar(mod.nome), nome: mod.nome, ordem: i, status: "PUBLICADO" },
-        });
-        let ordem = 0;
-        for (const aula of mod.aulas) {
-          await db.aula.create({
-            data: {
-              moduloId: modulo.id,
-              slug: await slugAulaLivre(db, `${modelo.trilha.sigla.toLowerCase()}-${slugificar(aula.titulo)}`),
-              titulo: aula.titulo,
-              resumo: aula.resumo,
-              tipo: "TEXTO",
-              conteudoMd: aula.texto,
-              duracaoMin: 5,
-              ordem: ordem++,
-              xp: 10,
-              status: "PUBLICADO",
-              publicadoEm: new Date(),
-            },
-          });
-        }
-        if (mod.quiz?.length) {
-          const aulaQuiz = await db.aula.create({
-            data: {
-              moduloId: modulo.id,
-              slug: await slugAulaLivre(db, `${modelo.trilha.sigla.toLowerCase()}-avaliacao-${slugificar(mod.nome)}`),
-              titulo: `Avaliação: ${mod.nome}`,
-              resumo: `${mod.quiz.length} perguntas rápidas para fixar o módulo.`,
-              tipo: "QUIZ",
-              duracaoMin: 3,
-              ordem: ordem++,
-              xp: 20,
-              status: "PUBLICADO",
-              publicadoEm: new Date(),
-            },
-          });
-          await db.quiz.create({
-            data: {
-              aulaId: aulaQuiz.id,
-              notaMinima: 70,
-              tentativasDia: 3,
-              perguntas: {
-                create: mod.quiz.map((q, ordemPergunta) => ({
-                  enunciado: q.p,
-                  ordem: ordemPergunta,
-                  alternativas: { create: q.a.map((texto, k) => ({ texto, correta: k === q.c })) },
-                })),
-              },
-            },
-          });
-        }
+        await criarModulo(db, trilha.id, modelo.trilha.sigla, mod, i);
       }
     }
 
@@ -567,6 +574,20 @@ export async function semearCursosModelo(db, empresaId) {
       },
     });
     criados += 1;
+  }
+
+  // Módulos novos em treinamentos que já existiam: só entram se a trilha
+  // ainda estiver em rascunho e o módulo ainda não existir.
+  for (const comp of COMPLEMENTOS) {
+    const trilha = await db.trilha.findUnique({ where: { empresaId_slug: { empresaId, slug: comp.trilhaSlug } } });
+    if (!trilha || trilha.status !== "RASCUNHO") continue;
+    let ordem = await db.modulo.count({ where: { trilhaId: trilha.id } });
+    for (const mod of comp.modulos) {
+      const jaTem = await db.modulo.findFirst({ where: { trilhaId: trilha.id, slug: slugificar(mod.nome) } });
+      if (jaTem) continue;
+      await criarModulo(db, trilha.id, comp.sigla, mod, ordem++);
+      criados += 1;
+    }
   }
   return criados;
 }

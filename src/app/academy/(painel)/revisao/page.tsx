@@ -22,32 +22,30 @@ export default async function RevisaoPage() {
   const revisao = await getRevisaoDoDia(usuario.id);
 
   return (
-    <div style={{ maxWidth: 760 }}>
-      <VoltarLink href="/academy" label="Início" />
-      <div className="academy-welcome">
-        <div>
-          <p className="academy-eyebrow blue"><i /> 2 MINUTOS POR DIA</p>
-          <h1>Revisão do dia</h1>
-          <p>Três perguntas do que você já estudou. Relembrar em dias diferentes é o que faz o conteúdo ficar.</p>
-        </div>
-      </div>
+    <div className="ax-reader ax-enter">
+      <VoltarLink href="/academy" label="Hoje" />
+      <header style={{ margin: "14px 0 22px" }}>
+        <p className="ax-subhead" style={{ color: "var(--ax-indigo)" }}>2 minutos por dia</p>
+        <h1 className="ax-large-title" style={{ marginTop: 4 }}>Revisão do dia</h1>
+        <p className="ax-body" style={{ color: "var(--ax-label-2)", marginTop: 8 }}>Três perguntas do que você já estudou. Relembrar em dias diferentes é o que faz o conteúdo ficar.</p>
+      </header>
 
       {revisao.feitaHoje ? (
-        <section className="academy-panel academy-revisao-fim">
-          <span className="academy-revisao-icone ok"><CheckCircle2 size={26} /></span>
-          <h2>Revisão de hoje feita</h2>
+        <section className="ax-lock">
+          <span className="ax-tile lg green" aria-hidden="true"><CheckCircle2 size={22} /></span>
+          <h2 className="ax-headline" style={{ fontSize: 20, color: "var(--ax-label)" }}>Revisão de hoje feita</h2>
           <p>
             {revisao.acertosHoje !== null ? `Você acertou ${revisao.acertosHoje} e ganhou ${revisao.xpHoje ?? 0} XP. ` : ""}
             Amanhã tem três perguntas novas.
           </p>
-          <Link href="/academy/trilhas" className="academy-secondary">Continuar estudando <ArrowRight size={15} /></Link>
+          <Link href="/academy/trilhas" className="ax-btn ax-btn-tinted">Continuar estudando <ArrowRight size={15} /></Link>
         </section>
       ) : revisao.perguntas.length === 0 ? (
-        <section className="academy-panel academy-revisao-fim">
-          <span className="academy-revisao-icone"><Repeat2 size={26} /></span>
-          <h2>Sua revisão começa depois da primeira avaliação</h2>
+        <section className="ax-lock">
+          <span className="ax-tile lg indigo" aria-hidden="true"><Repeat2 size={22} /></span>
+          <h2 className="ax-headline" style={{ fontSize: 20, color: "var(--ax-label)" }}>Sua revisão começa depois da primeira avaliação</h2>
           <p>Conclua uma aula com perguntas e, a partir do dia seguinte, ela volta aqui para você fixar o conteúdo.</p>
-          <Link href="/academy/trilhas" className="academy-primary"><BookOpen size={15} /> Ver trilhas</Link>
+          <Link href="/academy/trilhas" className="ax-btn ax-btn-primary"><BookOpen size={15} /> Ver trilhas</Link>
         </section>
       ) : (
         <RevisaoBloco perguntas={revisao.perguntas} onResponder={acaoResponderRevisao} />

@@ -3,16 +3,13 @@ import type { ReactNode } from "react";
 import { BotaoDemo } from "./BotaoDemo";
 import { CAPACIDADES } from "./dados";
 
-/** Título que entra palavra por palavra (o único movimento de abertura). */
-export function TituloAnimado({ texto, className = "pz-h1" }: { texto: string; className?: string }) {
+/** Fundo de tecnologia das aberturas: grade fina e brilho verde. */
+export function FundoTec({ brilho = true }: { brilho?: boolean }) {
   return (
-    <h1 className={className} aria-label={texto}>
-      {texto.split(" ").map((p, i) => (
-        <span key={i} aria-hidden="true">
-          <span className="pz-palavra" style={{ animationDelay: `${0.08 + i * 0.06}s` }}>{p}</span>{" "}
-        </span>
-      ))}
-    </h1>
+    <>
+      <div className="pz-grade" aria-hidden="true" />
+      {brilho && <div className="pz-brilho" aria-hidden="true" style={{ left: "50%", top: "-10%", width: "56rem", maxWidth: "100%", height: "28rem", transform: "translateX(-50%)" }} />}
+    </>
   );
 }
 
@@ -27,19 +24,21 @@ export function Faixa() {
   );
 }
 
-export function Cabeca({ kicker, titulo, sub, esquerda = false }: { kicker?: string; titulo: ReactNode; sub?: ReactNode; esquerda?: boolean }) {
-  return (
-    <div className={esquerda ? "pz-head-left" : "pz-head"}>
+export function Cabeca({ kicker, titulo, sub, esquerda = false, lado }: { kicker?: string; titulo: ReactNode; sub?: ReactNode; esquerda?: boolean; lado?: ReactNode }) {
+  const corpo = (
+    <div className={esquerda || lado ? "pz-head-left" : "pz-head"} data-revela="">
       {kicker && <p className="pz-kicker">{kicker}</p>}
       <h2 className="pz-h2">{titulo}</h2>
-      {sub && <p className="pz-sub" style={esquerda ? undefined : { marginLeft: "auto", marginRight: "auto" }}>{sub}</p>}
+      {sub && <p className="pz-sub">{sub}</p>}
     </div>
   );
+  if (!lado) return corpo;
+  return <div className="pz-head-linha">{corpo}<div data-revela="">{lado}</div></div>;
 }
 
 export function Faq({ itens }: { itens: readonly { p: string; r: string }[] }) {
   return (
-    <div className="pz-faq">
+    <div className="pz-faq" data-revela="">
       {itens.map((i) => (
         <details key={i.p}>
           <summary>{i.p}</summary>
@@ -53,8 +52,10 @@ export function Faq({ itens }: { itens: readonly { p: string; r: string }[] }) {
 export function Fecho({ titulo, sub, origem, segundo }: { titulo: string; sub: string; origem: string; segundo?: { href: string; label: string } }) {
   return (
     <section className="pz-final">
+      <FundoTec />
       <div className="pz-wrap pz-center">
-        <h2 className="pz-h2" style={{ maxWidth: "16ch", margin: "0 auto" }}>{titulo}</h2>
+        <p className="pz-kicker">Próximo passo</p>
+        <h2 className="pz-h2">{titulo}</h2>
         <p className="pz-sub">{sub}</p>
         <div className="pz-actions">
           <BotaoDemo origem={origem} />
@@ -68,11 +69,12 @@ export function Fecho({ titulo, sub, origem, segundo }: { titulo: string; sub: s
 export function HeroPagina({ kicker, titulo, lede, origem, extra }: { kicker: string; titulo: string; lede: string; origem: string; extra?: ReactNode }) {
   return (
     <section className="pz-hero">
-      <div className="pz-wrap">
-        <p className="pz-kicker">{kicker}</p>
-        <TituloAnimado texto={titulo} className="pz-h1 pz-h1-pagina" />
-        <p className="pz-lede">{lede}</p>
-        <div className="pz-actions">
+      <FundoTec />
+      <div className="pz-wrap" style={{ position: "relative" }}>
+        <p className="pz-kicker pz-entra">{kicker}</p>
+        <h1 className="pz-h1 pz-h1-pagina pz-entra" style={{ animationDelay: ".06s" }}>{titulo}</h1>
+        <p className="pz-lede pz-entra" style={{ animationDelay: ".12s" }}>{lede}</p>
+        <div className="pz-actions pz-entra" style={{ animationDelay: ".18s" }}>
           <BotaoDemo origem={origem} />
           {extra}
         </div>

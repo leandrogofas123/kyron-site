@@ -2,6 +2,8 @@
 
 import { useId, useState } from "react";
 
+import { registrarEvento } from "@/components/site/Analytics";
+
 /**
  * Formulário de demonstração. Não grava nada no servidor: monta a mensagem e
  * abre o WhatsApp da Kyron, igual ao site anterior (a política de privacidade
@@ -50,6 +52,7 @@ export function FormDemo({
     }
     if (origem) linhas.push(`Vim pelo site (${origem}).`);
     const url = `${contato}?text=${encodeURIComponent(linhas.join("\n"))}`;
+    registrarEvento("demo_solicitada", { origem: origem ?? "site", prioridade: String(dados.get("prioridade") ?? "") });
     window.open(url, "_blank", "noopener");
     setLink(url);
   }

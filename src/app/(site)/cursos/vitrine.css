@@ -44,12 +44,12 @@
 .kv-h1 {
   margin: 0; max-width: 13ch;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(40px, 6.2vw, 76px); line-height: 1.02; font-weight: 700; letter-spacing: -.035em;
+  font-size: clamp(36px, 4.6vw, 58px); line-height: 1.04; font-weight: 700; letter-spacing: -.035em;
   text-wrap: balance;
 }
 .kv-h2 {
   margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-  font-size: clamp(30px, 4.2vw, 52px); line-height: 1.06; font-weight: 700; letter-spacing: -.03em; text-wrap: balance;
+  font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; text-wrap: balance;
 }
 .kv-h3 { margin: 0 0 18px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
 .kv-lede { margin: 22px 0 0; max-width: 34em; color: var(--kv-text-2); font-size: clamp(17px, 1.6vw, 21px); line-height: 1.45; }

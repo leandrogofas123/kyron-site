@@ -46,7 +46,7 @@ export default function Metodo() {
       <section className="pz-sec">
         <div className="pz-wrap">
           <Cabeca kicker="O caminho do seu cliente" titulo="Um fio só, do primeiro contato ao fechamento do mês." sub="Cada etapa entrega dado pronto para a seguinte." />
-          <ol className="pz-fio">
+          <ol className="pz-fio" data-revela="">
             {FIO.map(([b, s]) => <li key={b}><b>{b}</b><span>{s}</span></li>)}
           </ol>
         </div>
@@ -55,9 +55,12 @@ export default function Metodo() {
       <section className="pz-sec">
         <div className="pz-wrap">
           <Cabeca kicker="Como funciona" titulo="Do diagnóstico à equipe vendendo com o sistema." />
-          <ol className="pz-etapas">
-            {ETAPAS.map(([b, p]) => <li key={b} className="pz-etapa"><b>{b}</b><p>{p}</p></li>)}
-          </ol>
+          <div className="pz-etapas-caixa" data-revela="">
+            <ol className="pz-etapas">
+              {ETAPAS.map(([b, p]) => <li key={b} className="pz-etapa"><b>{b}</b><p>{p}</p></li>)}
+            </ol>
+            <span className="pz-fio-pulso" aria-hidden="true" />
+          </div>
         </div>
       </section>
 

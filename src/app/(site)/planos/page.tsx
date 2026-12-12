@@ -35,7 +35,7 @@ export default function Planos() {
 
       <section className="pz-sec" style={{ paddingTop: 0 }}>
         <div className="pz-wrap">
-          <div className="pz-planos">
+          <div className="pz-planos" data-revela="">
             {PLANOS.map((p) => (
               <article key={p.nome} className={`pz-plano${p.top ? " top" : ""}`}>
                 <small>{p.n}</small>
@@ -53,7 +53,7 @@ export default function Planos() {
       <section className="pz-sec">
         <div className="pz-wrap">
           <Cabeca kicker="Sem risco escondido" titulo="Quatro compromissos em qualquer plano." />
-          <div className="pz-garantias">
+          <div className="pz-garantias" data-revela="">
             {COMPROMISSOS.map(([b, p]) => <div key={b} className="pz-garantia"><b>{b}</b><p>{p}</p></div>)}
           </div>
         </div>

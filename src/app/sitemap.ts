@@ -2,13 +2,14 @@ import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/lib/kyron/site";
 
-// Páginas do site institucional da Kyron Company (HTML estático em public/site).
+// Páginas do site institucional da Kyron Company (Next, em src/app/(site)).
 export default function sitemap(): MetadataRoute.Sitemap {
   const agora = new Date();
   const paginas: { url: string; priority: number; freq: "weekly" | "monthly" }[] = [
     { url: "/", priority: 1, freq: "weekly" },
     { url: "/sistemas", priority: 0.9, freq: "monthly" },
     { url: "/cursos", priority: 0.8, freq: "weekly" },
+    { url: "/cursos/aula-aberta", priority: 0.8, freq: "monthly" },
     { url: "/metodo", priority: 0.8, freq: "monthly" },
     { url: "/planos", priority: 0.8, freq: "monthly" },
     { url: "/por-que-a-kyron", priority: 0.7, freq: "monthly" },

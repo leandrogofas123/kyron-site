@@ -6,25 +6,9 @@ const nextConfig: NextConfig = {
   // O lint roda em CI/local; nunca deve derrubar o build de produção (Railway).
   // A checagem de tipos do TypeScript continua ativa neste mesmo passo.
   eslint: { ignoreDuringBuilds: true },
-  // Site institucional (HTML estático em public/site). Só vale no domínio principal:
-  // app.kyroncompany.com, /academy, /erp, /manual e a API continuam no Next.
-  async rewrites() {
-    const foraDoApp = [{ type: "host" as const, value: "app\\..*" }];
-    const paginas: [string, string][] = [
-      ["/", "/site/index.html"],
-      ["/sistemas", "/site/sistemas.html"],
-      ["/metodo", "/site/metodo.html"],
-      ["/por-que-a-kyron", "/site/por-que-a-kyron.html"],
-      ["/planos", "/site/planos.html"],
-      ["/contato", "/site/contato.html"],
-      ["/politica-de-privacidade", "/site/politica-de-privacidade.html"],
-    ];
-    return {
-      beforeFiles: paginas.map(([source, destination]) => ({ source, destination, missing: foraDoApp })),
-      afterFiles: [],
-      fallback: [],
-    };
-  },
+  // O site institucional (home, sistemas, método, planos, contato, privacidade)
+  // agora é Next, em src/app/(site). Os endereços antigos em /site/*.html levam
+  // para as páginas novas.
   // Rotas da antiga loja (Kyron Tecnologia) apontam para a nova página inicial.
   async redirects() {
     const foraDoApp = [{ type: "host" as const, value: "app\\..*" }];
@@ -36,6 +20,11 @@ const nextConfig: NextConfig = {
       ["/entrar", "/criar-conta"].map((source) => ({
         source, destination: "/academy/login", permanent: false, missing: foraDoApp,
       })),
+      [
+        ["/site/index.html", "/"], ["/site/sistemas.html", "/sistemas"], ["/site/metodo.html", "/metodo"],
+        ["/site/por-que-a-kyron.html", "/por-que-a-kyron"], ["/site/planos.html", "/planos"],
+        ["/site/contato.html", "/contato"], ["/site/politica-de-privacidade.html", "/politica-de-privacidade"],
+      ].map(([source, destination]) => ({ source, destination, permanent: true, missing: foraDoApp })),
     );
   },
   async headers() {

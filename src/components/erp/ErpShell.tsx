@@ -37,6 +37,31 @@ const I: Record<string, ReactNode> = {
   auditoria: <><path d="M3 3v5h5" /><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8" /><path d="M12 7v5l3 2" /></>,
 };
 
+/**
+ * Cor do "azulejo" de cada seção, como os ícones do app Ajustes do iPhone:
+ * o olho acha a seção pela cor antes de ler o nome.
+ */
+const COR: Record<string, string> = {
+  dashboard: "#0a84ff", pdv: "#ff9f0a", analytics: "#5e5ce6", produtos: "#30b0c7", estoque: "#a2845e",
+  inventario: "#34c759", ordens: "#8e8e93", notas: "#ff9500", fornecedores: "#64d2ff", clientes: "#ff375f",
+  financeiro: "#30d158", notificacoes: "#ff453a", colaboradores: "#bf5af2", integracoes: "#5856d6",
+  aulas: "#4fbf00", configuracoes: "#8e8e93", auditoria: "#636366",
+};
+
+function Azulejo({ nome, tamanho = 28 }: { nome: string; tamanho?: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid shrink-0 place-items-center text-white shadow-[inset_0_0_0_0.5px_rgba(255,255,255,.18)]"
+      style={{ width: tamanho, height: tamanho, borderRadius: Math.round(tamanho * 0.27), background: COR[nome] ?? "#8e8e93" }}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: tamanho * 0.58, height: tamanho * 0.58 }}>
+        {I[nome] ?? I.dashboard}
+      </svg>
+    </span>
+  );
+}
+
 function Icone({ nome, tamanho = 18 }: { nome: string; tamanho?: number }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={{ width: tamanho, height: tamanho }} className="shrink-0">
@@ -103,7 +128,7 @@ export function ErpShell({
   return (
     <div className="min-h-dvh lg:flex">
       {/* Topbar mobile */}
-      <div className="sticky top-0 z-30 flex items-center gap-fluid-sm border-b border-[var(--kyron-hairline)] bg-kyron-graphite/95 px-fluid-md py-fluid-xs backdrop-blur lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center gap-fluid-sm border-b border-[var(--kyron-hairline)] bg-kyron-graphite/75 px-fluid-md py-2.5 backdrop-blur-xl backdrop-saturate-150 lg:hidden">
         <button onClick={() => setMobile(true)} aria-label="Abrir menu" className="text-kyron-silver hover:text-kyron-white">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 12h18M3 6h18M3 18h18" /></svg>
         </button>
@@ -135,7 +160,7 @@ export function ErpShell({
         </button>
 
         <div className={`erp-aside-topo flex items-center gap-fluid-xs px-fluid-md py-fluid-md ${colapsada ? "lg:justify-center lg:px-0" : ""}`}>
-          <Link href="/erp" className="grid h-8 w-8 shrink-0 place-items-center rounded-kyron-sm bg-kyron-blue font-bold text-kyron-on-blue">K</Link>
+          <Link href="/erp" className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-kyron-blue font-bold text-kyron-on-blue shadow-[0_6px_16px_-8px_var(--color-kyron-blue)]">K</Link>
           <span className="erp-label kyron-display text-fluid-sm tracking-[0.18em] text-kyron-white">
             KYR<span className="text-kyron-blue">O</span>N
           </span>
@@ -148,7 +173,7 @@ export function ErpShell({
           {/* Atalhos rápidos — módulos mais importantes */}
           {atalhos.length > 0 && (
             <div>
-              <p className="erp-label kyron-label px-fluid-sm pb-1 text-[0.6rem] text-kyron-silver/40">Atalhos</p>
+              <p className="erp-label px-fluid-sm pb-1.5 text-[12px] font-semibold uppercase tracking-[0.04em] text-kyron-silver/60">Atalhos</p>
               <div className={`grid grid-cols-2 gap-fluid-2xs ${colapsada ? "lg:grid-cols-1" : ""}`}>
                 {atalhos.map((a) => {
                   const ativo = ehAtivo(a.href);
@@ -158,7 +183,7 @@ export function ErpShell({
                       href={a.href}
                       onClick={() => setMobile(false)}
                       title={colapsada ? a.label : undefined}
-                      className={`group flex flex-col gap-1 rounded-kyron-sm border p-fluid-2xs text-fluid-2xs transition-colors ${
+                      className={`group flex flex-col gap-1.5 rounded-[12px] border p-2 text-[13px] font-medium transition-colors ${
                         colapsada ? "lg:items-center" : ""
                       } ${
                         ativo
@@ -168,9 +193,7 @@ export function ErpShell({
                     >
                       {/* Mesmo tamanho (16) para os quatro — a inconsistência visual antiga vinha
                           do desenho de cada ícone, não desse valor; ver comentário acima do mapa `I`. */}
-                      <span className={`shrink-0 transition-colors ${ativo ? "text-kyron-blue" : "text-kyron-silver/80 group-hover:text-kyron-blue"}`}>
-                        <Icone nome={a.icone} tamanho={16} />
-                      </span>
+                      <Azulejo nome={a.icone} tamanho={26} />
                       <span className="erp-label whitespace-nowrap">{a.label}</span>
                     </Link>
                   );
@@ -190,12 +213,12 @@ export function ErpShell({
                   onClick={() => alternar(g.label)}
                   aria-expanded={aberto}
                   title={colapsada ? g.label : undefined}
-                  className={`flex w-full items-center gap-fluid-sm rounded-kyron-sm px-fluid-sm py-fluid-2xs text-fluid-2xs transition-colors ${
+                  className={`flex w-full items-center gap-2.5 rounded-[10px] px-2 py-1.5 text-[15px] transition-colors hover:bg-white/[0.05] ${
                     colapsada ? "lg:justify-center" : ""
-                  } ${contémAtivo ? "text-kyron-white" : "text-kyron-silver hover:text-kyron-white"}`}
+                  } ${contémAtivo ? "font-semibold text-kyron-white" : "text-kyron-white/85 hover:text-kyron-white"}`}
                 >
-                  <span className={`shrink-0 ${contémAtivo ? "text-kyron-blue" : ""}`}><Icone nome={g.icone} tamanho={16} /></span>
-                  <span className="erp-label kyron-label whitespace-nowrap">{g.label}</span>
+                  <Azulejo nome={g.icone} tamanho={28} />
+                  <span className="erp-label whitespace-nowrap">{g.label}</span>
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" className={`erp-label ml-auto shrink-0 transition-transform ${aberto ? "rotate-90" : ""}`}>
                     <path d="M9 6l6 6-6 6" />
                   </svg>
@@ -205,7 +228,7 @@ export function ErpShell({
                   // desktop (classe .erp-aside-colapsada, só dentro do media query lg:) —
                   // não uma condição em JS, pra não também sumir no overlay do mobile
                   // (onde "colapsada" pode estar true por uma escolha salva do desktop).
-                  <div className="erp-subitens mt-0.5 space-y-0.5 border-l border-[var(--kyron-hairline)] pl-fluid-xs">
+                  <div className="erp-subitens mt-0.5 ml-[22px] space-y-0.5 border-l border-[var(--kyron-hairline)] pl-2">
                     {g.itens.map((item) => {
                       const ativo = ehAtivo(item.href);
                       return (
@@ -213,7 +236,7 @@ export function ErpShell({
                           key={item.href}
                           href={item.href}
                           onClick={() => setMobile(false)}
-                          className={`flex items-center gap-fluid-sm rounded-kyron-sm px-fluid-sm py-fluid-2xs text-fluid-2xs transition-colors ${
+                          className={`flex items-center gap-2.5 rounded-[9px] px-2 py-1.5 text-[14px] transition-colors ${
                             ativo
                               ? "bg-kyron-blue/12 text-kyron-white"
                               : "text-kyron-silver hover:bg-white/[0.04] hover:text-kyron-white"
@@ -236,10 +259,10 @@ export function ErpShell({
             colapsada ? "lg:flex-col lg:gap-fluid-2xs" : ""
           }`}
         >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[0.06] text-fluid-2xs font-bold text-kyron-silver">{iniciais}</span>
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-kyron-blue text-[13px] font-bold text-kyron-on-blue">{iniciais}</span>
           <div className="erp-label min-w-0">
-            <p className="truncate text-fluid-2xs font-semibold text-kyron-white">{usuario.nome}</p>
-            <p className="text-fluid-2xs text-kyron-silver/50">{usuario.papel}</p>
+            <p className="truncate text-[14px] font-semibold text-kyron-white">{usuario.nome}</p>
+            <p className="text-[12px] text-kyron-silver/70">{usuario.papel}</p>
           </div>
           <div className={`ml-auto flex shrink-0 items-center gap-fluid-xs ${colapsada ? "lg:ml-0" : ""}`}>
             <ErpTemaToggle />

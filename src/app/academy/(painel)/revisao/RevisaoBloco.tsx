@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, XCircle } from "lucide-react";
 
 import type { PerguntaRevisao, ResultadoRevisao } from "@/lib/academy/progresso";
 
@@ -30,34 +30,35 @@ export function RevisaoBloco({
   }
 
   return (
-    <div className="academy-revisao">
+    <div className="ax-quiz">
       {perguntas.map((p, i) => {
         const g = gabarito.get(p.id);
         return (
-          <fieldset key={p.id} className="academy-revisao-pergunta" disabled={Boolean(resultado) || pend}>
+          <fieldset key={p.id} className="ax-q" disabled={Boolean(resultado) || pend}>
             <legend>
-              <small>Pergunta {i + 1} de {perguntas.length} · da aula “{p.aula.titulo}”</small>
-              <span>{p.enunciado}</span>
+              <small>Pergunta {i + 1} de {perguntas.length}, da aula “{p.aula.titulo}”</small>
+              {p.enunciado}
             </legend>
-            <div className="academy-revisao-opcoes">
+            <div>
               {p.alternativas.map((a) => {
                 const marcada = respostas[p.id] === a.id;
                 const estado = g ? (a.id === g.corretaId ? "certa" : marcada ? "errada" : "") : marcada ? "marcada" : "";
                 return (
-                  <label key={a.id} className={`academy-revisao-opcao ${estado}`}>
+                  <label key={a.id} className={`ax-opt ${estado}`}>
                     <input
                       type="radio" name={`r-${p.id}`} checked={marcada}
                       onChange={() => setRespostas((prev) => ({ ...prev, [p.id]: a.id }))}
                     />
                     <span>{a.texto}</span>
-                    {g && a.id === g.corretaId && <CheckCircle2 size={16} aria-label="Resposta certa" />}
-                    {g && marcada && a.id !== g.corretaId && <XCircle size={16} aria-label="Sua resposta" />}
+                    {!g && <span className="ax-check" aria-hidden="true"><Check size={14} strokeWidth={3} /></span>}
+                    {g && a.id === g.corretaId && <CheckCircle2 size={20} aria-label="Resposta certa" />}
+                    {g && marcada && a.id !== g.corretaId && <XCircle size={20} aria-label="Sua resposta" />}
                   </label>
                 );
               })}
             </div>
             {g && !g.acertou && (
-              <Link href={`/academy/aula/${p.aula.slug}`} className="academy-revisao-rever">
+              <Link href={`/academy/aula/${p.aula.slug}`} className="ax-link" style={{ display: "inline-flex", alignItems: "center", gap: 4, marginTop: 10 }}>
                 Rever a aula <ArrowRight size={13} />
               </Link>
             )}
@@ -65,16 +66,16 @@ export function RevisaoBloco({
         );
       })}
 
-      {erro && <p role="alert" className="academy-login-alert">{erro}</p>}
+      {erro && <p role="alert" className="ax-alert">{erro}</p>}
 
       {resultado ? (
-        <div role="status" className="academy-panel academy-revisao-resultado">
-          <b>{resultado.acertos} de {resultado.total} certas · +{resultado.xpGanho} XP</b>
-          <span>{resultado.acertos === resultado.total ? "Gabaritou. Sua sequência de hoje está garantida." : "Sua sequência de hoje está garantida. Amanhã tem três perguntas novas."}</span>
-          <Link href="/academy" className="academy-secondary">Voltar ao início <ArrowRight size={15} /></Link>
+        <div role="status" className="ax-result">
+          <b>{resultado.acertos} de {resultado.total} certas, +{resultado.xpGanho} XP</b>
+          <span className="ax-footnote">{resultado.acertos === resultado.total ? "Gabaritou. Sua sequência de hoje está garantida." : "Sua sequência de hoje está garantida. Amanhã tem três perguntas novas."}</span>
+          <Link href="/academy" className="ax-btn ax-btn-tinted">Voltar para Hoje <ArrowRight size={15} /></Link>
         </div>
       ) : (
-        <button type="button" className="academy-primary" disabled={pend || !completo} onClick={enviar} style={{ border: "none", cursor: "pointer", alignSelf: "flex-start" }}>
+        <button type="button" className="ax-btn ax-btn-primary block" disabled={pend || !completo} onClick={enviar}>
           {pend ? "Corrigindo…" : "Ver resultado"}
         </button>
       )}

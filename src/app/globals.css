@@ -331,7 +331,7 @@ select:focus-visible {
    larguras arbitrárias de forma confiável neste projeto). No celular desliza
    como overlay; no desktop fica acoplada. */
 .erp-aside {
-  width: 15rem;
+  width: 16.5rem;
   transition: width 0.18s ease;
 }
 

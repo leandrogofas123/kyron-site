@@ -24,7 +24,7 @@ export default function Contato() {
             <li>Você sai com o diagnóstico dos seus vazamentos</li>
             <li>Resposta pelo WhatsApp no mesmo dia útil</li>
           </ul>
-          <div className="pz-cartao" style={{ marginTop: 32 }}>
+          <div className="pz-cartao" style={{ marginTop: 28, border: "1px solid var(--pz-line)", borderRadius: 12, background: "var(--pz-bg)" }}>
             <small>Prefere falar agora</small>
             <b><a href={`https://wa.me/${numero}`} target="_blank" rel="noopener" style={{ color: "inherit", textDecoration: "none" }}>{tel}</a></b>
             {KYRON_COMPANY.email && <p><a className="pz-link" href={`mailto:${KYRON_COMPANY.email}`}>{KYRON_COMPANY.email}</a></p>}

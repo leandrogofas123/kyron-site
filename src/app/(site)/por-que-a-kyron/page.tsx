@@ -30,31 +30,31 @@ export default function PorQue() {
 
       <section className="pz-sec" style={{ paddingTop: 0 }}>
         <div className="pz-wrap">
-          <div className="pz-nums">
+          <div className="pz-nums" data-revela="">
             {NUMEROS.map((n) => <div key={n.n} className="pz-num"><b>{n.n}</b><span>{n.t}</span></div>)}
           </div>
         </div>
       </section>
 
       <section className="pz-sec">
-        <div className="pz-wrap pz-duas">
+        <div className="pz-wrap"><div className="pz-duas" data-revela="">
           <article className="pz-cartao">
-            <small>Pilar 1</small>
+            <small>PILAR 01</small>
             <b>O processo é desenhado por quem vive de vender.</b>
             <p>Mais de 8 anos no comercial do varejo, da linha de frente à liderança de equipe, com formação em metodologia Dale Carnegie e Eneagrama. Isso define o funil, o roteiro de qualificação e os indicadores antes de qualquer tela.</p>
           </article>
           <article className="pz-cartao">
-            <small>Pilar 2</small>
+            <small>PILAR 02</small>
             <b>E construído por quem entende de sistema.</b>
             <p>12 anos em tecnologia e formação em Sistemas de Informação. Arquitetura, banco de dados, permissões e integrações pensados para a operação crescer sem precisar refazer o que já funciona.</p>
           </article>
-        </div>
+        </div></div>
       </section>
 
       <section className="pz-sec">
         <div className="pz-wrap">
           <Cabeca esquerda kicker="Sem maquiagem" titulo="O que já está em operação, e o que está em projeto." />
-          <div className="pz-tres">
+          <div className="pz-tres" data-revela="">
             {FRENTES.map((f) => (
               <article key={f.nome} className="pz-cartao">
                 <span className={`pz-status ${f.status}`}>{ROTULO_STATUS[f.status]}</span>

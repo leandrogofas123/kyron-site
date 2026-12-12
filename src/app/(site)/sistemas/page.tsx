@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Cabeca, Fecho, HeroPagina } from "@/components/site/premium/Blocos";
-import { ModulosEmAbas } from "@/components/site/premium/Interativos";
+import { DiaOperacao, ModulosEmAbas } from "@/components/site/premium/Interativos";
 
 export const metadata: Metadata = {
   title: "Sistemas | Kyron Company",
@@ -45,11 +45,23 @@ export default function Sistemas() {
         <div className="pz-wrap">
           <Cabeca
             esquerda
+            kicker="Um dia na sua operação"
+            titulo="Das 7h40 às 23h, com a Liz cuidando de cada etapa."
+            sub="A Liz é a IA de atendimento da Kyron. Arraste para o lado e veja o que acontece enquanto a sua equipe vende."
+          />
+          <div data-revela=""><DiaOperacao /></div>
+        </div>
+      </section>
+
+      <section className="pz-sec">
+        <div className="pz-wrap">
+          <Cabeca
+            esquerda
             kicker="Especificações"
             titulo="O que cada módulo entrega, e do que ele depende."
             sub="Nenhum fornecedor sério promete integração antes de olhar o seu caso. Esta é a lista completa, com as condições na mesa desde o começo."
           />
-          <div className="pz-scroll">
+          <div className="pz-tabela-caixa pz-scroll" data-revela="">
             <table className="pz-tabela">
               <thead><tr><th>Módulo</th><th>O que entrega</th><th>Disponível em</th><th>Depende de</th></tr></thead>
               <tbody>

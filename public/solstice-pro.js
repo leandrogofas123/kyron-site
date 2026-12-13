@@ -24,7 +24,7 @@ function rotateHero(board){
    if(paused||document.hidden||hover||!board.isConnected)return
    timer=setTimeout(()=>{
      if(!board.isConnected)return
-     if(!$("dialog[open]")&&!$("nav.show")&&!board.querySelector(".pane :focus-visible")){
+     if(board.getBoundingClientRect().bottom>140&&board.getBoundingClientRect().top<innerHeight-100&&!$("dialog[open]")&&!$("nav.show")&&!board.querySelector(".pane :focus-visible")){
        selectPane(tabs.find(t=>t.getAttribute("aria-pressed")==="false"))
      }
      start()
@@ -34,11 +34,12 @@ function rotateHero(board){
  board.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hover=true;start()}})
  board.addEventListener("pointerleave",()=>{hover=false;start()})
  board.addEventListener("click",start)
- document.addEventListener("visibilitychange",start)
- motion.addEventListener("change",()=>{paused=motion.matches;start()})
+ document.addEventListener("visibilitychange",start);dispose.push(()=>{clearTimeout(timer);document.removeEventListener("visibilitychange",start)})
+ const onMotion=()=>{paused=motion.matches;start()};motion.addEventListener("change",onMotion);dispose.push(()=>motion.removeEventListener("change",onMotion))
  start()
 }
 function init(){
+ dispose.splice(0).forEach(fn=>fn());source=null
  const site=$(".site");if(!site)return
  const hero=$(".home")
  const carousel=$(".home .heroShow>.switchboard");if(carousel)rotateHero(carousel)
@@ -50,19 +51,14 @@ function init(){
  const dialog=$("dialog")
  dialog.oncancel=e=>{e.preventDefault();close()}
  dialog.onclose=()=>{if(last?.isConnected)last.focus({preventScroll:true})}
- update()
+ update();enrich();activate()
 }
 function menu(val){$(".burger").setAttribute("aria-expanded",val);$("nav").classList.toggle("show",val)}
 function close(){
  const d=$("dialog");if(!d.open)return
  clearTimeout(closing);d.classList.add("closing");closing=setTimeout(()=>{d.close();d.classList.remove("closing");$(".inside").replaceChildren();if(download)URL.revokeObjectURL(download);if(sheet)URL.revokeObjectURL(sheet)},motion.matches?0:180)
 }
-function show(html){
- clearTimeout(closing);const d=$("dialog"),body=$(".inside");if(!d.open)last=document.activeElement
- d.classList.remove("closing");body.classList.remove("swap");body.innerHTML=html
- if(!d.open)d.showModal();else{void body.offsetWidth;body.classList.add("swap")}
- d.scrollTop=0;$(".close").focus({preventScroll:true})
-}
+function show(html){sheetOpen(html)}
 function update(){
  if($("#score")){
  const a=[...document.querySelectorAll(".habit input")],i=a.findIndex(e=>!e.checked)
@@ -145,7 +141,7 @@ function train(key){
 function lead(key,training){
  if(Object.hasOwn(courses,key)&&!training)return train(key)
  const kit=kits[key]
- show('<span class="eyebrow">'+(kit?'Kyron Academy':'Kyron Company')+'</span><h2 id="dialogTitle">'+(kit?kit[0]:'Fale com a Kyron')+'</h2><p>'+(kit?'Informe seus dados para baixar o plano em PDF com suas três respostas.':key+' · Solicite uma conversa sobre a sua operação.')+'</p><form><input type="text" tabindex="-1" aria-hidden="true" name="website" autocomplete="off" style="position:absolute;left:-10000px;width:1px"><label>Nome completo<input name="nome" autocomplete="name" required maxlength="120"></label><label>Telefone com DDD<input type="tel" name="telefone" autocomplete="tel" required maxlength="24" placeholder="(51) 9XXXX-XXXX"></label><label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label class="consent"><input name="consentimento" type="checkbox" required>Autorizo o uso dos dados para atender a este pedido.</label>'+(kit?'<label class="consent"><input name="comercial" type="checkbox">Quero conversar com a Kyron sobre soluções para minha empresa. (Opcional)</label>':'')+'<small><a href="https://www.kyroncompany.com/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></small>'+(offline()?'<small>Prévia offline. Use dados de teste. '+(kit?'O download é local e nenhum dado será enviado.':'O pedido será preparado no seu aplicativo de e-mail. Revise antes de enviar.')+'</small>':'')+'<p role="status" aria-live="polite"></p><button class="cta" type="submit">'+(kit?"Baixar meu PDF":offline()?"Preparar e-mail":"Solicitar contato")+' ↗</button></form>')
+ show('<span class="eyebrow">'+(kit?'Kyron Academy':'Kyron Company')+'</span><h2 id="dialogTitle">'+(kit?kit[0]:'Fale com a Kyron')+'</h2><p>'+(kit?'Informe seus dados para baixar o plano em PDF com suas três respostas.':key+' · Solicite uma conversa sobre a sua operação.')+'</p><form><input type="text" tabindex="-1" aria-hidden="true" name="website" autocomplete="off" style="position:absolute;left:-10000px;width:1px"><label>Nome completo<input name="nome" autocomplete="name" required maxlength="120"></label><label>Telefone com DDD<input type="tel" name="telefone" autocomplete="tel" required maxlength="24" placeholder="(51) 9XXXX-XXXX"></label><label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label class="consent"><input name="consentimento" type="checkbox" required>Autorizo o uso dos dados para atender a este pedido.</label>'+(kit?'<label class="consent"><input name="comercial" type="checkbox">Quero conversar com a Kyron sobre soluções para minha empresa. (Opcional)</label>':'')+'<small><a href="https://www.kyroncompany.com/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></small>'+(offline()?'<small>Prévia offline. Use dados de teste. '+(kit?'O download é local e nenhum dado será enviado.':'Nenhum contato será enviado.')+'</small>':'')+'<p role="status" aria-live="polite"></p><button class="cta" type="submit">'+(kit?"Baixar meu PDF":offline()?"Preparar e-mail":"Solicitar contato")+' ↗</button></form>')
  const form=$(".inside form"),status=form.querySelector("[role=status]"),send=form.querySelector("button")
  form.onsubmit=async e=>{
  e.preventDefault()
@@ -156,10 +152,10 @@ function lead(key,training){
  if(!validEmail(email)){status.textContent="Confira seu e-mail.";return}
  const data={...training,website:f.get("website"),nome,telefone,email,origem:$(".site").dataset.page||"inicio",interesse:kit?kit[0]:key,tipo:kit?"academy":"comercial",comercial:kit?f.has("comercial"):true,consentimento:f.has("consentimento")}
  status.textContent="";send.disabled=true
- if(!offline()){
+ if(!offline()||kit){
  try{
  send.textContent="Processando…"
- const r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)})
+ const r=offline()?makeDemo(data):await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)})
  if(!r.ok)throw Error(String(r.status))
  if(kit){
  if(r.headers.get("content-type")!=="application/pdf")throw Error("PDF")
@@ -174,9 +170,7 @@ function lead(key,training){
  }catch(err){status.textContent=err.message==="429"?"Muitas tentativas. Aguarde alguns minutos.":"Não foi possível confirmar o cadastro. Tente novamente ou escreva para comercial@kyroncompany.com.";send.disabled=false;send.textContent="Tentar novamente";return}
  }
  if(!form.isConnected)return
- if(offline()){
- const href="mailto:comercial@kyroncompany.com?subject="+encodeURIComponent("Kyron • "+key)+"&body="+encodeURIComponent("Solicito contato sobre "+key+".\n"+nome+"\n"+telefone+"\n"+email)
- show('<h2 id="dialogTitle">Revise seu pedido.</h2><p>Conclua o envio no seu aplicativo de e-mail.</p><a class="cta">Abrir e-mail ↗</a>');$(".inside a").href=href
+ if(offline()){show('<h2 id="dialogTitle">Simulação concluída.</h2><p>Os dados ficaram nesta prévia. Nenhum pedido foi enviado.</p>');return;
  }else show('<h2 id="dialogTitle">Recebemos seu pedido.</h2><p>A equipe da Kyron recebeu seus dados para contato.</p>')
  }
 }
@@ -194,11 +188,12 @@ if(el.hasAttribute("data-zoom")){
  const panel=el.closest(".specimen")
  show('<h2 class="sr" id="dialogTitle">'+panel.querySelector(".chrome strong").textContent+'</h2>'+panel.outerHTML)
 }
+if(el.dataset.act)action(el.dataset.act)
 if(el.dataset.plan!=null){
  const [name,price,,a,b,c]=[["Landing page de alta conversão","1.800","Apresente uma oferta e leve o visitante ao primeiro contato.","Uma landing page para apresentar seu serviço e orientar o pedido de orçamento.","10 prompts de criação de conteúdo como bônus.","Dê à campanha um destino específico. Use os prompts para criar publicações que respondam às dúvidas do cliente antes do contato.","M4 6h40v31H4zM4 14h40M10 21h15M10 27h9M32 32l-3-12 12 5-6 1z"],["Estrutura Digital para Advocacia","6.800","Reúna a captação e o acompanhamento dos atendimentos do escritório.","Landing page e painel jurídico com CRM e inteligência artificial integrada.","20 prompts para IA como bônus.","Acompanhe quem pediu atendimento e o que ficou combinado. Use a IA para apoiar a preparação das respostas, com revisão do escritório.","M4 6h40v31H4zM4 14h40M17 14v23M31 14v23M8 21h5M21 27h6M35 21h5M35 26h5"],["Consultoria comercial + estrutura digital","8.000","Defina como a equipe atende, qualifica e retoma cada oportunidade.","Consultoria comercial, landing page e painel jurídico com CRM e IA integrada.","O escopo da consultoria é definido na proposta.","Alinhe o processo comercial com as ferramentas. A equipe pode combinar quem responde, como registra uma conversa e quando retomar o contato.","M4 5v32h40M10 26l10-10 8 6L43 6M33 6h10v10"]][+el.dataset.plan],rect=el.getBoundingClientRect(),modal=$("dialog")
  modal.style.setProperty("--ox",rect.left+rect.width/2-innerWidth/2+"px")
  modal.style.setProperty("--oy",rect.top+rect.height/2-innerHeight/2+"px")
- show('<div class="planDetail"><span class="eyebrow">Projeto · R$ '+price+',00</span><h2 id="dialogTitle">'+name+'</h2><h3>O que está incluído</h3><p>'+a+' '+b+'</p><h3>Benefícios para sua equipe</h3><p>'+c+'</p><button class="cta" data-lead="'+name+'">Quero este projeto ↗</button></div>')
+ planDetails(+el.dataset.plan,name,price,a,b,c)
 }
 if(el.dataset.pop)show(panels[el.dataset.pop])
  if(el.dataset.lead)lead(el.dataset.lead)
@@ -214,10 +209,140 @@ document.addEventListener("input",update)
 document.addEventListener("change",e=>{if(e.target.matches(".num input")){const x=e.target;x.value=Math.max(0,Math.min(+x.max,+x.value||0));update()}})
 try{document.documentElement.dataset.theme=localStorage.getItem("kyron-theme")||"dark"}catch{}
 window.addEventListener("pageshow",()=>$(".site")?.classList.remove("leaving"));
+const channels=[
+['Google',138,24,[14,22,19,28,21,34],'Quem pesquisa “cozinha planejada” precisa saber se a marcenaria atende sua cidade.','O perfil mostra só o nome e um telefone.','Área atendida, fotos de projetos e atalho para pedir orçamento com a cidade já informada.'],
+['Instagram',96,12,[10,18,13,22,15,18],'O post mostra a cozinha. A mensagem inicial já pode levar a medida do espaço.','A foto recebe curtidas, mas a legenda termina sem orientação.','A legenda informa o acabamento e convida a enviar a largura da parede pelo direct.'],
+['Facebook',24,3,[2,5,3,4,4,6],'Uma indicação em um grupo local leva à página. Confira se o telefone ainda funciona.','O botão da página aponta para um número antigo.','Contato atualizado e um álbum com exemplos por tipo de ambiente.'],
+['LinkedIn',42,9,[3,5,8,7,9,10],'Um arquiteto procura parceiros. Mostre como a equipe aprova medidas e acompanha a instalação.','A página reúne fotos soltas de ambientes.','Um projeto documenta o briefing, a aprovação do desenho e a entrega ao parceiro.']]
+
+// Estado de cada página e animações respeitam a preferência do visitante.
+let dispose=[],source=null
+document.addEventListener('click',e=>{if(!e.target.closest('dialog'))source=e.target.closest('button,a')},true)
+function panelTitle(t,sub){return '<span class="eyebrow">'+sub+'</span><h2 id="dialogTitle">'+t+'</h2>'}
+function sheetOpen(html){
+ clearTimeout(closing)
+ const d=$("dialog"),body=$(".inside"),swap=d.open,previous=d.getBoundingClientRect()
+ if(!swap){
+   last=source?.isConnected?source:document.activeElement
+   d.style.setProperty('--tx','0px');d.style.setProperty('--ty','22px')
+ }
+ d.classList.remove('closing')
+ body.innerHTML=html
+ const expanded=!!body.querySelector('.specimen')
+ const form=body.querySelector('form:not(.drill form)')
+ const tag=expanded?'Visualização ampliada':body.querySelector('.drill')?'Academy':form?'Contato':body.querySelector('.planDetail')?'Projetos':'Kyron Company'
+ d.querySelector('.capName').textContent=tag
+ if(!swap)d.showModal()
+ const box=d.getBoundingClientRect()
+ if(!swap&&last?.getBoundingClientRect){
+  const rect=last.getBoundingClientRect()
+  d.style.setProperty('--tx',Math.max(-95,Math.min(95,(rect.x+rect.width/2-innerWidth/2)*.26))+'px')
+  d.style.setProperty('--ty',Math.max(-65,Math.min(65,(rect.y+rect.height/2-innerHeight/2)*.2))+'px')
+ }
+ if(!motion.matches){
+   if(swap){
+    body.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:245,easing:'ease-out'})
+    if(previous.height&&box.height)d.animate([{transform:'translateY('+((previous.y-box.y)*.45)+'px)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'})
+   }else d.animate([{opacity:0,transform:'translate(var(--tx),var(--ty)) scale(.86)',filter:'blur(6px)'},{opacity:1,transform:'translateY(-2px) scale(1.004)',filter:'none',offset:.78},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.75,.24,1)'})
+ }
+ d.scrollTop=body.scrollTop=0
+ const title=body.querySelector('h2')
+ if(title){title.id='dialogTitle';title.tabIndex=-1;title.focus({preventScroll:true})}else $('.close').focus({preventScroll:true})
+}
+function activate(){
+ const site=$('.site'),page=site.dataset.page,dialog=$('dialog')
+ const cap=document.createElement('div');cap.className='sheetCap';cap.innerHTML='<span class="capName"></span>';cap.append(dialog.querySelector('.close'));dialog.prepend(cap)
+ if(window.KYPREVIEW)site.querySelectorAll('a[href^="/"]').forEach(a=>a.href='#'+a.getAttribute('href'))
+ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting){if(!motion.matches)e.target.animate([{opacity:.48,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.16,1,.3,1)'});obs.unobserve(e.target)}
+ }),{rootMargin:'0px 0px 30px'})
+ site.querySelectorAll('.pair>div,.planTile').forEach(el=>obs.observe(el))
+ dispose.push(()=>obs.disconnect())
+ site.querySelectorAll('.acq').forEach(acquisition)
+ site.querySelectorAll('.choiceLab').forEach(lab)
+ site.querySelectorAll('.planTile').forEach((el,i)=>{el.querySelector('svg')?.remove();el.insertAdjacentHTML('afterbegin',miniature(i))})
+ site.querySelectorAll('.book').forEach(book=>{const key=Object.hasOwn(courses,page)?page:'primeira-resposta';book.setAttribute('role','button');book.setAttribute('tabindex','0');book.setAttribute('aria-label','Treinar agora');book.onclick=()=>{source=book;train(key)};book.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();book.click()}}})
+ site.querySelectorAll('details').forEach(det=>det.addEventListener('toggle',()=>{if(det.open){if(!motion.matches)det.querySelector('p')?.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:230})}}))
+}
+function miniature(i){
+ const arts=[
+ '<div class="miniBrowser"><b>STUDIO<span>_</span></b><div>Seu projeto<br>começa aqui.</div><i></i><u></u></div>',
+ '<div class="briefcase"><b>Agenda do escritório</b><span>09:30　 Triagem</span><span>11:00　 Retorno</span></div><div class="miniFloat">✓　Confirmado</div>',
+ '<div class="briefcase"><b>Funil comercial</b><div class="miniBars">'+[31,46,32,58,52,76,91].map(h=>'<i style="height:'+h+'%"></i>').join('')+'</div></div><div class="miniFloat">↗　Proposta</div>']
+ return '<div aria-hidden="true" class="miniArt art'+i+'">'+arts[i]+'</div>'
+}
+function planDetails(i,name,price,a,b,c){
+ const use=['Divulgar uma oferta e receber pedidos de orçamento.','Organizar a triagem e os retornos de um escritório de advocacia.','Definir como o escritório qualifica e acompanha cada oportunidade.'][i]
+ show('<div class="planDetail"><div class="sheetHero"><div>'+panelTitle(name,'Projeto 0'+(i+1))+'<strong>R$ '+price+',00</strong></div>'+miniature(i)+'</div><div class="detailGrid"><div><h3>Quando escolher</h3><p>'+use+'</p></div><div><h3>O que está incluído</h3><p>'+a+' '+b+'</p></div></div><div class="take"><h3>Na rotina da equipe</h3><p>'+c+'</p></div><p class="fine">Confirme prazos, hospedagem, manutenção e integrações na proposta.</p><button class="cta" data-lead="'+name+'">Quero este projeto ↗</button></div>')
+}
+function acquisition(el){
+ let selected=0,timer,hover=false,visible=false,paused=motion.matches
+ const pct=(l,v)=>(100*v/l).toFixed(1).replace('.',',')+'%'
+ el.innerHTML='<div class="acTop"><b>Da busca ao pedido</b><button class="toggleAuto"></button></div><div class="acTabs">'+channels.map(x=>'<button>'+x[0]+'</button>').join('')+'</div><div class="acData"></div><div class="acBottom"><button class="ink">Ver antes e depois ↗</button><span>Simulação · 30 dias</span></div>'
+ const pause=el.querySelector('.toggleAuto'),tabs=[...el.querySelectorAll('.acTabs button')],data=el.querySelector('.acData')
+ function tick(){clearTimeout(timer);pause.textContent=paused?'▶ Retomar':'Ⅱ Pausar'
+ if(!visible||paused||hover||document.hidden||!el.isConnected)return
+ timer=setTimeout(()=>{if(!$('dialog[open]')&&!el.querySelector(':focus-visible')&&!$('nav.show'))switchTo((selected+1)%4);else tick()},5000)}
+ function switchTo(i){
+ selected=i;const [name,l,v,series,note]=channels[i]
+ tabs.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
+ const points=series.map((n,j)=>[16+j*96,123-n*3.1]),line='M'+points.join(' L')
+ data.innerHTML='<div class="acMetric"><strong>'+l+'</strong> contatos <span>Por intervalo de 5 dias</span></div><svg viewBox="0 0 512 152" role="img" aria-label="'+name+' · contatos por intervalo de cinco dias '+series.join(', ')+'"><defs><linearGradient id="trace" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'+[16,51,86,123].map(y=>'<path stroke="var(--border)" stroke-dasharray="4 4" d="M16 '+y+' H496"/>').join('')+'<path d="'+line+' L496 123 H16Z" fill="url(#trace)"/><path class="traced" pathLength="1" d="'+line+'" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'+points.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><text text-anchor="middle" x="'+x+'" y="145" fill="var(--muted)" font-size="15">'+series[j]+'</text>').join('')+'</svg><div class="acStats">'+[['Pedidos',v],['Conversão',pct(l,v)],['Dos contatos',Math.round(l/3)+'%']].map(a=>'<div>'+a[0]+'<b>'+a[1]+'</b></div>').join('')+'</div><div class="acHint">'+note+'</div>'
+ if(!motion.matches)data.animate([{opacity:.3},{opacity:1}],{duration:210})
+ tick()
+ }
+ tabs.forEach((t,n)=>t.onclick=()=>switchTo(n))
+ pause.onclick=()=>{paused=!paused;tick()}
+ el.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;tick()}};el.onpointerleave=()=>{hover=false;tick()}
+ el.querySelector('.ink').onclick=()=>{const c=channels[selected];show(panelTitle(c[0]+' · Cozinha planejada','Presença digital')+'<div class="detailGrid"><div><h3>Antes</h3><p>'+c[5]+'</p></div><div><h3>Com a revisão</h3><p>'+c[6]+'</p></div></div><div class="take"><h3>Teste no celular</h3><p>O vendedor consegue identificar o projeto sem pedir que a pessoa repita tudo?</p></div><button class="cta" data-act="crm">Acompanhar no CRM →</button>')}
+ const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;tick()},{threshold:.3});io.observe(el);document.addEventListener('visibilitychange',tick);dispose.push(()=>{io.disconnect();clearTimeout(timer);document.removeEventListener('visibilitychange',tick)})
+ switchTo(0)
+}
+function compare(){
+ show(panelTitle('300 contatos · 48 pedidos','Canais / Simulação de 30 dias')+'<p>Pedidos divididos por contatos de cada origem.</p>'+channels.map(([name,l,v])=>'<div class="compareRow"><strong>'+name+'</strong><span>'+l+' contatos · '+v+' pedidos</span><b>'+(100*v/l).toFixed(1).replace('.',',')+'%</b></div>').join('')+'<div class="take"><h3>Conversão geral de 16%</h3><p>Google trouxe mais pedidos. LinkedIn teve a maior taxa, com menos contatos. Para decidir onde investir, compare também o custo e a margem.</p></div><button class="cta" data-lead="Presença digital">Quero revisar meus canais ↗</button>')
+}
+const labs={
+sistemas:['Pedido 1482 · 12 expositores','O cliente aceita receber uma parte agora. O que acontece com o estoque?','Disponível|8 un.','Em aberto|12 un.','Reservar as 8 unidades','Reservado|8 un.','Pendente|4 un.','As quatro unidades seguem em aberto. Antes de faturar, confira se a cobrança está vinculada à entrega ou ao pedido.'],
+crm:['Marina · Cozinha de 3 metros','“Pode me chamar na sexta? Vou comparar o carvalho com a opção em branco.”','Proposta|R$ 5.120','Retorno|Pendente','Agendar com Ana para sexta, 10h','Responsável|Ana','Sexta-feira|10h','Oi, Marina! Separei os dois acabamentos para sua cozinha. Quer comparar primeiro o valor ou a manutenção?'],
+'inteligencia-artificial':['Atendimento · Tabela vencida','“O preço da promoção da semana passada ainda vale para seis aparelhos?”','Fonte|Vencida','Preço|Pendente','Transferir para a equipe','Destino|Comercial','Quantidade|6 itens','Anotei os seis aparelhos. A equipe precisa conferir a condição atual. Qual é o melhor horário para retornar?'],
+'sites-e-landing-pages':['Campanha de instalação','O anúncio oferece instalação de ar-condicionado. O visitante chega à página e encontra “Conheça a nossa empresa”.','Oferta|Genérica','Botão|Saiba mais','Ver a página revisada','Oferta|Instalação','Botão|Orçamento','Instalamos ar-condicionado em Santa Cruz do Sul. Informe o bairro e o tipo de ambiente para solicitar uma avaliação.'],
+advocacia:['Agenda · Após a audiência','A audiência terminou e o cliente pediu uma atualização. O conteúdo da orientação ainda depende da revisão do advogado.','Atendimento|Em aberto','Retorno|Sem data','Criar tarefa de retorno','Responsável|Equipe','Revisão|Hoje, 16h','Confirmar a orientação com o advogado responsável antes de atualizar o cliente. A tarefa registra o compromisso sem antecipar um parecer.'],
+'consultoria-comercial':['Duas propostas · Um detalhe','“Qualquer dúvida, estou à disposição.” A equipe encerrou a conversa sem combinar quando voltar.','Data|Em aberto','Critério|Indefinido','Rever o fechamento','Data|Quinta','Critério|Prazo','Você comentou que o prazo é decisivo. Posso enviar uma comparação das datas na quinta pela manhã?'],
+'servico-em-campo':['Unidade 02 · Sala técnica','Os equipamentos AC-01 e AC-02 são iguais. Selecione a etiqueta da segunda unidade para conferir o histórico.','AC-01|Revisado','AC-02|Ver ficha','Abrir histórico de AC-02','Última visita|12/08','Situação|Pendente','O técnico registrou a troca do filtro e solicitou uma nova avaliação. A próxima ordem fica vinculada à etiqueta AC-02.'],
+'kyron-academy':['Treino rápido · Atendimento','“Quero uma cozinha de três metros. Quanto custa?”','Medida|3 metros','Material|A definir','Experimentar uma resposta','Medida|Confirmada','Próxima ação|Comparar','O acabamento muda o preço. Você prefere portas lisas ou amadeiradas? Posso mostrar uma opção de cada.']
+}
+function lab(el){
+ const key=el.dataset.kind,arr=labs[key];let done=false
+ function paint(){
+ const box=s=>'<div>'+s.split('|')[0]+'<b>'+s.split('|')[1]+'</b></div>'
+ el.innerHTML='<div class="acTop"><b>'+arr[0]+'</b><span class="liveMark">Simulação</span></div><div class="quote">'+arr[1]+'</div><div class="acStats">'+box(arr[done?5:2])+box(arr[done?6:3])+'</div>'+(done?'<div class="labAnswer">'+arr[7]+'</div>':'')+'<button class="ink">'+(done?'↶ Reiniciar exemplo':arr[4]+' →')+'</button>'
+ el.querySelector('button').onclick=()=>{done=!done;paint();el.querySelector('button').focus({preventScroll:true})}
+ }
+ paint()
+}
+function consult(step=0,answers=[]){
+ const questions=[['Onde os pedidos chegam?','Google','Redes sociais','Indicação'],['O que trava a conversa?','Informação incompleta','Demora para responder','Proposta sem retorno','Pedido redigitado'],['O que a equipe precisa refazer?','Pedir os mesmos dados','Procurar uma conversa','Corrigir o orçamento'],['O que você quer resolver primeiro?','Chegar ao vendedor com contexto','Acompanhar propostas','Evitar a digitação em dobro']]
+ const actions=['Teste uma oferta em três caminhos de contato. Verifique se o vendedor identifica o serviço, a origem e a necessidade sem perguntar tudo de novo.','Abra as últimas cinco propostas. Combine uma data com cada cliente que autorizou retorno e atribua uma pessoa à tarefa.','Selecione um pedido aprovado e marque quais campos são copiados. Confirme o que os dois sistemas permitem integrar antes de mudar o processo.']
+ if(step===4){
+ const destination=['presenca-digital','crm','sistemas'][answers[3]]
+ show(panelTitle(questions[3][answers[3]+1],'Sua prioridade')+'<p>'+questions[0][answers[0]+1]+' · '+questions[1][answers[1]+1]+' · '+questions[2][answers[2]+1]+'</p><div class="take"><h3>Primeiro teste</h3><p>'+actions[answers[3]]+'</p></div><div class="actions"><a class="cta" data-route="'+destination+'" href="/'+destination+'">Explorar solução ↗</a><button class="textlink" data-act="diagnostic">Refazer</button></div>');return
+ }
+ const q=questions[step]
+ show('<div class="drill">'+panelTitle(q[0],'Diagnóstico · 0'+(step+1)+' / 04')+'<progress max="4" value="'+(step+1)+'"></progress>'+q.slice(1).map((s,i)=>'<button class="pick" data-option="'+i+'">'+s+'</button>').join('')+(step?'<button class="textlink" id="backStep">← Voltar</button>':'')+'</div>')
+ document.querySelectorAll('[data-option]').forEach(btn=>btn.onclick=()=>consult(step+1,[...answers,+btn.dataset.option]))
+ if($('#backStep'))$('#backStep').onclick=()=>consult(step-1,answers.slice(0,-1))
+}
+function action(name){
+ if(name==='compare')compare()
+ if(name==='diagnostic')consult()
+ if(name==='crm'){show(panelTitle('Uma proposta com data','CRM / Exemplo fictício')+'<div class="choiceLab" data-kind="crm"></div><button class="cta" data-lead="CRM e funil de vendas">Quero organizar meus retornos ↗</button>');lab($('.inside .choiceLab'))}
+ if(name==='offerCompare')show(panelTitle('O que muda entre projetos?','Investimento')+['R$ 1.800|Landing page e dez prompts para divulgar uma oferta.','R$ 6.800|Landing page, painel jurídico com CRM e IA integrada e vinte prompts para IA.','R$ 8.000|Consultoria comercial, landing page e painel jurídico com CRM e IA integrada. Escopo da consultoria definido na proposta.'].map((v,i)=>'<button class="compareOffer" data-plan="'+i+'"><b>'+v.split('|')[0]+' ↗</b><span>'+v.split('|')[1]+'</span></button>').join(''))
+}
+
 if(window.KYPREVIEW){
- const route=()=>{const k=location.hash.startsWith("#/")?location.hash.slice(2):"",p=window.KYPREVIEW[k]||window.KYPREVIEW[""];clearTimeout(closing);document.title=p.title;document.querySelector("#root").innerHTML=p.html;scrollTo({top:0,behavior:"instant"});init()}
+ const route=()=>{document.querySelector("dialog[open]")?.close();const k=location.hash.startsWith("#/")?location.hash.slice(2):"",p=window.KYPREVIEW[k]||window.KYPREVIEW[""];clearTimeout(closing);document.title=p.title;document.querySelector("#root").innerHTML=p.html;scrollTo({top:0,behavior:"instant"});init()}
  window.addEventListener("hashchange",()=>{if(location.hash&&!location.hash.startsWith("#/"))return;if(!motion.matches&&document.startViewTransition)document.startViewTransition(route).ready.catch(()=>{});else route()})
- document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not([data-route])');if(a){e.preventDefault();document.getElementById(a.hash.slice(1))?.scrollIntoView()}})
+ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not([data-route])');if(a&&!a.hash.startsWith("#/")){e.preventDefault();document.getElementById(a.hash.slice(1))?.scrollIntoView()}})
  route()
 }else init()
 
@@ -256,7 +381,7 @@ if(key==="kyron-academy"){
 if(key==="inicio"){
  add(0,["Antes de escolher o sistema|Pegue o último pedido que atrasou. Quem percebeu o problema?","Verifique a passagem|Veja se a equipe teve de copiar dados de uma conversa para uma planilha."])
  add(1,["Na conversa|Registre a medida e o acabamento que a pessoa pediu.","Na proposta|Confirme valor, validade e data do próximo contato.","Na produção|Entregue a versão aprovada e sinalize o que ainda falta conferir."])
- add(2,["Google|Confira endereço, área de atendimento e horário de cada unidade.","Instagram e Facebook|Destaque um serviço e mostre o que acontece depois do clique.","LinkedIn|Explique qual decisão sua empresa ajuda o comprador a tomar."],false,link("auditoria-digital","Treinar a revisão dos canais"))
+
  add(3,["Para a primeira reunião|Traga um orçamento real sem dados pessoais e mostre onde ele precisou voltar para correção."])
  add(4,["Exercício de atendimento|Treine como responder a um pedido de preço sem encerrar a conversa.","Plano personalizado|Receba sugestões para a sua oferta e baixe o PDF após o cadastro."],false,start("primeira-resposta"))
  add(6,["Use um período fechado|Conte contatos únicos fora do expediente e use a conversão desse mesmo período.","Interprete a estimativa|O valor indica oportunidades expostas à espera. Confira quantas foram retomadas."])
@@ -274,7 +399,7 @@ advocacia:["Use um caso fictício.|Identifique o responsável pela triagem.|Sepa
 if(guide[key]){
  const [steps,example,tip]=guide[key]
  add(1,steps.split('|').map((v,i)=>["Ponto de partida","Conferência","Critério de conclusão"][i]+"|"+v),false,link("diagnostico","Fazer diagnóstico"))
- add(2,["Teste na prática|"+example,"Registre a decisão|"+tip],true,link("contato","Conversar sobre este cenário"))
+
  add(3,["Pergunta para a equipe|"+["Qual tarefa depende hoje da memória de uma única pessoa?","Quem consegue conferir o histórico sem pedir ajuda?","O que precisa de aprovação antes de seguir?"][Object.keys(guide).indexOf(key)%3]],false,link("metodo","Ver etapas do projeto"))
  sections.forEach((e,i)=>{if(i>=5&&e.querySelector('details')&&e.querySelectorAll('details').length>2)add(i,["Prepare sua conversa|Liste os sistemas atuais, o número de usuários e o processo que mais toma tempo."])})
 }
@@ -291,5 +416,4 @@ if(key==="solucoes")add(0,["Poucos pedidos|Comece pela presença digital e pela 
 if(key==="duvidas")add(0,["Antes de pedir um orçamento|Separe o objetivo, o prazo desejado e o número de pessoas envolvidas.","Ao comparar propostas|Confira integrações, migração, treinamento e custos recorrentes.","Ao validar a entrega|Peça para testar um fluxo completo com uma exceção."],false,link("contato","Enviar outra pergunta"))
 if(key==="diagnostico")add(1,["Para comparar|Repita a conta depois de mudar o horário de atendimento. Use semanas com volumes semelhantes."])
 }
-enrich()
 })();

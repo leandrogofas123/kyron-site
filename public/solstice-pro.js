@@ -76,44 +76,105 @@ function update(){
  $("#formula").textContent=(n*h/100).toLocaleString("pt-BR")+" contatos fora do horário × "+c+"% de conversão × R$ "+v.toLocaleString("pt-BR")+" × "+l+"% de perda estimada."
  }
 }
-function workbook(key,kit){
-const layout={
-"primeira-resposta":["Rascunhe a resposta para cada cenário. Explique o que está incluído e combine o próximo contato.","Minha resposta ao cliente","Quando e como vou retomar"],
-"retorno-de-propostas":["Planeje uma negociação. Adapte a cadência à preferência do cliente e registre o que ficou combinado.","Pergunta ou comparação que vou enviar","Responsável e data acordada"],
-"auditoria-digital":["Abra cada canal pelo celular. Verifique o que uma pessoa encontra sem acesso de administrador.","Problema encontrado e impacto","Correção, responsável e data"],
-"reuniao-de-vendas":["Use dados do mesmo período. Escolha uma mudança por indicador e revise o resultado na próxima reunião.","Número atual e comparação","Decisão, responsável e prazo"],
-"ia-no-atendimento":["Use uma pergunta fictícia para cada cenário e confira quando é necessária a intervenção humana.","Pergunta de teste e fonte","Ação esperada e limite da IA"]
-}[key]
-return '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+kit[0]+' | Kyron Academy</title><style>*{box-sizing:border-box}body{background:#f8f7ee;color:#10152f;font:16px/1.45 Segoe UI,Arial;margin:0 auto;max-width:920px;padding:30px}header{background:#10152f;color:#f8f7ee;padding:32px;border-radius:18px}b{color:#f5e642;letter-spacing:2px}h1{line-height:1.1}section{break-inside:avoid;padding:18px 0;border-bottom:1px solid #b3bbd5}label{display:block;font-weight:600;font-size:14px}textarea{width:100%;min-height:96px;font:inherit;font-weight:400;resize:vertical;border:1px solid #b3bbd5;border-radius:8px;padding:10px;margin:5px 0}div{display:grid;grid-template-columns:1fr 1fr;gap:14px}button{padding:15px 20px;background:#1729a7;color:white;cursor:pointer;border:none;border-radius:24px;font-weight:bold}small{display:block;margin:16px 0}@media(max-width:620px){div{grid-template-columns:1fr}body{padding:14px}}@media print{button,small{display:none}header{background:none;color:black;padding:0}b{color:#1729a7}body{padding:0;font-size:12px}textarea{field-sizing:content;min-height:65px}section{padding:8px 0}}</style><header><b>KYRON_ ACADEMY</b><h1>'+kit[0]+'</h1>'+layout[0]+'</header><small>Preencha no navegador. Use exemplos sem dados pessoais. Para guardar sua versão, imprima ou salve em PDF antes de fechar.</small>'+kit[1].map((x,i)=>'<section><h3><input type="checkbox" aria-label="Concluído"> '+x+'</h3><div><label>'+layout[1]+'<textarea oninput="this.style.height=0;this.style.height=this.scrollHeight+5+\'px\'"></textarea></label><label>'+layout[2]+'<textarea oninput="this.style.height=0;this.style.height=this.scrollHeight+5+\'px\'"></textarea></label></div></section>').join("")+'<p><button onclick="window.print()">Imprimir ou salvar em PDF</button></p></html>'
+const courses = {
+"primeira-resposta":[
+["O que a pessoa perguntou?","Preço|Olá! Sobre {x}, você já tem uma referência do que precisa ou prefere que eu mostre duas opções?","Disponibilidade|Olá! Para conferir a disponibilidade de {x}, para quando você precisa?","Como funciona|Olá! Posso explicar como funciona {x}. O que você gostaria de resolver primeiro?"],
+["O que falta para orientar o cliente?","Escopo|Peça apenas um dado que mude o orçamento. Se faltar uma medida, ensine como obtê-la antes de pedir mais informações.","Urgência|Confirme o prazo desejado e verifique a agenda antes de prometer uma data.","Faixa de preço|Se o preço for fixo, informe o valor e a entrega. Se variar, explique o fator de custo e ofereça uma comparação."],
+["Quando a equipe pode responder?","Agora|Vou conferir as opções de {x} agora. Posso enviar a comparação por aqui?","No próximo expediente|Vou deixar seu pedido sobre {x} registrado. Em qual horário do próximo expediente posso falar com você?","Depois de uma análise|Para preparar a proposta de {x}, preciso consultar a equipe. Posso combinar com você um horário para o retorno?"]],
+"retorno-de-propostas":[
+["Em que ponto a proposta parou?","Sem confirmação|A proposta de {x} chegou completa? Posso destacar as duas decisões que ainda faltam?","Em comparação|Para comparar {x} com as alternativas, o que pesa mais na escolha de vocês?","Em aprovação|Quem mais precisa avaliar {x}? Posso enviar um resumo para essa conversa?"],
+["O que pode destravar a decisão?","Investimento|Monte duas colunas com escopo, custo total e exclusões. Explique qual entrega muda se o orçamento diminuir.","Prazo|Separe execução e aprovação. Indique a data em que o cliente precisa decidir para manter o prazo desejado.","Confiança|Mostre um exemplo autorizado e uma etapa de validação. Combine o que será conferido antes de avançar."],
+["Existe uma data de retorno?","Já foi combinada|Respeite a data. Na conversa, pergunte se falta algum detalhe de {x}. Registre a decisão ou o próximo compromisso.","Ainda não|Quando faria sentido retomar a proposta de {x}? Se preferir, deixo a conversa em aberto até você me chamar.","O cliente pediu uma pausa|Vou pausar os retornos sobre {x}. Quando quiser retomar, posso atualizar as condições. Interrompa os lembretes."]],
+"auditoria-digital":[
+["Onde o cliente encontra sua oferta?","Google|Abra o Perfil da Empresa pelo celular. Procure {x} nos serviços e confira categoria, área atendida, horário e telefone.","Instagram|Leia a bio sem abrir publicações. O visitante identifica {x}, o público atendido e como pedir um orçamento? Fixe uma demonstração.","LinkedIn ou Facebook|Alinhe a capa, a descrição e a publicação em destaque com a oferta de {x}. Verifique o botão de contato."],
+["Que ação você quer receber?","Orçamento|Experimente o botão “Pedir orçamento”. Sugestão de mensagem inicial: Gostaria de avaliar {x}. Quais dados devo enviar?","Agendamento|Use “Agendar uma conversa” e confira se o calendário confirma data, fuso e duração da conversa sobre {x}.","Visita|Mostre endereço, horários e uma referência de chegada. Teste a rota em um aparelho sem a conta da empresa."],
+["Qual falha você percebeu?","Links quebrados|Teste todos os caminhos em uma janela privada. Corrija primeiro o destino que interrompe a ação principal.","Mensagens divergentes|Registre uma versão aprovada de público, oferta e condições de {x}. Atualize os perfis a partir desse texto.","Poucos contatos|Durante uma semana, anote visitas, cliques e conversas por canal. Mude uma chamada por vez e repita a medição."]],
+"reuniao-de-vendas":[
+["Qual etapa precisa de atenção?","Entrada|Para {x}, compare contatos recebidos e respondidos na semana. Divida respostas por entradas e examine a primeira conversa sem retorno.","Propostas|Compare oportunidades qualificadas com propostas enviadas para {x}. Revise um caso que parou antes do orçamento.","Fechamento|Separe propostas de {x} ganhas, perdidas e abertas. Calcule vendas divididas pelas propostas já decididas."],
+["Que obstáculo apareceu?","Demora|Escolha as três conversas com maior espera. Verifique em qual turno se concentram e atribua um responsável de cobertura.","Preço|Revise as últimas objeções. Identifique se o cliente comparou o mesmo escopo antes de discutir descontos.","Falta de retorno|Filtre propostas abertas sem próxima ação e combine com o vendedor uma data para cada retorno autorizado."],
+["Quem acompanhará a mudança?","Vendedor|Na sexta, traga uma conversa de {x} em que a nova abordagem mudou o próximo passo. Compare o indicador com a semana anterior.","Gestor|Acompanhe o indicador por vendedor e volume. Na próxima reunião, decida qual ajuste manter e qual precisa de apoio.","Equipe|Façam uma revisão de dez minutos no fim da semana. Escolham um exemplo útil e atualizem o roteiro comum de {x}."]],
+"ia-no-atendimento":[
+["Que pergunta a IA recebe?","Preço|Para {x}, só informe preços de uma tabela vigente e aprovada. Sem correspondência exata, registre o pedido para revisão.","Disponibilidade|Consulte uma agenda ou estoque atualizado para {x}. Diferencie disponibilidade de reserva confirmada.","Condições especiais|Registre a solicitação de {x} sem aprovar exceções. Descontos e mudanças de contrato seguem para uma pessoa."],
+["Como está a fonte de informação?","Revisada|Anote responsável e data da última revisão. Teste um pedido coberto pela fonte e outro fora do escopo.","Desatualizada|Retire as condições antigas das respostas automáticas. Peça ao responsável que valide a próxima versão.","Ainda não existe|Limite a IA à triagem. Crie uma lista com cinco perguntas reais, uma resposta aprovada e um responsável por pergunta."],
+["Quando transferir a conversa?","Ao faltar informação|Ainda preciso confirmar um detalhe de {x}. Vou encaminhar sua pergunta à equipe. Qual é o melhor horário para retornar?","Ao pedir uma pessoa|Vou passar a conversa sobre {x} para uma pessoa da equipe com o resumo do que você já informou.","Ao pedir uma exceção|Essa condição de {x} precisa ser avaliada. Vou registrar seu pedido para que a equipe confirme a possibilidade."]]
 }
-
-function lead(key){
+function validPhone(raw){
+ if(!/^[+()\d .-]+$/.test(raw))return false
+ const n=raw.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,""),line=n.slice(2)
+ return /^(1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])$/.test(n.slice(0,2))&&/^(9\d{8}|[2-5]\d{7})$/.test(line)&&!/^(\d{1,4})\1+$/.test(line.slice(-8))&&!/^(01234567|12345678|23456789|98765432|87654321|76543210)$/.test(line.slice(-8))
+}
+function validName(v){
+ return /^[\p{L}][\p{L}'’-]*([ ]\p{L}[\p{L}'’-]*)+$/u.test(v)&&v.split(" ").filter(w=>w.length>=2).length>=2&&!/^([\p{L}])\1+$/iu.test(v.replace(/ /g,""))
+}
+function validEmail(v){
+ return /^[^\s@.][^\s@]*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v)&&!v.includes("..")&&!/\.@|@example\.(com|org|net)$/i.test(v)
+}
+function train(key){
+ const qs=courses[key],choices=[]
+ let topic=""
+ function draw(i){
+ const back='<button type="button" class="textlink prev">← Voltar</button>'
+ show('<div class="drill"><span class="eyebrow">Kyron Academy · '+(i===0?'Seu cenário':i+'/3')+'</span><h2 id="dialogTitle">'+(i?qs[i-1][0]:kits[key][0])+'</h2><progress max="4" value="'+(i+1)+'"></progress>'+(i===0?'<p>Responda a três perguntas e monte seu plano de ação. No fim, preencha seu cadastro para baixar o PDF.</p><form><label>Qual produto ou serviço você oferece?<input required maxlength="40" placeholder="Ex. móveis planejados"></label><small>Use apenas o nome da oferta, sem dados de clientes.</small><button class="cta">Começar treino →</button></form>':qs[i-1].slice(1).map((a,j)=>'<button type="button" class="pick" aria-pressed="false" data-pick="'+j+'">'+a.split('|')[0]+'</button>').join('')+'<div class="advice" aria-live="polite"></div><div class="actions">'+back+'<button class="cta next" disabled>'+(i===3?'Revisar plano':'Continuar')+' →</button></div>')+'</div>')
+ const root=$('.drill')
+ if(!i){
+ const field=root.querySelector('input')
+ field.value=topic
+ field.oninput=()=>field.setCustomValidity("")
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();topic=field.value.trim().replace(/\s+/g,' ');if(!/^[\p{L}\d][\p{L}\d .,'&+/-]{1,39}$/u.test(topic)){field.setCustomValidity("Digite uma oferta com 2 a 40 caracteres.");field.reportValidity();return}draw(1)}
+ return
+ }
+ const select=j=>{
+ choices[i-1]=j
+ root.querySelectorAll('.pick').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===j)))
+ root.querySelector('.advice').textContent=qs[i-1][j+1].split('|')[1].replaceAll('{x}',topic)
+ root.querySelector('.next').disabled=false
+ }
+ root.querySelectorAll('.pick').forEach((b,j)=>b.onclick=()=>select(j))
+ if(choices[i-1]!=null)select(choices[i-1])
+ root.querySelector('.prev').onclick=()=>draw(i-1)
+ root.querySelector('.next').onclick=()=>{
+ if(i<3)return draw(i+1)
+ show('<div class="drill"><span class="eyebrow">Seu plano de ação</span><h2 id="dialogTitle">'+kits[key][0]+'</h2>'+qs.map((q,n)=>'<div class="advice"><strong>'+q[choices[n]+1].split('|')[0]+'</strong><div></div></div>').join('')+'<div class="actions">'+back+'<button class="cta next">Gerar meu PDF →</button></div></div>')
+ document.querySelectorAll('.drill .advice div').forEach((d,n)=>d.textContent=qs[n][choices[n]+1].split('|')[1].replaceAll('{x}',topic))
+ $('.drill .prev').onclick=()=>draw(3)
+ $('.drill .next').onclick=()=>lead(key,{topic,choices,lesson:key})
+ }
+ }
+ draw(0)
+}
+function lead(key,training){
+ if(Object.hasOwn(courses,key)&&!training)return train(key)
  const kit=kits[key]
- show('<span class="eyebrow">'+(kit?'Kyron Academy':'Kyron Company')+'</span><h2 id="dialogTitle">'+(kit?kit[0]:'Fale com a Kyron')+'</h2><p>'+(kit?'Preencha seus dados para baixar a ficha preenchível e a versão em texto.':key+' · Solicite uma conversa sobre a sua operação.')+'</p><form><label>Nome completo<input name="nome" autocomplete="name" required maxlength="120"></label><label>Telefone com DDD<input type="tel" name="telefone" autocomplete="tel" required maxlength="24" placeholder="(51) 99999-9999"></label><label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label class="consent"><input name="consentimento" type="checkbox" required>Autorizo o uso dos dados para atender a este pedido.</label>'+(kit?'<label class="consent"><input name="comercial" type="checkbox">Quero conversar com a Kyron sobre soluções para minha empresa. (Opcional)</label>':'')+'<small><a href="https://www.kyroncompany.com/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></small>'+(offline()?'<small>Prévia offline. Use dados de teste. '+(kit?'O download é local e nenhum dado será enviado.':'O pedido será preparado no seu aplicativo de e-mail. Revise antes de enviar.')+'</small>':'')+'<p role="status" aria-live="polite"></p><button class="cta" type="submit">'+(kit?"Baixar material gratuito":offline()?"Preparar e-mail":"Solicitar contato")+' ↗</button></form>')
- const form=$(".inside form"),status=$("[role=status]"),send=form.querySelector("button")
+ show('<span class="eyebrow">'+(kit?'Kyron Academy':'Kyron Company')+'</span><h2 id="dialogTitle">'+(kit?kit[0]:'Fale com a Kyron')+'</h2><p>'+(kit?'Informe seus dados para baixar o plano em PDF com suas três respostas.':key+' · Solicite uma conversa sobre a sua operação.')+'</p><form><input type="text" tabindex="-1" aria-hidden="true" name="website" autocomplete="off" style="position:absolute;left:-10000px;width:1px"><label>Nome completo<input name="nome" autocomplete="name" required maxlength="120"></label><label>Telefone com DDD<input type="tel" name="telefone" autocomplete="tel" required maxlength="24" placeholder="(51) 9XXXX-XXXX"></label><label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label class="consent"><input name="consentimento" type="checkbox" required>Autorizo o uso dos dados para atender a este pedido.</label>'+(kit?'<label class="consent"><input name="comercial" type="checkbox">Quero conversar com a Kyron sobre soluções para minha empresa. (Opcional)</label>':'')+'<small><a href="https://www.kyroncompany.com/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></small>'+(offline()?'<small>Prévia offline. Use dados de teste. '+(kit?'O download é local e nenhum dado será enviado.':'O pedido será preparado no seu aplicativo de e-mail. Revise antes de enviar.')+'</small>':'')+'<p role="status" aria-live="polite"></p><button class="cta" type="submit">'+(kit?"Baixar meu PDF":offline()?"Preparar e-mail":"Solicitar contato")+' ↗</button></form>')
+ const form=$(".inside form"),status=form.querySelector("[role=status]"),send=form.querySelector("button")
  form.onsubmit=async e=>{
  e.preventDefault()
  if(send.disabled)return
  const f=new FormData(form),nome=f.get("nome").trim().replace(/\s+/g," "),telefone=f.get("telefone").replace(/\D/g,""),email=f.get("email").trim()
- if(!/^\p{L}.*\s+\p{L}.*$/u.test(nome)){status.textContent="Informe nome e sobrenome.";return}
- if(!/^(?:55)?[1-9]\d{9,10}$/.test(telefone)){status.textContent="Informe um telefone brasileiro com DDD.";return}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent="Confira o endereço de e-mail.";return}
- const data={nome,telefone,email,origem:$(".site").dataset.page||"inicio",interesse:kit?kit[0]:key,tipo:kit?"academy":"comercial",comercial:kit?f.has("comercial"):true,consentimento:f.has("consentimento")}
+ if(!validName(nome)){status.textContent="Informe nome e sobrenome.";return}
+ if(!validPhone(f.get("telefone"))){status.textContent="Confira o DDD e o número. Dígitos repetidos ou em sequência não são aceitos.";return}
+ if(!validEmail(email)){status.textContent="Confira seu e-mail.";return}
+ const data={...training,website:f.get("website"),nome,telefone,email,origem:$(".site").dataset.page||"inicio",interesse:kit?kit[0]:key,tipo:kit?"academy":"comercial",comercial:kit?f.has("comercial"):true,consentimento:f.has("consentimento")}
  status.textContent="";send.disabled=true
  if(!offline()){
  try{
  send.textContent="Processando…"
  const r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)})
- if(!r.ok||!(await r.json()).ok)throw Error(String(r.status))
+ if(!r.ok)throw Error(String(r.status))
+ if(kit){
+ if(r.headers.get("content-type")!=="application/pdf")throw Error("PDF")
+ const blob=await r.blob()
+ if(!form.isConnected)return
+ sheet=URL.createObjectURL(blob)
+ show('<h2 id="dialogTitle">Seu plano está pronto.</h2><p>Salve o PDF e use as recomendações com sua equipe.</p><a class="cta" download="Kyron-'+key+'.pdf" href="'+sheet+'">Baixar PDF ↓</a>')
+ $(".inside a").click()
+ return
+ }
+ if(!(await r.json()).ok)throw Error("Erro")
  }catch(err){status.textContent=err.message==="429"?"Muitas tentativas. Aguarde alguns minutos.":"Não foi possível confirmar o cadastro. Tente novamente ou escreva para comercial@kyroncompany.com.";send.disabled=false;send.textContent="Tentar novamente";return}
  }
  if(!form.isConnected)return
- if(kit){
- download=URL.createObjectURL(new Blob(["\uFEFFKYRON ACADEMY\r\n"+kit[0]+"\r\n\r\n"+kit[1].join("\r\n\r\n")+"\r\n\r\nMinha aplicação\r\nResponsável: \r\nData: \r\nComo vou conferir o resultado: \r\n"],{type:"text/plain;charset=utf-8"}))
- sheet=URL.createObjectURL(new Blob([workbook(key,kit)],{type:"text/html;charset=utf-8"}));
- show('<h2 id="dialogTitle">Material pronto.</h2><p>'+kit[0]+(offline()?" · Prévia sem envio de dados.":" · Cadastro recebido.")+'</p><a class="cta" download="Kyron-'+key+'.html" href="'+sheet+'">Baixar ficha preenchível ↓</a><br><a class="textlink" download="Kyron-'+key+'.txt" href="'+download+'">Baixar versão em texto ↓</a>')
- $(".inside a").click()
- }else if(offline()){
+ if(offline()){
  const href="mailto:comercial@kyroncompany.com?subject="+encodeURIComponent("Kyron • "+key)+"&body="+encodeURIComponent("Solicito contato sobre "+key+".\n"+nome+"\n"+telefone+"\n"+email)
  show('<h2 id="dialogTitle">Revise seu pedido.</h2><p>Conclua o envio no seu aplicativo de e-mail.</p><a class="cta">Abrir e-mail ↗</a>');$(".inside a").href=href
  }else show('<h2 id="dialogTitle">Recebemos seu pedido.</h2><p>A equipe da Kyron recebeu seus dados para contato.</p>')
@@ -159,4 +220,76 @@ if(window.KYPREVIEW){
  document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]:not([data-route])');if(a){e.preventDefault();document.getElementById(a.hash.slice(1))?.scrollIntoView()}})
  route()
 }else init()
+
+function enrich(){
+const key=document.querySelector(".site").dataset.page||"inicio",sections=[...document.querySelectorAll("section.pair")]
+const icons=['M4 5h16v12H9l-5 4zM8 9h8M8 13h5','M4 19V9m7 10V4m7 15v-7M2 21h20','M3 12l6 6L21 5']
+function add(i,items,right=false,cta=""){
+const section=sections[i];if(!section)return
+const box=document.createElement("div")
+box.className="fieldNotes"
+box.innerHTML=items.map((s,n)=>'<div><svg width="25" height="25" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n%3]+'"/></svg><div><strong>'+s.split('|')[0]+'</strong><span>'+s.split('|')[1]+'</span></div></div>').join('')+cta
+section.children[right?1:0].appendChild(box)
+}
+const start=k=>'<button class="cta" data-lead="'+k+'">Começar treino gratuito ↗</button>'
+const link=(k,t)=>'<a class="textlink" href="/'+k+'">'+t+' ↗</a>'
+function index(i,sel,label){
+const list=[...sections[i].children[1].querySelectorAll(sel)]
+if(!list.length)return
+const nav=document.createElement("div")
+nav.className="chapterLinks"
+nav.innerHTML='<strong>'+label+'</strong>'
+list.forEach((item,n)=>{
+ const b=document.createElement("button")
+ b.textContent=String(n+1).padStart(2,"0")+"   "+item.innerText.replace(/^\d+ · /,"")
+ b.onclick=()=>{const target=item.closest("article,details")||item;if(target.tagName==="DETAILS")target.open=true;target.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}
+ nav.append(b)
+})
+sections[i].firstElementChild.append(nav)
+}
+if(key==="kyron-academy"){
+ sections[0].querySelector("p").textContent="Escolha uma aula ou comece pelo treino de atendimento. Você pode testar outras respostas antes de fechar o plano."
+ add(0,["Seu cenário|Use um produto ou serviço da sua empresa como exemplo.","Três decisões|Escolha como agir e veja uma orientação a cada resposta.","Seu plano em PDF|Revise as recomendações e preencha seus dados para baixar."],false,'<label class="trainSelect">Escolha um treino<select aria-label="Escolha um treino">'+Object.keys(courses).map(k=>'<option value="'+k+'">'+kits[k][0]+'</option>').join('')+'</select></label>'+start("primeira-resposta"))
+ const select=sections[0].querySelector(".trainSelect select")
+ select.onchange=()=>{sections[0].querySelector(".fieldNotes [data-lead]").dataset.lead=select.value}
+}
+if(key==="inicio"){
+ add(0,["Antes de escolher o sistema|Pegue o último pedido que atrasou. Quem percebeu o problema?","Verifique a passagem|Veja se a equipe teve de copiar dados de uma conversa para uma planilha."])
+ add(1,["Na conversa|Registre a medida e o acabamento que a pessoa pediu.","Na proposta|Confirme valor, validade e data do próximo contato.","Na produção|Entregue a versão aprovada e sinalize o que ainda falta conferir."])
+ add(2,["Google|Confira endereço, área de atendimento e horário de cada unidade.","Instagram e Facebook|Destaque um serviço e mostre o que acontece depois do clique.","LinkedIn|Explique qual decisão sua empresa ajuda o comprador a tomar."],false,link("auditoria-digital","Treinar a revisão dos canais"))
+ add(3,["Para a primeira reunião|Traga um orçamento real sem dados pessoais e mostre onde ele precisou voltar para correção."])
+ add(4,["Exercício de atendimento|Treine como responder a um pedido de preço sem encerrar a conversa.","Plano personalizado|Receba sugestões para a sua oferta e baixe o PDF após o cadastro."],false,start("primeira-resposta"))
+ add(6,["Use um período fechado|Conte contatos únicos fora do expediente e use a conversão desse mesmo período.","Interprete a estimativa|O valor indica oportunidades expostas à espera. Confira quantas foram retomadas."])
+}
+const guide={
+sistemas:["Escolha um pedido parcial.|Compare a quantidade vendida com a entregue.|Confira se o financeiro cobra apenas o combinado.","Oito de doze itens saem hoje. O saldo precisa continuar visível no estoque e na próxima entrega.","Qual dado já tem uma fonte confiável? Evite criar um segundo cadastro para a mesma informação."],
+crm:["Selecione uma proposta aberta.|Localize o último compromisso.|Defina quem responde e em qual data.","Um vendedor sai de férias. Outra pessoa deve conseguir retomar a conversa sem repetir perguntas.","Registre a aprovação e confirme que a equipe de execução recebeu a versão final."],
+"inteligencia-artificial":["Separe uma pergunta frequente.|Identifique a resposta aprovada.|Escolha quem recebe as exceções.","Teste uma condição vencida. A IA deve suspender a confirmação e encaminhar a dúvida.","Se a regra tiver apenas uma resposta possível, comece por uma automação simples."],
+"sites-e-landing-pages":["Escolha a oferta da campanha.|Mostre um exemplo de entrega.|Teste o pedido pelo celular.","Uma pessoa chega por um anúncio de instalação. Ela precisa encontrar a área atendida antes de informar o telefone.","Uma oferta com uma ação combina com uma landing page. Serviços distintos pedem caminhos separados."],
+"presenca-digital":["Abra o Google como visitante.|Compare a promessa com a bio.|Siga o link até o atendimento.","Procure o mesmo serviço no Google e no Instagram. Anote onde o horário ou o preço muda.","Primeiro corrija links quebrados. Depois compare os contatos recebidos por origem."],
+advocacia:["Use um caso fictício.|Identifique o responsável pela triagem.|Separe análise jurídica de agendamento.","Um contato pede um prazo. A equipe deve distinguir o horário da consulta de um prazo que exige avaliação jurídica.","Confira se a proposta prevê importação de dados, configuração inicial e acompanhamento."],
+"consultoria-comercial":["Separe uma venda ganha.|Compare com uma proposta perdida.|Escolha uma conduta para testar.","O cliente elogia a apresentação e some. Houve um convite claro para a próxima conversa?","Combine a data com o cliente antes de programar o lembrete."],
+"servico-em-campo":["Identifique o equipamento.|Registre o serviço executado.|Confirme quem recebe o relatório.","Dois aparelhos iguais estão na mesma unidade. A etiqueta precisa distinguir qual deles foi revisado.","Compare o plano de visitas com as ordens concluídas e liste pendências por equipamento."]
+}
+if(guide[key]){
+ const [steps,example,tip]=guide[key]
+ add(1,steps.split('|').map((v,i)=>["Ponto de partida","Conferência","Critério de conclusão"][i]+"|"+v),false,link("diagnostico","Fazer diagnóstico"))
+ add(2,["Teste na prática|"+example,"Registre a decisão|"+tip],true,link("contato","Conversar sobre este cenário"))
+ add(3,["Pergunta para a equipe|"+["Qual tarefa depende hoje da memória de uma única pessoa?","Quem consegue conferir o histórico sem pedir ajuda?","O que precisa de aprovação antes de seguir?"][Object.keys(guide).indexOf(key)%3]],false,link("metodo","Ver etapas do projeto"))
+ sections.forEach((e,i)=>{if(i>=5&&e.querySelector('details')&&e.querySelectorAll('details').length>2)add(i,["Prepare sua conversa|Liste os sistemas atuais, o número de usuários e o processo que mais toma tempo."])})
+}
+if(Object.hasOwn(courses,key)){
+ const questions=courses[key]
+ add(0,questions.map((q,i)=>["Primeira decisão","Critério para avançar","Próxima ação"][i]+"|"+q[0]),true,start(key))
+ add(1,["Exemplo para adaptar|"+questions[0][1].split('|')[1].replace('{x}','seu serviço'),"Para discutir com a equipe|"+questions[1][1].split('|')[1].replace('{x}','seu serviço')])
+}
+if(key==="por-que-a-kyron"){index(0,"h3","Conheça a Kyron");sections[0].classList.add("aboutChapters");add(0,["Na primeira conversa|Mostre uma tarefa que toma tempo e a tela em que ela começa.","Na avaliação|Combine o que precisa funcionar para considerar o projeto pronto."],false,link("metodo","Explorar o método"))}
+if(key==="metodo"){index(0,"h3","Ir direto à etapa");add(0,["Antes de começar|Anote um problema recorrente e o tempo gasto para resolvê-lo.","Como avaliar|Depois da implantação, repita a medição com o mesmo tipo de tarefa."],false,link("projetos","Explorar projetos"))}
+if(key==="planos")add(0,["Se o problema é atendimento|Comece pelos canais, responsáveis e volume de mensagens.","Se o problema é gestão|Liste as decisões que dependem de relatórios manuais.","Se a regra é exclusiva|Traga um caso que os sistemas atuais não conseguem processar."],false,link("contato","Pedir avaliação de escopo"))
+if(key==="projetos")add(0,["Estoque|Confira a diferença entre o que está reservado e disponível.","Advocacia|Veja onde a equipe acompanha compromissos.","Campo|Encontre o equipamento antes de abrir o histórico."],false,link("solucoes","Comparar soluções"))
+if(key==="solucoes")add(0,["Poucos pedidos|Comece pela presença digital e pela página que recebe o visitante.","Conversas paradas|Revise a passagem do atendimento para o CRM.","Retrabalho após a venda|Mapeie quem redigita o pedido no sistema interno.","Equipe sem padrão|Compare como duas pessoas respondem à mesma dúvida."],false,link("diagnostico","Descobrir minha prioridade"))
+if(key==="duvidas")add(0,["Antes de pedir um orçamento|Separe o objetivo, o prazo desejado e o número de pessoas envolvidas.","Ao comparar propostas|Confira integrações, migração, treinamento e custos recorrentes.","Ao validar a entrega|Peça para testar um fluxo completo com uma exceção."],false,link("contato","Enviar outra pergunta"))
+if(key==="diagnostico")add(1,["Para comparar|Repita a conta depois de mudar o horário de atendimento. Use semanas com volumes semelhantes."])
+}
+enrich()
 })();

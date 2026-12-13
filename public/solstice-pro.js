@@ -4,9 +4,44 @@ if(window.kyInit)return;window.kyInit=true;
 const $=s=>document.querySelector(s), motion=matchMedia("(prefers-reduced-motion: reduce)"),{panels,kits}=window.KYDATA;
 let last,closing,job,download,sheet;
 const offline=()=>location.protocol==="file:"||!!window.KYPREVIEW;
+function selectPane(el){
+ const board=el.closest(".switchboard")
+ board.querySelectorAll(":scope > .seg > button[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b===el)))
+ board.querySelectorAll(":scope > .pane").forEach((p,i)=>p.hidden=i!==+el.dataset.view)
+}
+function rotateHero(board){
+ const tabs=Array.from(board.querySelectorAll(":scope > .seg > button[data-view]"))
+ const toggle=document.createElement("button")
+ toggle.className="rotateControl"
+ toggle.type="button"
+ tabs[0].parentElement.appendChild(toggle)
+ let paused=motion.matches,timer,hover=false
+ function start(){
+   clearTimeout(timer)
+   toggle.textContent=paused?"▶":"Ⅱ"
+   toggle.title=paused?"Retomar alternância automática":"Pausar alternância automática"
+   toggle.setAttribute("aria-label",toggle.title)
+   if(paused||document.hidden||hover||!board.isConnected)return
+   timer=setTimeout(()=>{
+     if(!board.isConnected)return
+     if(!$("dialog[open]")&&!$("nav.show")&&!board.querySelector(".pane :focus-visible")){
+       selectPane(tabs.find(t=>t.getAttribute("aria-pressed")==="false"))
+     }
+     start()
+   },5000)
+ }
+ toggle.onclick=()=>{paused=!paused;start()}
+ board.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hover=true;start()}})
+ board.addEventListener("pointerleave",()=>{hover=false;start()})
+ board.addEventListener("click",start)
+ document.addEventListener("visibilitychange",start)
+ motion.addEventListener("change",()=>{paused=motion.matches;start()})
+ start()
+}
 function init(){
  const site=$(".site");if(!site)return
  const hero=$(".home")
+ const carousel=$(".home .heroShow>.switchboard");if(carousel)rotateHero(carousel)
  if(hero&&matchMedia("(pointer:fine)").matches){
  const tilt=(x,y)=>{hero.style.setProperty("--dx",x*15+"px");hero.style.setProperty("--dy",y*16+"px");hero.style.setProperty("--x",76+x*11+"%");hero.style.setProperty("--y",48+y*12+"%")}
  hero.onpointermove=e=>{if(motion.matches)return;const r=hero.getBoundingClientRect();tilt(2*(e.clientX-r.left)/r.width-1,2*(e.clientY-r.top)/r.height-1)}
@@ -93,11 +128,7 @@ document.addEventListener("click",e=>{
  if(!el)return
  if(el.matches(".theme")){const t=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=t;try{localStorage.setItem("kyron-theme",t)}catch{}}
  if(el.matches(".close"))close()
- if(el.dataset.view!==undefined){
- const board=el.closest(".switchboard")
- board.querySelectorAll(":scope > .seg > button").forEach(b=>b.setAttribute("aria-pressed",String(b===el)))
- board.querySelectorAll(":scope > .pane").forEach((p,i)=>p.hidden=i!==+el.dataset.view)
-}
+ if(el.dataset.view!==undefined)selectPane(el)
 if(el.hasAttribute("data-zoom")){
  const panel=el.closest(".specimen")
  show('<h2 class="sr" id="dialogTitle">'+panel.querySelector(".chrome strong").textContent+'</h2>'+panel.outerHTML)

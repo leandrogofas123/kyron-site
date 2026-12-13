@@ -1,3 +1,4 @@
+import { SiteFrame } from "./SiteFrame";
 import { Analytics } from "@/components/site/Analytics";
 import { ConsentimentoCookies } from "@/components/site/ConsentimentoCookies";
 import { MedicaoKyron } from "@/components/site/MedicaoKyron";
@@ -37,6 +38,7 @@ export default function SiteLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
+      <SiteFrame legacy={<>
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-kyron-sm focus:bg-kyron-blue focus:px-4 focus:py-2 focus:text-kyron-on-blue"
@@ -44,7 +46,7 @@ export default function SiteLayout({
         Pular para o conteúdo
       </a>
 
-      <ShellSite>{children}</ShellSite>
+      <ShellSite>{children}</ShellSite></>}>{children}</SiteFrame>
       <ConsentimentoCookies />
       <Analytics />
       <MedicaoKyron />
